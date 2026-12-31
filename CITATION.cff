@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "DigitalTwinRL"
+abstract: "Reproducible comparisons of rule-based control, model predictive control and reinforcement learning in simulated energy systems."
+type: software
+authors:
+  - family-names: Botsch
+    given-names: Benny
+repository-code: "https://github.com/BenBotsch/DigitalTwinRL"
+license: MIT

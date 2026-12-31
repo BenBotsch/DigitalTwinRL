@@ -1,0 +1,10 @@
+{
+  "scenario_id": "building-a-winter-01",
+  "clock_utc": "2026-01-05T00:00:00Z",
+  "step_hours": 0.25,
+  "battery": {"min_kwh": 1, "max_kwh": 9, "initial_kwh": 5, "max_kw": 4, "eta_charge": 0.95, "eta_discharge": 0.95},
+  "observation": {"load_kw": 3.2, "pv_kw": 0, "buy_eur_kwh": 0.31, "sell_eur_kwh": 0.08},
+  "action": {"requested_kw": -5, "executed_kw": -4, "reason": "power_limit"},
+  "scenario_seed": 17,
+  "policy_seed": 29
+}
