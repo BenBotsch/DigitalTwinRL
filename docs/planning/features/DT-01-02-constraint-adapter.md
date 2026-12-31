@@ -2,7 +2,7 @@
 id: DT-01-02
 title: "Grid, export, ramp and outage limits"
 epic: DT-01
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
@@ -32,10 +32,10 @@ Load shedding and curtailment of photovoltaics. The limits of the epic apply as 
 
 ## Acceptance
 
-- [ ] Prohibited export limits the discharge in the worked step to 3.2 kW
-- [ ] An empty intersection raises a defined simulation error
+- [x] Prohibited export limits the discharge in the worked step to 3.2 kW
+- [x] An empty intersection raises a defined simulation error
 - [ ] An unsolvable step books no power balance, and the episode fails with its time and cause
-- [ ] Interventions and physical violations are recorded as different quantities
+- [x] Interventions and physical violations are recorded as different quantities
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -61,3 +61,10 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).
+- 2026-12-31: [ADR-001](../../adr/ADR-001-same-information.md) was accepted before the start. `ConstraintSet`, `ConstraintSpec`, `Conditions`, `ConstraintEvent` and `InfeasibleStepError` were added. The tests were written first and failed because the module was missing. `uv run python -m unittest discover -s tests` then passed on Windows 11 with Python 3.12.7. It ran 81 tests, and 13 of them were skipped because ResearchKit is not installed. ruff and `mypy --strict` reported no findings.
+- 2026-12-31: The projection agrees with `examples/coupled_step.py` in 125 combinations of energy, request and net load. Of 5000 random steps with the seed 17, the plant executed the projected power of every solvable step unchanged, and the grid power stayed within its limits up to 1e-9 kW.
+- 2026-12-31: Negative finding. Without a tolerance, rounding makes a solvable step unsolvable. A full battery with 0.3 kW load, photovoltaic power of 0.1 kW and 0.2 kW and prohibited export would fail, because the computed surplus is about 6e-17 kW. A contradiction of up to 1e-9 kW therefore counts as rounding, and the battery limit is the one that is kept.
+- 2026-12-31: The guide does not define ramps and outages. The assumptions are written down in [ADR-006](../../adr/ADR-006-ramp-and-outage-limits.md) with the status `proposed`.
+- 2026-12-31: The criterion about the failed episode is met in part. The error contains the tick and the cause, and a test shows that nothing is booked after the last solvable step. An episode that counts as failed exists only with the environment in [DT-01-03](DT-01-03-gymnasium-environment.md).
+- 2026-12-31: Known limits. The adapter uses the true state of the simulated system and no measurement. An outage lasts for whole steps. The values are not yet read from a scenario, which is the scope of [DT-01-04](DT-01-04-replay-and-scenarios.md). There is no effect on ResearchKit.
+- 2026-12-31: The points of the definition of done about baselines, results, model terms, model card and migration do not apply, because nothing is trained, measured or released. The CI has not run yet, so the status is `review`.
