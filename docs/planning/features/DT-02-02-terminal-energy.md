@@ -2,7 +2,7 @@
 id: DT-02-02
 title: "Equal terminal energy for all strategies"
 epic: DT-02
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [DT-01-04]
@@ -64,3 +64,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: `Protocol` of the local ResearchKit accepted the block `protocol` together with `metrics.yaml` in a single trial, which is not part of the tests. Its format has no field for the terminal energy, so its digest covers the 5 kWh only through the text of the task. A field for such conditions would be useful in ResearchKit. Nothing was changed there.
 - 2026-12-31: Known limits. The return does not know future outages and grid limits, so an episode can still miss the target and block the comparison. The check does not ask whether both strategies used the shell. A failed episode blocks the comparison until its number is fixed for [DT-03-06](DT-03-06-pilot-study.md). The function returns pairs, and the block bootstrap belongs to the study.
 - 2026-12-31: The points of the definition of done about results, model terms and model card do not apply, because nothing is trained or measured. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-011](../../adr/ADR-011-terminal-energy-and-return.md).
+- 2026-12-31: [CI run 53047959098](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53047959098) passed on Ubuntu 24.04 and Windows Server 2025. It ran 216 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.

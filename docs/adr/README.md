@@ -14,4 +14,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-008](ADR-008-scenario-format-and-replay.md) | Scenario format, seeds and replay | accepted |
 | [ADR-009](ADR-009-summary-of-an-episode.md) | Summary and metrics of an episode | accepted |
 | [ADR-010](ADR-010-controller-interface-and-price-rule.md) | Controller interface and price rule | accepted |
-| [ADR-011](ADR-011-terminal-energy-and-return.md) | Terminal energy and return to the target | proposed |
+| [ADR-011](ADR-011-terminal-energy-and-return.md) | Terminal energy and return to the target | accepted |

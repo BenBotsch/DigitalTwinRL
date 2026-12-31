@@ -30,7 +30,7 @@ $$
 
 $C_t$ is the step cost from the [architecture](../architecture/overview.md), and $E^*$ is a target that is agreed in advance. An auxiliary variable with two linear inequalities represents the absolute value. The peak term is used only when the tariff scenario contains a peak charge. For a charge per billing period, the previous peak is the lower bound of $z$ and only the increase is billed.
 
-Only the first optimised action is executed. The problem is then solved again with new measurements. The soft terminal term in the planning horizon does not replace the identical terminal condition of the final comparison. `compare_costs` checks this condition in the step records, and [ADR-011](../adr/ADR-011-terminal-energy-and-return.md) proposes the details.
+Only the first optimised action is executed. The problem is then solved again with new measurements. The soft terminal term in the planning horizon does not replace the identical terminal condition of the final comparison. `compare_costs` checks this condition in the step records, and [ADR-011](../adr/ADR-011-terminal-energy-and-return.md) defines the details.
 
 ## Interface of the learned strategies
 

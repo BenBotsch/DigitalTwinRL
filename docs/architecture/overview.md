@@ -128,7 +128,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `ReturnController` in `src/digitaltwinrl/domain/controller/` is a shell around any strategy. It changes a request only if the battery could otherwise not return to the target before the end of the episode. It needs a finite horizon.
 
-`compare_costs` in `src/digitaltwinrl/application/` returns the total costs of two strategies in the same scenarios. It first checks the stored energy at the start and at the end of each episode against the rule in [protocol.yaml](../../protocols/twin.battery/v1/protocol.yaml). One episode that misses the target, failed or has no real end blocks the whole comparison. The rules are proposed in [ADR-011](../adr/ADR-011-terminal-energy-and-return.md).
+`compare_costs` in `src/digitaltwinrl/application/` returns the total costs of two strategies in the same scenarios. It first checks the stored energy at the start and at the end of each episode against the rule in [protocol.yaml](../../protocols/twin.battery/v1/protocol.yaml). One episode that misses the target, failed or has no real end blocks the whole comparison. The rules are defined in [ADR-011](../adr/ADR-011-terminal-energy-and-return.md).
 
 ## Worked step
 

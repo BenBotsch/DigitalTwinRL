@@ -1,6 +1,6 @@
 # ADR-011 Terminal energy and return to the target
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -40,4 +40,4 @@ A learned strategy that is trained without the shell does not know its effect. T
 
 ## Origin
 
-The decision is an assumption that was made for DT-02-02. The maintainer has not accepted it yet.
+The decision is an assumption that was made for DT-02-02. The maintainer accepted it on 2026-12-31.
