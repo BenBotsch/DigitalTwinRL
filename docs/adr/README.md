@@ -11,4 +11,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-005](ADR-005-infeasible-step-fails-the-episode.md) | An unsolvable step fails the episode | accepted |
 | [ADR-006](ADR-006-ramp-and-outage-limits.md) | Meaning of ramp and outage limits | accepted |
 | [ADR-007](ADR-007-observation-reward-and-end-of-an-episode.md) | Observation, reward and end of an episode | accepted |
-| [ADR-008](ADR-008-scenario-format-and-replay.md) | Scenario format, seeds and replay | proposed |
+| [ADR-008](ADR-008-scenario-format-and-replay.md) | Scenario format, seeds and replay | accepted |

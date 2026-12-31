@@ -2,7 +2,7 @@
 id: DT-01-04
 title: "Scenario format, deterministic reset and replay"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [DT-01-03, RK-02-06]
@@ -74,3 +74,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Known limits. The scenario seed is recorded and changes no result, because disturbances are the scope of [DT-04-02](DT-04-02-disturbance-suite.md). A strategy with a memory between the ticks cannot continue after a restart. The log is made for one writer at a time. The import of real series is the scope of [DT-04-01](DT-04-01-market-and-weather-import.md), and local times without an offset are rejected. No strategy was evaluated. There is no effect on ResearchKit.
 - 2026-12-31: The points of the definition of done about baselines, results, model terms and model card do not apply, because nothing is trained or measured. There is no older format, so no migration is needed. The CI has not run yet, so the status is `review`.
 - 2026-12-31: Negative finding. The first form of the record did not contain the length of the step, so the energy of an episode with one step could not be calculated from its row. `step_hours` was added before the format was published, and the stored episode was created again. No other value changed.
+- 2026-12-31: The maintainer accepted [ADR-008](../../adr/ADR-008-scenario-format-and-replay.md). The rule for strategies with a memory stays open for [DT-02-01](DT-02-01-idle-and-rule.md).
+- 2026-12-31: [CI run 53043552108](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53043552108) passed on Ubuntu 24.04 and Windows Server 2025. It ran 148 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.

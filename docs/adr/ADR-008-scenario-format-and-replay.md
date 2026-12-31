@@ -1,6 +1,6 @@
 # ADR-008 Scenario format, seeds and replay
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -31,4 +31,4 @@ The records do not show whether the code of a strategy changed under the same na
 
 ## Origin
 
-The decision is an assumption that was made for DT-01-04. The maintainer has not accepted it yet.
+The decision is an assumption that was made for DT-01-04. The maintainer accepted it on 2026-12-31.

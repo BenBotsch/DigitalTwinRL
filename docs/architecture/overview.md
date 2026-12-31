@@ -110,7 +110,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `run_case` in `src/digitaltwinrl/application/` runs one scenario to its end. It asks the policy once per tick, executes the request and appends a `StepRecord` to the log. If the log already contains a part of the episode, `replay` first calculates the recorded requests again and compares every value. The run then continues with the first tick without a record. The policy is a function of the observation and a seed until [DT-02-01](../planning/features/DT-02-01-idle-and-rule.md) defines the `Controller` interface.
 
-[replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it and compares the file with the stored one byte by byte. The rules are proposed in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
+[replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it and compares the file with the stored one byte by byte. The rules are defined in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
 
 ## Worked step
 

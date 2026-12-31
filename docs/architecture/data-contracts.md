@@ -26,7 +26,7 @@ Amounts of money are decimal strings, and all other values are JSON numbers. An 
 
 ## Scenario
 
-[scenario.json](../../examples/scenario.json) is the example of the guide. It shows one step with battery, observation, action and separate seeds for scenario and policy. The format `scenario@1` extends it to several steps, and [this file](../../data/fixtures/doubled-hour/scenario.json) is an example. `load_scenario` in `src/digitaltwinrl/bootstrap/` reads it. The rules are proposed in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
+[scenario.json](../../examples/scenario.json) is the example of the guide. It shows one step with battery, observation, action and separate seeds for scenario and policy. The format `scenario@1` extends it to several steps, and [this file](../../data/fixtures/doubled-hour/scenario.json) is an example. `load_scenario` in `src/digitaltwinrl/bootstrap/` reads it. The rules are defined in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
 
 | Field | Content |
 |---|---|
