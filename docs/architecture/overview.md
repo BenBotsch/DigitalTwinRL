@@ -128,7 +128,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `ForecastPort.predict` returns the newest `ForecastVintage` that is available at the time of a decision, or `None`. `with_forecasts` in `src/digitaltwinrl/application/` asks the port for each decision of a scenario before the first run. A vintage that is available too late is rejected there. Every strategy then finds the same vintage in its `Observation`, and `BatteryEnv` returns it as the arrays `forecast` and `forecast_mask`.
 
-`SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight and belongs to the oracle. The rules are proposed in [ADR-012](../adr/ADR-012-forecast-vintages.md).
+`SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight and belongs to the oracle. The rules are defined in [ADR-012](../adr/ADR-012-forecast-vintages.md).
 
 ## Equal terminal energy
 

@@ -2,7 +2,7 @@
 id: DT-02-05
 title: "Forecast port with vintages"
 epic: DT-02
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [DT-01-04]
@@ -66,3 +66,5 @@ Sections 2 and 3 of the [detailed guide](../../source/DigitalTwinRL.md).
 - 2026-12-31: A trial with 56 deliberate faults in copies of the code showed three that the first tests did not notice. They concerned a short hash, the rounding of the time and a constant bias of the error. Tests for them were added, and all three are noticed now.
 - 2026-12-31: Known limits. The error is invented and has not been compared with real forecasts. An error of zero is perfect foresight. In a cut-off episode the gaps at the end of the data show the coming end. No strategy uses the forecast yet. A late forecast can be represented, but the port for it belongs to [DT-04-02](DT-04-02-disturbance-suite.md).
 - 2026-12-31: ResearchKit is not affected, and nothing was changed there. The points of the definition of done about results, model terms and model card do not apply, because nothing is trained or measured. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-012](../../adr/ADR-012-forecast-vintages.md).
+- 2026-12-31: [CI run 53050614540](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53050614540) passed on Ubuntu 24.04 and Windows Server 2025. It ran 256 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.

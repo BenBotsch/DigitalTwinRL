@@ -1,6 +1,6 @@
 # ADR-012 Forecast vintages and the simulated error
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -45,4 +45,4 @@ A strategy that needs a forecast has to define what it does without one.
 
 ## Origin
 
-The decision is an assumption that was made for DT-02-05. The maintainer has not accepted it yet.
+The decision is an assumption that was made for DT-02-05. The maintainer accepted it on 2026-12-31.
