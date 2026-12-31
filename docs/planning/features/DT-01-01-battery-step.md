@@ -2,7 +2,7 @@
 id: DT-01-01
 title: "Battery step with physical limits"
 epic: DT-01
-status: planned
+status: ready
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -65,3 +65,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).
+- 2026-12-31: Set to ready, because RK-01-06 is done in ResearchKit.
