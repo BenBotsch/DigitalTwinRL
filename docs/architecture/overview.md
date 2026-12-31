@@ -33,18 +33,19 @@ A single process with a command line is sufficient for local experiments. The [d
 | `tariff` | `ForecastPort.predict` | Negative prices are not clipped |
 | `controller` | `Controller.act` | No access to later forecasts |
 | `constraints` | `ConstraintSet.project` | An unsolvable step is reported explicitly |
+| `episode` | `Episode.advance` | An unsolvable step ends the episode without a balance |
 
 Interfaces are Python protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from user text.
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md). The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
+Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) proposes the folder `episode/`. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
   apps/{cli/,api/,web/}
   src/digitaltwinrl/
-    domain/{plant/,tariff/,controller/,constraints/}
+    domain/{plant/,tariff/,controller/,constraints/,episode/}
     application/{run_case.py,compare.py,export_report.py}
     ports/
     adapters/{gymnasium/,highs/,stable_baselines3/,citylearn/,boptest/}
@@ -91,6 +92,18 @@ C_t=\Delta t\left(c^{buy}_t\max(g_t,0)-c^{sell}_t\max(-g_t,0)+c^{wear}|p_t|\righ
 $$
 
 $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a linear substitute model. The physical limits have to hold before the step. The permitted charging power is at most $(E_{max}-E_t)/(\eta_c\Delta t)$ and the permitted discharge at most $(E_t-E_{min})\eta_d/\Delta t$. Device and grid limits are intersected with these. If the intersection is empty, the step is reported as unsolvable and raises a defined simulation error. Energy is never corrected silently at the end.
+
+## Episode and environment
+
+`Episode` in `src/digitaltwinrl/domain/episode/` keeps the state between the decisions. It returns the observation, projects the request, executes the step and calculates its cost with `step_cost` from `src/digitaltwinrl/domain/tariff/`. Every strategy can use it directly with a power in kW.
+
+`BatteryEnv` in `src/digitaltwinrl/adapters/gymnasium/` offers the same episode through [Gymnasium](https://gymnasium.farama.org/api/env/). It scales the action in $[-1,1]$ to kW and returns the negative total cost as reward. The adapter needs the optional dependency `digitaltwinrl[gymnasium]`, and the rest of the package works without it. The meaning of observation, reward and end is proposed in [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md).
+
+| End of the episode | `terminated` | `truncated` | Bootstrap from the last observation |
+|---|---|---|---|
+| Truly finite horizon | true | false | no |
+| Episode is cut off | false | true | yes |
+| Unsolvable step | true | false | no |
 
 ## Worked step
 

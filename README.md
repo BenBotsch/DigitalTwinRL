@@ -4,7 +4,7 @@
 
 DigitalTwinRL examines when a learned strategy saves cost compared with model predictive control. All strategies get the same information, obey the same physical limits and finish with the same stored energy.
 
-> **Status.** This repository contains the plan, an installable package with a tested battery model and constraint adapter, reference functions for the battery and the grid limits and an example scenario. There is no environment and no trained policy yet, and nothing has been measured.
+> **Status.** This repository contains the plan, an installable package with a tested battery model, constraint adapter and Gymnasium environment, reference functions for the battery and the grid limits and an example scenario. There is no scenario format and no trained policy yet, and nothing has been measured.
 
 ## Try the battery step
 

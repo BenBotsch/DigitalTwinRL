@@ -12,6 +12,10 @@ dependencies = []
 # The index rejects this classifier, so nobody publishes a development version by accident.
 classifiers = ["Private :: Do Not Upload"]
 
+[project.optional-dependencies]
+# The simulator itself needs no library. Only the adapter for learned strategies does.
+gymnasium = ["gymnasium>=1.4,<2", "numpy>=2"]
+
 [project.urls]
 Repository = "https://github.com/BenBotsch/DigitalTwinRL"
 
@@ -20,7 +24,7 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
-dev = ["mypy", "ruff"]
+dev = ["digitaltwinrl[gymnasium]", "mypy", "ruff"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/digitaltwinrl"]
@@ -48,3 +52,9 @@ convention = "google"
 [tool.mypy]
 strict = true
 files = ["src", "examples/plant_demo.py", "tests/contracts/doubles.py"]
+
+[[tool.mypy.overrides]]
+# mypy 2.5.0 does not finish the analysis of these modules in Gymnasium 1.4.0. The package
+# does not use them, and the types of `Env` and `spaces` are still checked.
+module = ["gymnasium.wrappers.*"]
+follow_imports = "skip"
