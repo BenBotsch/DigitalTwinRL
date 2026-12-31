@@ -1,0 +1,159 @@
+{
+  "step_h": 0.25,
+  "bounds_kwh": [
+    1.0,
+    9.0
+  ],
+  "worked_step": {
+    "energy_before_kwh": 5,
+    "requested_kw": -5,
+    "executed_kw": -4.0,
+    "energy_after_kwh": 3.947368421052632
+  },
+  "profile": [
+    {
+      "energy_before_kwh": 5.0,
+      "requested_kw": 5.0,
+      "executed_kw": 4.0,
+      "energy_after_kwh": 5.95
+    },
+    {
+      "energy_before_kwh": 5.95,
+      "requested_kw": 5.0,
+      "executed_kw": 4.0,
+      "energy_after_kwh": 6.9
+    },
+    {
+      "energy_before_kwh": 6.9,
+      "requested_kw": 5.0,
+      "executed_kw": 4.0,
+      "energy_after_kwh": 7.8500000000000005
+    },
+    {
+      "energy_before_kwh": 7.8500000000000005,
+      "requested_kw": 5.0,
+      "executed_kw": 4.0,
+      "energy_after_kwh": 8.8
+    },
+    {
+      "energy_before_kwh": 8.8,
+      "requested_kw": 5.0,
+      "executed_kw": 0.8421052631578918,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": 5.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": 5.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": 5.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": 0.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": 0.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 9.0
+    },
+    {
+      "energy_before_kwh": 9.0,
+      "requested_kw": -3.0,
+      "executed_kw": -3.0,
+      "energy_after_kwh": 8.210526315789474
+    },
+    {
+      "energy_before_kwh": 8.210526315789474,
+      "requested_kw": -3.0,
+      "executed_kw": -3.0,
+      "energy_after_kwh": 7.421052631578948
+    },
+    {
+      "energy_before_kwh": 7.421052631578948,
+      "requested_kw": -3.0,
+      "executed_kw": -3.0,
+      "energy_after_kwh": 6.631578947368421
+    },
+    {
+      "energy_before_kwh": 6.631578947368421,
+      "requested_kw": -3.0,
+      "executed_kw": -3.0,
+      "energy_after_kwh": 5.842105263157895
+    },
+    {
+      "energy_before_kwh": 5.842105263157895,
+      "requested_kw": -6.0,
+      "executed_kw": -4.0,
+      "energy_after_kwh": 4.7894736842105265
+    },
+    {
+      "energy_before_kwh": 4.7894736842105265,
+      "requested_kw": -6.0,
+      "executed_kw": -4.0,
+      "energy_after_kwh": 3.7368421052631584
+    },
+    {
+      "energy_before_kwh": 3.7368421052631584,
+      "requested_kw": -6.0,
+      "executed_kw": -4.0,
+      "energy_after_kwh": 2.6842105263157903
+    },
+    {
+      "energy_before_kwh": 2.6842105263157903,
+      "requested_kw": -6.0,
+      "executed_kw": -4.0,
+      "energy_after_kwh": 1.631578947368422
+    },
+    {
+      "energy_before_kwh": 1.631578947368422,
+      "requested_kw": -6.0,
+      "executed_kw": -2.400000000000003,
+      "energy_after_kwh": 1.0
+    },
+    {
+      "energy_before_kwh": 1.0,
+      "requested_kw": -6.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 1.0
+    },
+    {
+      "energy_before_kwh": 1.0,
+      "requested_kw": -6.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 1.0
+    },
+    {
+      "energy_before_kwh": 1.0,
+      "requested_kw": -6.0,
+      "executed_kw": 0.0,
+      "energy_after_kwh": 1.0
+    },
+    {
+      "energy_before_kwh": 1.0,
+      "requested_kw": 2.0,
+      "executed_kw": 2.0,
+      "energy_after_kwh": 1.475
+    },
+    {
+      "energy_before_kwh": 1.475,
+      "requested_kw": 2.0,
+      "executed_kw": 2.0,
+      "energy_after_kwh": 1.9500000000000002
+    }
+  ]
+}
