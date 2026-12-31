@@ -2,7 +2,7 @@
 id: DT-02-04
 title: "Oracle with full knowledge"
 epic: DT-02
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [DT-02-03]
@@ -66,3 +66,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2027-01-01: A trial with 37 deliberate faults in copies of the code showed eight faults that the first tests did not notice. Tests for five of them were added. They concerned a missing measurement, another energy at the start and the check of the perfect forecast. Three faults are still not noticed. They remove the correction of the tolerance of the solver in the last step, in the projection and in the regret.
 - 2027-01-01: Known limits. An episode without a permitted schedule has no regret and has to be reported separately. The check finds only a perfect forecast and not a nearly perfect one. An episode with a peak charge still has no metrics under `twin.battery@1`. The terminal weight of D2 and the shares of D1 in the report are chosen for the demonstration only.
 - 2027-01-01: ResearchKit is not affected, and nothing was changed there. The points of the definition of done about model terms and model card do not apply, because no model is trained. The CI has not run yet, so the status is `review`.
+- 2027-01-01: The maintainer accepted [ADR-014](../../adr/ADR-014-oracle-and-regret.md).
+- 2027-01-01: [CI run 53055523379](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53055523379) passed on Ubuntu 24.04 and Windows Server 2025. It ran 320 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.

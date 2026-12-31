@@ -1,6 +1,6 @@
 # ADR-014 Oracle, regret and perfect forecasts
 
-Status: proposed
+Status: accepted
 
 Date: 2027-01-01
 
@@ -56,4 +56,4 @@ The whole episode is one mixed-integer problem. Its solution time grows with the
 
 ## Origin
 
-The decision is an assumption that was made for DT-02-04. The maintainer has not confirmed it yet.
+The decision is an assumption that was made for DT-02-04. The maintainer accepted it on 2027-01-01.
