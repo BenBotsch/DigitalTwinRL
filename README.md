@@ -41,7 +41,7 @@ The first version is a simulation model. A digital twin of a real plant also nee
 - [Architecture](docs/architecture/overview.md)
 - [Experiments](docs/research/experiments.md) and [research register](docs/research/register.md)
 - [Data card](DATA_CARD.md)
-- [Backlog](docs/planning/backlog.md) with 4 epics and 21 features
+- [Backlog](docs/planning/backlog.md) with 4 epics and 22 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

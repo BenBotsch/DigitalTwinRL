@@ -21,6 +21,7 @@ Make the package installable and protect the boundaries of the domain before ext
 ## Scope
 
 - `pyproject.toml` and `uv.lock` for Python 3.12, ResearchKit as published wheels and no relative paths
+- Local test doubles for the ResearchKit contracts, the runner and the paired evaluation until these packages are released
 - Composition root in `bootstrap/`, ports as typed protocols
 - Checks for format, lint, types and import boundaries before the tests
 - CPU tests on Windows and Ubuntu with the built package in a fresh environment
@@ -28,13 +29,15 @@ Make the package installable and protect the boundaries of the domain before ext
 
 ## Not in scope
 
-Release workflow, container image and GPU jobs. The limits of the epic apply as well.
+Container image and GPU jobs. The release and benchmark workflows belong to [DT-03-07](DT-03-07-release-and-benchmark-workflows.md). The limits of the epic apply as well.
 
 ## Acceptance
 
 - [ ] The domain imports no vendor SDK, no user interface and no network library
 - [ ] The tests run against the installed wheel and not against the source folder
 - [ ] A fresh clone starts the CPU demo without a private key
+- [ ] The same contract tests run against the local test doubles and, after their release, against the ResearchKit packages
+- [ ] A test double is never part of the built wheel
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -42,6 +45,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `domain_import_boundaries`
 - `wheel_install_smoke`
+- `researchkit_contract_parity`
 
 ## Expected artifacts
 
@@ -49,6 +53,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `uv.lock`
 - `src/digitaltwinrl/bootstrap/`
 - `.github/workflows/`
+- `tests/contracts/`
 
 ## Depends on
 
@@ -56,8 +61,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-Sections 3 and 6 of the [detailed guide](../../source/DigitalTwinRL.md).
+Sections 3, 6 and 7 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the detailed guide. No implementation and no measurement yet.
+- 2026-12-31: Scope extended by the local test doubles for ResearchKit, which section 7 of the guide asks for.

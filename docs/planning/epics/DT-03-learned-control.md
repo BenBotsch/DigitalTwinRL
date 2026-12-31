@@ -36,6 +36,7 @@ A policy that constantly presses against the limits is reported as conspicuous e
 | [DT-03-04](../features/DT-03-04-hierarchical-control.md) | D4: MPC set point with learned corrections | [DT-03-03](../features/DT-03-03-safety-projection.md) |
 | [DT-03-05](../features/DT-03-05-four-strategies-demo.md) | Demo with four strategies in the same week | [DT-03-03](../features/DT-03-03-safety-projection.md) |
 | [DT-03-06](../features/DT-03-06-pilot-study.md) | Pilot study of MPC against SAC | [DT-01-06](../features/DT-01-06-episode-summary.md), [DT-03-03](../features/DT-03-03-safety-projection.md) |
+| [DT-03-07](../features/DT-03-07-release-and-benchmark-workflows.md) | Release and scheduled benchmark workflows | [DT-01-05](../features/DT-01-05-package-scaffold.md), [DT-03-06](../features/DT-03-06-pilot-study.md) |
 
 ## Source
 

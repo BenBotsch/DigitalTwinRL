@@ -41,6 +41,7 @@ Find out when a learned strategy saves cost compared with MPC.
 | [DT-03-04](features/DT-03-04-hierarchical-control.md) | D4: MPC set point with learned corrections | planned | p1 | DT-03-03 |
 | [DT-03-05](features/DT-03-05-four-strategies-demo.md) | Demo with four strategies in the same week | planned | p1 | DT-03-03 |
 | [DT-03-06](features/DT-03-06-pilot-study.md) | Pilot study of MPC against SAC | planned | p1 | DT-01-06, DT-03-03 |
+| [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) | Release and scheduled benchmark workflows | planned | p1 | DT-01-05, DT-03-06 |
 
 ## [DT-04](epics/DT-04-external-scenarios.md) External scenario adapter
 

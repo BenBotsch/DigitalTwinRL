@@ -36,7 +36,7 @@ Interfaces are Python protocols with typed inputs and results. A new strategy ge
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are proposed in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md).
+Directories are created by the feature that fills them. The names are proposed in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md). The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
@@ -52,6 +52,7 @@ DigitalTwinRL/
   research/{papers/,hypotheses/,ablations/,findings/}
   tests/{unit/,contracts/,integration/,regression/,e2e/}
   reports/{figures/,tables/,limitations.md}
+  .github/workflows/{checks.yml,benchmark.yml,release.yml}
 ```
 
 ## Control loop

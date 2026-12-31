@@ -18,17 +18,20 @@ This table shows where the content of the [detailed guide](../source/DigitalTwin
 | 2 Grid metrics | [Experiments](../research/experiments.md) | [DT-01-06](features/DT-01-06-episode-summary.md) |
 | 2 Test of the grid coupling | [coupled_step.py](../../examples/coupled_step.py), [ADR-005](../adr/ADR-005-infeasible-step-fails-the-episode.md) | [DT-01-02](features/DT-01-02-constraint-adapter.md) |
 | 2 Disturbance catalogue | [Experiments](../research/experiments.md) | [DT-04-02](features/DT-04-02-disturbance-suite.md) |
-| 3 Boundaries, layout and modules | [Architecture](../architecture/overview.md), [ADR-004](../adr/ADR-004-layout-and-protocol-name.md) | [DT-01-05](features/DT-01-05-package-scaffold.md) |
+| 3 Boundaries, layout and modules | [Architecture](../architecture/overview.md), [ADR-004](../adr/ADR-004-layout-and-protocol-name.md) | [DT-01-05](features/DT-01-05-package-scaffold.md), [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) |
 | 3 Design patterns | [ResearchKit architecture](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md) | [DT-01-05](features/DT-01-05-package-scaffold.md) |
-| 4 Shared data model, metric format, API, CLI, MCP, run states and SQL | [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md) | RK-01, RK-02, RK-06 |
+| 4 Shared data model, metric format, API, CLI, MCP, run states and SQL | [ResearchKit data contracts](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md), [ideas](ideas.md) for an own API and CLI | RK-01, RK-02, RK-06 |
 | 4 Study plan | [study-plan.json](../../examples/study-plan.json), [data contracts](../architecture/data-contracts.md) | [DT-03-06](features/DT-03-06-pilot-study.md) |
 | 5 Fair comparison, suites, statistics, new methods and versions | [Experiments](../research/experiments.md), [ResearchKit benchmarks](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/benchmarking.md) | [DT-03-01](features/DT-03-01-training-protocol.md), [DT-03-06](features/DT-03-06-pilot-study.md) |
 | 5 Monthly update and register fields | [Research register](../research/register.md), [register process](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/research/register-process.md) | none |
-| 6 Operating profiles, threat model, CI, observability and recovery | [Architecture](../architecture/overview.md), [ResearchKit operations](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md) | [DT-01-05](features/DT-01-05-package-scaffold.md) |
+| 6 Operating profiles, threat model, CI, observability and recovery | [Architecture](../architecture/overview.md), [ResearchKit operations](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md) | [DT-01-05](features/DT-01-05-package-scaffold.md), [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) |
 | 7 First four epics | [Backlog](backlog.md) | DT-01 to DT-04 |
+| 7 Test doubles until the release of ResearchKit | Scope of the package feature | [DT-01-05](features/DT-01-05-package-scaffold.md) |
 | 7 First issue | The test `infeasible_grid` belongs to the grid limits, the other tests to the battery step | [DT-01-01](features/DT-01-01-battery-step.md), [DT-01-02](features/DT-01-02-constraint-adapter.md) |
 | 7 Instructions for coding agents | [AGENTS.md](../../AGENTS.md) | none |
 | 7 Definition of done | [Definition of done](definition-of-done.md) | all |
-| 7 Release report | [Report template](../research/report-template.md) | [DT-03-06](features/DT-03-06-pilot-study.md) |
+| 7 Release report | [Report template](../research/report-template.md) | [DT-03-06](features/DT-03-06-pilot-study.md), [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) |
+
+The guide proposes the labels `type:feature`, `scope:digitaltwinrl` and `priority:high` for the first issue. They did not exist on GitHub on 2026-12-31. Creating them is a decision of the maintainer.
 
 RK-04, the shared interview logic, is mentioned in section 7 but has no use in this repository.
