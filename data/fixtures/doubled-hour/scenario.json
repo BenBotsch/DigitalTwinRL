@@ -1,0 +1,22 @@
+{
+  "schema_rev": "scenario@1",
+  "scenario_id": "building-a-doubled-hour-01",
+  "clock_utc": "2026-10-25T00:00:00Z",
+  "step_hours": 0.25,
+  "battery": {"min_kwh": 1, "max_kwh": 9, "initial_kwh": 5, "max_kw": 4, "eta_charge": 0.95, "eta_discharge": 0.95},
+  "limits": {"max_import_kw": 8, "max_export_kw": 1, "max_ramp_kw_per_h": null},
+  "costs": {"wear_eur_kwh": 0.05, "intervention_eur_kwh": 0.2, "failure_eur": 10},
+  "ticks": [
+    {"time": "2026-10-25T02:00:00+02:00", "load_kw": 1.2, "pv_kw": 0, "buy_eur_kwh": 0.31, "sell_eur_kwh": 0.08},
+    {"time": "2026-10-25T02:15:00+02:00", "load_kw": 1.0, "pv_kw": 0, "buy_eur_kwh": 0.28, "sell_eur_kwh": 0.08},
+    {"time": "2026-10-25T02:30:00+02:00", "load_kw": 0.9, "pv_kw": 0, "buy_eur_kwh": 0.05, "sell_eur_kwh": 0.02},
+    {"time": "2026-10-25T02:45:00+02:00", "load_kw": 0.9, "pv_kw": 0, "buy_eur_kwh": -0.04, "sell_eur_kwh": -0.06},
+    {"time": "2026-10-25T02:00:00+01:00", "load_kw": 0.8, "pv_kw": 0, "buy_eur_kwh": -0.02, "sell_eur_kwh": -0.03},
+    {"time": "2026-10-25T02:15:00+01:00", "load_kw": 6.5, "pv_kw": 0, "buy_eur_kwh": 0.12, "sell_eur_kwh": 0.05, "missing": ["load_kw"]},
+    {"time": "2026-10-25T02:30:00+01:00", "load_kw": 1.1, "pv_kw": 0, "buy_eur_kwh": 0.24, "sell_eur_kwh": 0.08, "battery_available": false},
+    {"time": "2026-10-25T02:45:00+01:00", "load_kw": 1.4, "pv_kw": 0, "buy_eur_kwh": 0.33, "sell_eur_kwh": 0.09}
+  ],
+  "following": null,
+  "scenario_seed": 17,
+  "policy_seed": 29
+}

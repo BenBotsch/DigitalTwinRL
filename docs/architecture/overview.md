@@ -34,12 +34,13 @@ A single process with a command line is sufficient for local experiments. The [d
 | `controller` | `Controller.act` | No access to later forecasts |
 | `constraints` | `ConstraintSet.project` | An unsolvable step is reported explicitly |
 | `episode` | `Episode.advance` | An unsolvable step ends the episode without a balance |
+| `run_case` | `run_case` and `EpisodeLog` | A restart continues with the first tick without a record |
 
 Interfaces are Python protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from user text.
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
+Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The folder `jsonl/` was added by DT-01-04. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
@@ -48,7 +49,7 @@ DigitalTwinRL/
     domain/{plant/,tariff/,controller/,constraints/,episode/}
     application/{run_case.py,compare.py,export_report.py}
     ports/
-    adapters/{gymnasium/,highs/,stable_baselines3/,citylearn/,boptest/}
+    adapters/{gymnasium/,jsonl/,highs/,stable_baselines3/,citylearn/,boptest/}
     bootstrap/
   protocols/twin.battery/v1/{protocol.yaml,metrics.yaml,splits.json}
   data/{manifests/,fixtures/}
@@ -104,6 +105,12 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 | Truly finite horizon | true | false | no |
 | Episode is cut off | false | true | yes |
 | Unsolvable step | true | false | no |
+
+## Run and replay
+
+`run_case` in `src/digitaltwinrl/application/` runs one scenario to its end. It asks the policy once per tick, executes the request and appends a `StepRecord` to the log. If the log already contains a part of the episode, `replay` first calculates the recorded requests again and compares every value. The run then continues with the first tick without a record. The policy is a function of the observation and a seed until [DT-02-01](../planning/features/DT-02-01-idle-and-rule.md) defines the `Controller` interface.
+
+[replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it and compares the file with the stored one byte by byte. The rules are proposed in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
 
 ## Worked step
 

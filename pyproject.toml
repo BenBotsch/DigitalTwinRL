@@ -51,7 +51,7 @@ convention = "google"
 
 [tool.mypy]
 strict = true
-files = ["src", "examples/plant_demo.py", "tests/contracts/doubles.py"]
+files = ["src", "examples/plant_demo.py", "examples/replay_demo.py", "tests/contracts/doubles.py"]
 
 [[tool.mypy.overrides]]
 # mypy 2.5.0 does not finish the analysis of these modules in Gymnasium 1.4.0. The package

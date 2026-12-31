@@ -1,0 +1,11 @@
+{
+  "id": "doubled-hour-scenario",
+  "revision": "1",
+  "sha256": "691f51e403c76a8bb58069955320317f89dfee73a8c8ac46aa4178e53f8880dd",
+  "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/data/fixtures/doubled-hour/scenario.json",
+  "license_ref": "MIT",
+  "allowed_uses": ["demo", "testing"],
+  "sensitivity": "public",
+  "group_key": "scenario_id",
+  "schema_rev": "scenario@1"
+}

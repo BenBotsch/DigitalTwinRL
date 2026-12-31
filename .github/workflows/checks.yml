@@ -41,5 +41,6 @@ jobs:
       - run: uv run --frozen python -m unittest discover -s tests
       - run: uv run --frozen python scripts/validate_planning.py
       - run: uv run --frozen python examples/plant_demo.py
+      - run: uv run --frozen python examples/replay_demo.py
       - run: uv run --frozen python examples/battery_step.py
       - run: uv run --frozen python examples/coupled_step.py

@@ -1,13 +1,13 @@
 # Data contracts
 
-The shared objects such as `RunSpec`, `Score` and `Artifact`, the entity diagram, the states of a run, the API and the SQL core are defined in the [data contracts of ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md). This file describes the records that belong to DigitalTwinRL. Only `ConstraintEvent` is implemented so far. `Transition` in `src/digitaltwinrl/domain/episode/` already contains the values of one executed step, but there is no stored `StepRecord` yet.
+The shared objects such as `RunSpec`, `Score` and `Artifact`, the entity diagram, the states of a run, the API and the SQL core are defined in the [data contracts of ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md). This file describes the records that belong to DigitalTwinRL. `ConstraintEvent` and `StepRecord` are implemented so far.
 
 ## Records
 
 | Object | Fields | Invariant |
 |---|---|---|
 | ForecastVintage | issued_at, available_at, targets, horizon, units, model_hash | The available time is not later than the decision time |
-| StepRecord | episode, tick, observation, request, executed, reward, energy_before, energy_after | Exactly one execution per tick |
+| StepRecord | episode, tick, observation, request, executed, reward, energy_before, energy_after, scenario digest, grid power, cost, event | Exactly one execution per tick |
 | ConstraintEvent | tick, bound, requested, projected, cause, conflict, violation, infeasible | An intervention and a physical violation are different quantities |
 | EpisodeSummary | terminal_kwh, cost_eur, imports_kwh, max_kw, interventions, violations | Can be rebuilt completely from the single rows |
 | TwinCalibration | plant_rev, identification_window, parameter_bounds, residuals | Identification uses the training period only |
@@ -18,9 +18,30 @@ Timestamps are in UTC and follow RFC 3339. Every physical value has a unit. Mone
 
 `TwinCalibration` is needed when the plant model is identified from data. That step is an [idea](../planning/ideas.md) and has no feature.
 
+## Step record
+
+`StepRecord` in `src/digitaltwinrl/domain/episode/` belongs to one decision. `JsonlEpisodeLog` in `src/digitaltwinrl/adapters/jsonl/` stores one record per line, and one file can contain several episodes. The log rejects a tick that is missing or repeated. It is made for one writer at a time.
+
+Amounts of money are decimal strings, and all other values are JSON numbers. An unsolvable step has a record without executed power, grid power, energy after the step and cost. [episodes.jsonl](../../data/fixtures/doubled-hour/episodes.jsonl) is an example.
+
 ## Scenario
 
-[scenario.json](../../examples/scenario.json) shows one step with battery, observation, action and separate seeds for scenario and policy.
+[scenario.json](../../examples/scenario.json) is the example of the guide. It shows one step with battery, observation, action and separate seeds for scenario and policy. The format `scenario@1` extends it to several steps, and [this file](../../data/fixtures/doubled-hour/scenario.json) is an example. `load_scenario` in `src/digitaltwinrl/bootstrap/` reads it. The rules are proposed in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
+
+| Field | Content |
+|---|---|
+| `schema_rev` | Always `scenario@1` |
+| `scenario_id` | Lower-case name |
+| `clock_utc` | Start of the first step in UTC |
+| `step_hours` | Length of every step, at most 24 hours |
+| `battery` | Limits and efficiencies of the battery and `initial_kwh` |
+| `limits` | `max_import_kw`, `max_export_kw` and `max_ramp_kw_per_h`, which is `null` without a ramp limit |
+| `costs` | `wear_eur_kwh`, `intervention_eur_kwh` and `failure_eur` |
+| `ticks` | One entry per step with `time`, `load_kw`, `pv_kw`, `buy_eur_kwh` and `sell_eur_kwh` |
+| `following` | Entry after the last step if the episode is only cut off, or `null` if the horizon is truly finite |
+| `scenario_seed`, `policy_seed` | Whole numbers that are not negative |
+
+`time` is a time stamp with an offset from UTC as in RFC 3339. A step can also contain `battery_available`, `grid_available` and `missing`, a list of the values that the strategy does not receive.
 
 ## Study plan
 

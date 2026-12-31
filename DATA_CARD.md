@@ -1,6 +1,16 @@
 # Data card
 
-The repository contains one constructed scenario, `examples/scenario.json`. Its values are invented and describe no real building. The manifest `data/manifests/worked-step.json` records its digest and permitted use.
+The repository contains constructed data only. Its values are invented and describe no real building and no real tariff. Every file has a manifest with its origin, licence, permitted use and digest.
+
+| File | Content | Manifest |
+|---|---|---|
+| `examples/scenario.json` | One step of the guide | `data/manifests/worked-step.json` |
+| `data/fixtures/doubled-hour/scenario.json` | Eight steps in the doubled hour of 25 October 2026, with negative prices, a missing measurement and an outage of the battery | `data/manifests/doubled-hour-scenario.json` |
+| `data/fixtures/doubled-hour/episodes.jsonl` | The recorded episode of this scenario with random requests | `data/manifests/doubled-hour-episodes.json` |
+
+The recorded episode checks the mechanics and is no result of a strategy. The command `uv run python examples/replay_demo.py` creates it again and compares it with the stored file.
+
+The following sources are planned.
 
 | Source | Planned use | Open before use |
 |---|---|---|

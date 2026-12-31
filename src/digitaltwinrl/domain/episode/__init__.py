@@ -10,6 +10,8 @@ from .episode import (
     TickData,
     Transition,
 )
+from .record import StepRecord
+from .scenario import Scenario
 
 __all__ = [
     "MEASUREMENTS",
@@ -18,6 +20,8 @@ __all__ = [
     "EpisodeSpec",
     "Measurement",
     "Observation",
+    "Scenario",
+    "StepRecord",
     "TickData",
     "Transition",
 ]

@@ -1,5 +1,6 @@
 """Composition root, the only place that creates concrete objects from a configuration."""
 
 from .plant import create_plant
+from .scenario import load_scenario
 
-__all__ = ["create_plant"]
+__all__ = ["create_plant", "load_scenario"]
