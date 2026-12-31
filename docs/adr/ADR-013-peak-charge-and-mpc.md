@@ -1,6 +1,6 @@
 # ADR-013 Peak charge and planning problem of the MPC
 
-Status: proposed
+Status: accepted
 
 Date: 2027-01-01
 
@@ -54,4 +54,4 @@ The Pyomo interface to HiGHS belongs to its `contrib` packages and can change wi
 
 ## Origin
 
-The decision is an assumption that was made for DT-02-03. The maintainer has not confirmed it yet.
+The decision is an assumption that was made for DT-02-03. The maintainer accepted it on 2027-01-01.

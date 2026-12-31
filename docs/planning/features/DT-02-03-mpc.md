@@ -2,7 +2,7 @@
 id: DT-02-03
 title: "D2: rolling MPC"
 epic: DT-02
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [DT-02-01, DT-02-02, DT-02-05]
@@ -75,3 +75,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2027-01-01: A trial with 59 deliberate faults in copies of the code showed faults that the first tests did not notice. They concerned outages in the plan and the rounding of the stored energy. Tests for them were added. One fault is still not noticed. It removes the projection of the request, which only corrects the tolerance of the solver.
 - 2027-01-01: Known limits. The plan treats the forecast as certain and expects no later outage. The weight of the terminal term has not been chosen, and it has to be fixed before the first test run. An episode with a peak charge has no metrics under `twin.battery@1`. The frozen protocol still names `step-record@1` and `scenario@1`, although the records have a newer schema. A correction needs a new version of the protocol.
 - 2027-01-01: ResearchKit is not affected, and nothing was changed there. The points of the definition of done about results, model terms and model card do not apply, because no model is trained and no strategies are compared. The CI has not run yet, so the status is `review`.
+- 2027-01-01: The maintainer accepted [ADR-013](../../adr/ADR-013-peak-charge-and-mpc.md).
+- 2027-01-01: [CI run 53053531715](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53053531715) passed on Ubuntu 24.04 and Windows Server 2025. It ran 295 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.
