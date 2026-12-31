@@ -34,6 +34,9 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
     - `measurements` holds the last received values in the order of `MEASUREMENT_ORDER`.
     - `mask` is 1 for a value of this tick. It is 0 for an older value and for a value that
       never arrived, which is reported as 0.
+    - `previous_kw` is the executed power of the previous step. `has_previous` is 0 in the first
+      step, which has no ramp limit.
+    - `available` is 1 for a battery and a grid without an outage, in this order.
     - `time` holds sine and cosine of the time of day in UTC.
     - `remaining_hours` exists only if the horizon is truly finite.
 
@@ -51,6 +54,9 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
             "energy_kwh": _unbounded(1),
             "measurements": _unbounded(len(MEASUREMENTS)),
             "mask": gym.spaces.MultiBinary(len(MEASUREMENTS)),
+            "previous_kw": _unbounded(1),
+            "has_previous": gym.spaces.MultiBinary(1),
+            "available": gym.spaces.MultiBinary(2),
             "time": gym.spaces.Box(-1.0, 1.0, (2,), np.float64),
         }
         if spec.finite_horizon:
@@ -115,6 +121,9 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
                 dtype=np.float64,
             ),
             "mask": np.array([entry.current for entry in received], dtype=np.int8),
+            "previous_kw": np.array([seen.previous_kw or 0.0], dtype=np.float64),
+            "has_previous": np.array([seen.previous_kw is not None], dtype=np.int8),
+            "available": np.array([seen.battery_available, seen.grid_available], dtype=np.int8),
             "time": np.array([sin(angle), cos(angle)], dtype=np.float64),
         }
         if seen.remaining_hours is not None:

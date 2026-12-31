@@ -111,6 +111,19 @@ class EpisodeTest(unittest.TestCase):
         # The previous request of 4 kW would permit 4 kW here.
         self.assertEqual(current.advance(4.0).step.executed_kw, 2.5)
 
+    def test_observation_contains_the_state_behind_the_limits(self) -> None:
+        current = episode(TICK, replace(TICK, battery_available=False, grid_available=False))
+        first = current.observe()
+        self.assertEqual(
+            (first.previous_kw, first.battery_available, first.grid_available), (None, True, True)
+        )
+        current.advance(-5.0)
+        second = current.observe()
+        self.assertEqual(
+            (second.previous_kw, second.battery_available, second.grid_available),
+            (-4.0, False, False),
+        )
+
     def test_outages_reach_the_limits(self) -> None:
         current = episode(
             replace(TICK, battery_available=False), replace(TICK, grid_available=False)

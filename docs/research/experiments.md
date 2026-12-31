@@ -32,7 +32,7 @@ Only the first optimised action is executed. The problem is then solved again wi
 
 ## Interface of the learned strategies
 
-A normalised continuous action in $[-1,1]$ is mapped to kW and then projected. The observation contains the current state of charge, the last permitted measurement, the time as sine and cosine, the available forecast and a mask for missing values. A truly finite horizon adds the remaining time.
+A normalised continuous action in $[-1,1]$ is mapped to kW and then projected. The observation contains the current state of charge, the last permitted measurement, the time as sine and cosine, the available forecast and a mask for missing values. The previous power and the availability of battery and grid are added, because they determine the limits of the next step. A truly finite horizon adds the remaining time.
 
 PPO is the on-policy reference. SAC uses a replay buffer and is trained separately. Neither the normaliser nor the buffer is updated on future test days. The comparison uses the unscaled cost account and not the scaled reward.
 

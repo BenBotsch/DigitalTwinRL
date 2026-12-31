@@ -104,6 +104,9 @@ class Observation:
         time_utc: Start of the step.
         energy_kwh: Stored energy, which is always known.
         measurements: One entry per name in `MEASUREMENTS`.
+        previous_kw: Executed battery power of the previous step, or None in the first step.
+        battery_available: False during an outage of the battery.
+        grid_available: False during an outage of the grid.
         remaining_hours: Time to the end of a finite horizon, otherwise None.
     """
 
@@ -111,6 +114,9 @@ class Observation:
     time_utc: datetime
     energy_kwh: float
     measurements: Mapping[str, Measurement]
+    previous_kw: float | None
+    battery_available: bool
+    grid_available: bool
     remaining_hours: float | None
 
 
@@ -154,6 +160,7 @@ class Episode:
         self._energy_kwh = spec.initial_kwh
         self._previous_kw: float | None = None
         self._failure: EpisodeFailure | None = None
+        self._battery_available = self._grid_available = True
         self._received = dict.fromkeys(MEASUREMENTS, Measurement(None, False))
         self._measure()
 
@@ -186,6 +193,9 @@ class Episode:
             time_utc=self._time(),
             energy_kwh=self._energy_kwh,
             measurements=dict(self._received),
+            previous_kw=self._previous_kw,
+            battery_available=self._battery_available,
+            grid_available=self._grid_available,
             remaining_hours=remaining if spec.finite_horizon else None,
         )
 
@@ -238,9 +248,15 @@ class Episode:
         return self._spec.start_utc + timedelta(hours=self._tick * self._spec.step_hours)
 
     def _measure(self) -> None:
-        """Receive the values of the current tick and mark those that did not arrive."""
+        """Receive the values of the current tick and mark those that did not arrive.
+
+        After a real end nothing follows, so the last availability is kept.
+        """
         ticks = self._spec.ticks
         data = ticks[self._tick] if self._tick < len(ticks) else self._spec.following
+        if data is not None:
+            self._battery_available = data.battery_available
+            self._grid_available = data.grid_available
         for name in MEASUREMENTS:
             if data is None or name in data.missing:
                 self._received[name] = Measurement(self._received[name].value, False)

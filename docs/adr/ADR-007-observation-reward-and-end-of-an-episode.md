@@ -1,6 +1,6 @@
 # ADR-007 Observation, reward and end of an episode
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -12,6 +12,7 @@ The guide names the parts of the observation and of the reward but leaves severa
 
 - Load, photovoltaic power and prices are measured at the start of a step and stay constant during the step. A strategy sees them before its decision.
 - A missing value is replaced by the last received value, and the mask marks it as not current. A value that never arrived is reported as zero with the same mark. The simulation continues with the true value. The stored energy is always known.
+- The observation also contains the executed power of the previous step and the availability of battery and grid, because they determine the limits of the next step. The first step is marked as a step without a previous power.
 - The time is the sine and cosine of the time of day in UTC.
 - Wear is billed per kWh that the battery charges or discharges at the AC connection. An intervention is billed per kWh by which the limits changed the request.
 - The reward is the negative sum of energy cost, wear and intervention cost in EUR without scaling. The operating cost is reported without the intervention cost.
@@ -25,8 +26,8 @@ The course of an episode belongs to `domain/episode/`, which is added to the lay
 
 A measured mean of an interval is known only after the interval. An import of such series has to shift them, otherwise the strategy sees the future.
 
-The observation contains neither the previous power nor the outages, because the guide does not list them. With a ramp limit or with outages, a strategy therefore cannot derive all limits of the next step. This has to be decided before the training protocol in [DT-03-01](../planning/features/DT-03-01-training-protocol.md) is frozen.
+The previous power and the availability are not in the list of the guide. A strategy knows an outage at the start of the step and never in advance.
 
 ## Origin
 
-The decision is an assumption that was made for DT-01-03. The maintainer has not accepted it yet.
+The decision is an assumption that was made for DT-01-03. The maintainer accepted it on 2026-12-31 and added the previous power and the availability to the observation.

@@ -155,6 +155,15 @@ class BatteryEnvTest(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "ended"):
             env.step(action(0.0))
 
+    def test_state_behind_the_limits_is_visible(self) -> None:
+        env = environment(TICK, replace(TICK, battery_available=False), TICK)
+        first, _ = env.reset()
+        self.assertEqual((first["previous_kw"][0], first["has_previous"][0]), (0.0, 0))
+        self.assertEqual(first["available"].tolist(), [1, 1])
+        second = env.step(action(-0.5))[0]
+        self.assertEqual((second["previous_kw"][0], second["has_previous"][0]), (-2.0, 1))
+        self.assertEqual(second["available"].tolist(), [0, 1])
+
     def test_time_is_sine_and_cosine_of_the_day(self) -> None:
         seen, _ = environment(TICK).reset()
         np.testing.assert_allclose(seen["time"], [1.0, 0.0], atol=1e-12)

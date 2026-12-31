@@ -39,7 +39,7 @@ Interfaces are Python protocols with typed inputs and results. A new strategy ge
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) proposes the folder `episode/`. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
+Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
@@ -97,7 +97,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `Episode` in `src/digitaltwinrl/domain/episode/` keeps the state between the decisions. It returns the observation, projects the request, executes the step and calculates its cost with `step_cost` from `src/digitaltwinrl/domain/tariff/`. Every strategy can use it directly with a power in kW.
 
-`BatteryEnv` in `src/digitaltwinrl/adapters/gymnasium/` offers the same episode through [Gymnasium](https://gymnasium.farama.org/api/env/). It scales the action in $[-1,1]$ to kW and returns the negative total cost as reward. The adapter needs the optional dependency `digitaltwinrl[gymnasium]`, and the rest of the package works without it. The meaning of observation, reward and end is proposed in [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md).
+`BatteryEnv` in `src/digitaltwinrl/adapters/gymnasium/` offers the same episode through [Gymnasium](https://gymnasium.farama.org/api/env/). It scales the action in $[-1,1]$ to kW and returns the negative total cost as reward. The adapter needs the optional dependency `digitaltwinrl[gymnasium]`, and the rest of the package works without it. The meaning of observation, reward and end is defined in [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md).
 
 | End of the episode | `terminated` | `truncated` | Bootstrap from the last observation |
 |---|---|---|---|

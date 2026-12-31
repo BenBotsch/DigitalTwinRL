@@ -2,7 +2,7 @@
 id: DT-01-03
 title: "Gymnasium environment with cost balance"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [DT-01-02, DT-01-05]
@@ -25,6 +25,7 @@ Offer the simulator through a standard interface.
 - Reward from operating cost, wear and intervention cost fixed in advance
 - Normalised action in [-1, 1] that is mapped to kW and then projected
 - Observation with state of charge, last permitted measurement, time as sine and cosine and a mask for missing values
+- Previous power and availability of battery and grid in the observation ([ADR-007](../../adr/ADR-007-observation-reward-and-end-of-an-episode.md))
 - Remaining time in the observation when the horizon is truly finite
 
 ## Not in scope
@@ -79,3 +80,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: The guide leaves the time of a measurement, the reward of a failed episode and the bill for an intervention open. The assumptions are written down in [ADR-007](../../adr/ADR-007-observation-reward-and-end-of-an-episode.md) with the status `proposed`.
 - 2026-12-31: Known limits. The observation contains neither the previous power nor the outages and has no forecast yet, which is the scope of [DT-02-05](DT-02-05-forecast-vintages.md). One environment repeats one episode, and the seed changes nothing. Scenarios, the stored `StepRecord` and a factory in `bootstrap/` belong to [DT-01-04](DT-01-04-replay-and-scenarios.md). No strategy was trained. There is no effect on ResearchKit.
 - 2026-12-31: The points of the definition of done about baselines, results, model terms, model card and migration do not apply, because nothing is trained, measured or released. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-007](../../adr/ADR-007-observation-reward-and-end-of-an-episode.md) with one addition. The observation now contains the previous power and the availability of battery and grid, which replaces the limit named above. The new tests failed first because `previous_kw` was missing.
+- 2026-12-31: The [CI run for commit 66ffc0d](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53042085861) passed on Ubuntu 24.04 and Windows Server 2025 with 111 tests each, 13 of them skipped. The addition to the observation was made after this run and has been tested on Windows 11 only. All criteria are met, so the status is `done`.
