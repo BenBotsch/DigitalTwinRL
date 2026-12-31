@@ -2,12 +2,12 @@
 id: DT-02-04
 title: "Oracle with full knowledge"
 epic: DT-02
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [DT-02-03]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # DT-02-04 Oracle with full knowledge

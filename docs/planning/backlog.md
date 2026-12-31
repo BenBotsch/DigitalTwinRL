@@ -27,7 +27,7 @@ Establish strong references before any learned policy.
 | [DT-02-01](features/DT-02-01-idle-and-rule.md) | D0 and D1: idle battery and price rule | done | p1 | DT-01-04 |
 | [DT-02-02](features/DT-02-02-terminal-energy.md) | Equal terminal energy for all strategies | done | p1 | DT-01-04 |
 | [DT-02-03](features/DT-02-03-mpc.md) | D2: rolling MPC | done | p1 | DT-02-01, DT-02-02, DT-02-05 |
-| [DT-02-04](features/DT-02-04-oracle.md) | Oracle with full knowledge | planned | p1 | DT-02-03 |
+| [DT-02-04](features/DT-02-04-oracle.md) | Oracle with full knowledge | in_progress | p1 | DT-02-03 |
 | [DT-02-05](features/DT-02-05-forecast-vintages.md) | Forecast port with vintages | done | p1 | DT-01-04 |
 
 ## [DT-03](epics/DT-03-learned-control.md) SAC, PPO and projection
