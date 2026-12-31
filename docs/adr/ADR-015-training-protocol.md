@@ -32,7 +32,7 @@ The guide demands chronological blocks with a gap as long as the largest window,
 
 ## Alternatives
 
-The scenario files could be stored. They would add about 3 MB that nobody reads, and the digests already show every change.
+The scenario files could be stored. They would add 2.2 MB that nobody reads, and the digests already show every change.
 
 The gap could be 24 hours within a week. The remaining days would form a shorter episode, which is not comparable with the others.
 
