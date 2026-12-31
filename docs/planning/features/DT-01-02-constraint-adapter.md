@@ -2,7 +2,7 @@
 id: DT-01-02
 title: "Grid, export, ramp and outage limits"
 epic: DT-01
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
