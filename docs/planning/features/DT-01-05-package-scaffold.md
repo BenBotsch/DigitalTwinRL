@@ -2,7 +2,7 @@
 id: DT-01-05
 title: "Package with import boundaries and CI"
 epic: DT-01
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
