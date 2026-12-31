@@ -12,7 +12,7 @@ Simulate a building with photovoltaics, dynamic prices and a battery so that eac
 |---|---|---|---|---|
 | [DT-01-01](features/DT-01-01-battery-step.md) | Battery step with physical limits | done | p0 | RK-01-06 |
 | [DT-01-02](features/DT-01-02-constraint-adapter.md) | Grid, export, ramp and outage limits | done | p0 | DT-01-01 |
-| [DT-01-03](features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | planned | p0 | DT-01-02, DT-01-05 |
+| [DT-01-03](features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | in_progress | p0 | DT-01-02, DT-01-05 |
 | [DT-01-04](features/DT-01-04-replay-and-scenarios.md) | Scenario format, deterministic reset and replay | planned | p0 | DT-01-03, RK-02-06 |
 | [DT-01-05](features/DT-01-05-package-scaffold.md) | Package with import boundaries and CI | done | p0 | DT-01-01 |
 | [DT-01-06](features/DT-01-06-episode-summary.md) | Episode summary and grid metrics | planned | p0 | DT-01-04 |
