@@ -36,6 +36,7 @@ No connection to real actuators. The first version is a simulation model and not
 | [DT-01-04](../features/DT-01-04-replay-and-scenarios.md) | Scenario format, deterministic reset and replay | [DT-01-03](../features/DT-01-03-gymnasium-environment.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) |
 | [DT-01-05](../features/DT-01-05-package-scaffold.md) | Package with import boundaries and CI | [DT-01-01](../features/DT-01-01-battery-step.md) |
 | [DT-01-06](../features/DT-01-06-episode-summary.md) | Episode summary and grid metrics | [DT-01-04](../features/DT-01-04-replay-and-scenarios.md) |
+| [DT-01-07](../features/DT-01-07-researchkit-packages.md) | ResearchKit as published packages | [DT-01-05](../features/DT-01-05-package-scaffold.md), [RK-07-02](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-07-02-first-release.md) |
 
 ## Source
 

@@ -2,7 +2,7 @@
 id: DT-01-05
 title: "Package with import boundaries and CI"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
@@ -29,14 +29,14 @@ Make the package installable and protect the boundaries of the domain before ext
 
 ## Not in scope
 
-Container image and GPU jobs. The release and benchmark workflows belong to [DT-03-07](DT-03-07-release-and-benchmark-workflows.md). The limits of the epic apply as well.
+Container image and GPU jobs. The switch to the published ResearchKit packages is part of [DT-01-07](DT-01-07-researchkit-packages.md). The release and benchmark workflows belong to [DT-03-07](DT-03-07-release-and-benchmark-workflows.md). The limits of the epic apply as well.
 
 ## Acceptance
 
 - [x] The domain imports no vendor SDK, no user interface and no network library
 - [x] The tests run against the installed wheel and not against the source folder
 - [x] A fresh clone starts the CPU demo without a private key
-- [ ] The same contract tests run against the local test doubles and, after their release, against the ResearchKit packages
+- [x] The contract tests run against the local test doubles
 - [x] A test double is never part of the built wheel
 
 The [definition of done](../definition-of-done.md) applies as well.
@@ -76,3 +76,4 @@ Sections 3, 6 and 7 of the [detailed guide](../../source/DigitalTwinRL.md).
 - 2026-12-31: Effect on ResearchKit. Nothing changes there. This repository needs a release of `bb-research-contracts` and `bb-research-bench`. The points of the definition of done about baselines, results, model terms, model card and migration do not apply, because nothing is trained, measured or released.
 - 2026-12-31: The run of the CI on Ubuntu and Windows is still missing, so the status is `review`.
 - 2026-12-31: The CI succeeded on Ubuntu and Windows for commit `332fb20` in [run 53039705251](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53039705251). Both systems ran 81 tests with the built package, and 13 of them were skipped because ResearchKit is not installed. The feature stays in `review`, because the criterion about the ResearchKit packages is open.
+- 2026-12-31: The maintainer moved the part of the criterion that needs the published ResearchKit packages to [DT-01-07](DT-01-07-researchkit-packages.md). The remaining criteria are met, so the feature is done.

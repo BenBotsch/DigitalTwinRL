@@ -14,8 +14,9 @@ Simulate a building with photovoltaics, dynamic prices and a battery so that eac
 | [DT-01-02](features/DT-01-02-constraint-adapter.md) | Grid, export, ramp and outage limits | done | p0 | DT-01-01 |
 | [DT-01-03](features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | planned | p0 | DT-01-02, DT-01-05 |
 | [DT-01-04](features/DT-01-04-replay-and-scenarios.md) | Scenario format, deterministic reset and replay | planned | p0 | DT-01-03, RK-02-06 |
-| [DT-01-05](features/DT-01-05-package-scaffold.md) | Package with import boundaries and CI | review | p0 | DT-01-01 |
+| [DT-01-05](features/DT-01-05-package-scaffold.md) | Package with import boundaries and CI | done | p0 | DT-01-01 |
 | [DT-01-06](features/DT-01-06-episode-summary.md) | Episode summary and grid metrics | planned | p0 | DT-01-04 |
+| [DT-01-07](features/DT-01-07-researchkit-packages.md) | ResearchKit as published packages | planned | p1 | DT-01-05, RK-07-02 |
 
 ## [DT-02](epics/DT-02-reference-controllers.md) Price rule, MPC and oracle
 
@@ -40,7 +41,7 @@ Find out when a learned strategy saves cost compared with MPC.
 | [DT-03-03](features/DT-03-03-safety-projection.md) | Projection and intervention log | planned | p1 | DT-03-02 |
 | [DT-03-04](features/DT-03-04-hierarchical-control.md) | D4: MPC set point with learned corrections | planned | p1 | DT-03-03 |
 | [DT-03-05](features/DT-03-05-four-strategies-demo.md) | Demo with four strategies in the same week | planned | p1 | DT-03-03 |
-| [DT-03-06](features/DT-03-06-pilot-study.md) | Pilot study of MPC against SAC | planned | p1 | DT-01-06, DT-03-03 |
+| [DT-03-06](features/DT-03-06-pilot-study.md) | Pilot study of MPC against SAC | planned | p1 | DT-01-06, DT-01-07, DT-03-03 |
 | [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) | Release and scheduled benchmark workflows | planned | p1 | DT-01-05, DT-03-06 |
 
 ## [DT-04](epics/DT-04-external-scenarios.md) External scenario adapter
@@ -62,3 +63,4 @@ Unplanned extensions are in the list of [ideas](ideas.md). The [guide coverage](
 |---|---|---|
 | [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) | ResearchKit | Schema export with valid, invalid and older examples |
 | [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) | ResearchKit | Command line for validate, run and compare |
+| [RK-07-02](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-07-02-first-release.md) | ResearchKit | First release of contracts and bench |

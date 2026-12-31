@@ -26,7 +26,7 @@ This table shows where the content of the [detailed guide](../source/DigitalTwin
 | 5 Monthly update and register fields | [Research register](../research/register.md), [register process](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/research/register-process.md) | none |
 | 6 Operating profiles, threat model, CI, observability and recovery | [Architecture](../architecture/overview.md), [ResearchKit operations](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md) | [DT-01-05](features/DT-01-05-package-scaffold.md), [DT-03-07](features/DT-03-07-release-and-benchmark-workflows.md) |
 | 7 First four epics | [Backlog](backlog.md) | DT-01 to DT-04 |
-| 7 Test doubles until the release of ResearchKit | Scope of the package feature | [DT-01-05](features/DT-01-05-package-scaffold.md) |
+| 7 Test doubles until the release of ResearchKit | Scope of the package feature | [DT-01-05](features/DT-01-05-package-scaffold.md), [DT-01-07](features/DT-01-07-researchkit-packages.md) |
 | 7 First issue | The test `infeasible_grid` belongs to the grid limits, the other tests to the battery step | [DT-01-01](features/DT-01-01-battery-step.md), [DT-01-02](features/DT-01-02-constraint-adapter.md) |
 | 7 Instructions for coding agents | [AGENTS.md](../../AGENTS.md) | none |
 | 7 Definition of done | [Definition of done](definition-of-done.md) | all |

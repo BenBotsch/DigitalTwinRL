@@ -5,7 +5,7 @@ epic: DT-03
 status: planned
 priority: p1
 owner: unassigned
-depends_on: [DT-01-06, DT-03-03]
+depends_on: [DT-01-06, DT-01-07, DT-03-03]
 created_at: 2026-12-31
 updated_at: 2026-12-31
 ---
@@ -57,6 +57,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 ## Depends on
 
 - [DT-01-06](DT-01-06-episode-summary.md) Episode summary and grid metrics
+- [DT-01-07](DT-01-07-researchkit-packages.md) ResearchKit as published packages
 - [DT-03-03](DT-03-03-safety-projection.md) Projection and intervention log
 
 ## Source
@@ -66,3 +67,4 @@ Sections 4, 5 and 7 of the [detailed guide](../../source/DigitalTwinRL.md).
 ## History
 
 - 2026-12-31: Created from the detailed guide. No implementation and no measurement yet.
+- 2026-12-31: Dependency on DT-01-07 added, because the test doubles must not produce results of a study.
