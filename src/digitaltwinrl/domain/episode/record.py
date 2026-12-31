@@ -18,6 +18,7 @@ class StepRecord:
         episode: Name of the episode.
         scenario_sha256: Digest of the scenario file.
         tick: Number of the step within the episode.
+        step_hours: Length of the step.
         observation: What the strategy knew before its decision.
         requested_kw: Battery power requested by the strategy.
         executed_kw: Battery power after the projection.
@@ -32,6 +33,7 @@ class StepRecord:
     episode: str
     scenario_sha256: str
     tick: int
+    step_hours: float
     observation: Observation
     requested_kw: float
     executed_kw: float | None

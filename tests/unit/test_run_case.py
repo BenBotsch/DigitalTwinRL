@@ -97,6 +97,17 @@ class RunCaseTest(unittest.TestCase):
         assert outage.event is not None
         self.assertEqual(outage.event.cause, "battery_outage")
 
+    def test_energy_cost_follows_from_a_single_record(self) -> None:
+        for record in self.run_new(self.scenario, "run"):
+            prices = record.observation.measurements
+            assert record.grid_kw is not None and record.cost is not None
+            price = prices["buy_eur_kwh" if record.grid_kw > 0 else "sell_eur_kwh"].value
+            assert price is not None
+            self.assertEqual(record.step_hours, 0.25)
+            self.assertAlmostEqual(
+                record.step_hours * record.grid_kw * price, record.cost.energy_eur, 12
+            )
+
     def test_failed_episode_is_recorded_once_and_replayed(self) -> None:
         ticks = [dict(tick) for tick in CONTENT["ticks"]]
         ticks[2]["load_kw"] = 50

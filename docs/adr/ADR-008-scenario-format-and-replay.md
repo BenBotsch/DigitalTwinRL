@@ -18,7 +18,7 @@ The guide shows a scenario with one step and lists the fields of a `StepRecord`.
 - A restart calculates all recorded requests again and compares every value exactly. It stops if one of them differs. The first tick without a record comes next.
 - A record is added in one line per tick and never changed. A line without its end counts as not written and is replaced.
 - An unsolvable step is recorded with its request, its event and the penalty. Executed power, grid power, energy after the step and cost stay empty, because nothing was executed.
-- The record has more fields than the guide lists, namely the digest, the grid power, the parts of the cost and the event. Without them, the `EpisodeSummary` could not be rebuilt from the single rows.
+- The record has more fields than the guide lists, namely the digest, the length of the step, the grid power, the parts of the cost and the event. Without them, the `EpisodeSummary` could not be rebuilt from the single rows.
 - Amounts of money are stored as decimal strings without rounding. Prices per kWh and physical values are JSON numbers.
 
 ## Consequences
