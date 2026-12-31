@@ -2,7 +2,7 @@
 id: DT-02-02
 title: "Equal terminal energy for all strategies"
 epic: DT-02
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [DT-01-04]
