@@ -13,6 +13,7 @@ from .episode import (
 from .record import StepRecord
 from .scenario import Scenario
 from .summary import EpisodeSummary, WorstWeek, summarise
+from .terminal import TerminalRule
 
 __all__ = [
     "MEASUREMENTS",
@@ -24,6 +25,7 @@ __all__ = [
     "Observation",
     "Scenario",
     "StepRecord",
+    "TerminalRule",
     "TickData",
     "Transition",
     "WorstWeek",

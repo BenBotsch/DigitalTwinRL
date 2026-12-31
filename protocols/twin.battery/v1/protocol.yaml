@@ -1,0 +1,24 @@
+# Rules of a comparison under twin.battery@1, fixed before the first result. A change needs a new
+# version. ADR-011 explains the choices.
+
+# Fields of a Protocol of ResearchKit. Its `metric_specs` are the entries of metrics.yaml.
+protocol:
+  id: twin.battery
+  version: 1
+  # ResearchKit has no field for the terminal energy, so its digest covers it through this line.
+  task: "Control a simulated battery at the lowest total cost. Every episode starts and ends with 5 kWh."
+  input_schema: scenario@1
+  # A simulation has no reference labels. The records of the steps take their place.
+  label_schema: step-record@1
+  budget:
+    # Longest planning horizon of a strategy, as in the study plan.
+    horizon_steps: {value: 96, unit: "1"}
+  stop_rules:
+    - "An episode fails at the first step that meets no permitted battery power."
+
+# Rule for the stored energy, which `compare_costs` checks in the records of both strategies.
+# A soft term in the objective of a planner does not fulfil it.
+terminal:
+  treatment: fixed_energy
+  target_kwh: 5
+  tolerance_kwh: 0.000001

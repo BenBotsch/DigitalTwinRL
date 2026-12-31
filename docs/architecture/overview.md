@@ -124,6 +124,12 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are defined in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
 
+## Equal terminal energy
+
+`ReturnController` in `src/digitaltwinrl/domain/controller/` is a shell around any strategy. It changes a request only if the battery could otherwise not return to the target before the end of the episode. It needs a finite horizon.
+
+`compare_costs` in `src/digitaltwinrl/application/` returns the total costs of two strategies in the same scenarios. It first checks the stored energy at the start and at the end of each episode against the rule in [protocol.yaml](../../protocols/twin.battery/v1/protocol.yaml). One episode that misses the target, failed or has no real end blocks the whole comparison. The rules are proposed in [ADR-011](../adr/ADR-011-terminal-energy-and-return.md).
+
 ## Worked step
 
 [scenario.json](../../examples/scenario.json) contains a step without further grid limits. The battery delivers 1 kWh AC, loses about 1.05263 kWh internally and ends at 3.94737 kWh. The feed-in is 0.8 kW. If the experiment prohibits export, the discharge has to be limited to 3.2 kW beforehand.

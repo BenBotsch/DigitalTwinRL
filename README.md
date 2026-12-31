@@ -17,7 +17,7 @@ uv run python examples/reference_demo.py
 uv run python -m unittest discover -s tests
 ```
 
-The first demo executes the worked step of the example scenario and prints the requested power, the executed power and the stored energy. The second demo interrupts an episode with random requests, continues it, replays it from its record and prints its metrics. The third demo runs an idle battery and a price rule on a constructed day. Its costs are no result, because the strategies end with different stored energy. The reference functions `examples/battery_step.py` and `examples/coupled_step.py` run their assertions and print nothing when they hold.
+The first demo executes the worked step of the example scenario and prints the requested power, the executed power and the stored energy. The second demo interrupts an episode with random requests, continues it, replays it from its record and prints its metrics. The third demo runs an idle battery and a price rule on a constructed day. It shows that a comparison is blocked if the rule uses up the initial energy, and it repeats both runs with a return to this energy. Its costs are no result, because the data is invented. The reference functions `examples/battery_step.py` and `examples/coupled_step.py` run their assertions and print nothing when they hold.
 
 ## First demo
 
