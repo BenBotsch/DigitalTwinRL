@@ -1,6 +1,6 @@
 # Backlog
 
-This file lists all features of DigitalTwinRL. The feature files contain scope, acceptance criteria and tests. The first feature, [DT-01-01](features/DT-01-01-battery-step.md), is implemented and in review. It depends on [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) in ResearchKit, which is done.
+This file lists all features of DigitalTwinRL. The feature files contain scope, acceptance criteria and tests. The first feature, [DT-01-01](features/DT-01-01-battery-step.md), is done. It depends on [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) in ResearchKit, which is done.
 
 `ready` means that all dependencies are done. `idea` means that the feature needs a separate decision before it is planned. The dependencies give the order within an epic, because later features get the next free number. Dependencies between features are binding, those between epics give orientation. The [roadmap](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/roadmap.md) shows the order across all repositories.
 
@@ -10,7 +10,7 @@ Simulate a building with photovoltaics, dynamic prices and a battery so that eac
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [DT-01-01](features/DT-01-01-battery-step.md) | Battery step with physical limits | review | p0 | RK-01-06 |
+| [DT-01-01](features/DT-01-01-battery-step.md) | Battery step with physical limits | done | p0 | RK-01-06 |
 | [DT-01-02](features/DT-01-02-constraint-adapter.md) | Grid, export, ramp and outage limits | planned | p0 | DT-01-01 |
 | [DT-01-03](features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | planned | p0 | DT-01-02, DT-01-05 |
 | [DT-01-04](features/DT-01-04-replay-and-scenarios.md) | Scenario format, deterministic reset and replay | planned | p0 | DT-01-03, RK-02-06 |

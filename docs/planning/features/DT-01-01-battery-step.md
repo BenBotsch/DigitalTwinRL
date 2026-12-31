@@ -2,7 +2,7 @@
 id: DT-01-01
 title: "Battery step with physical limits"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [RK-01-06]
@@ -75,3 +75,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: Known limits. The step reports the grid power but checks no grid limit, which is the scope of DT-01-02. Self-discharge, ageing and efficiency that depends on power are not modelled. The package cannot be installed before DT-01-05, so the tests read the source folder.
 - 2026-12-31: The points of the definition of done about baselines, results, model terms and the model card do not apply, because nothing is trained or measured. Migration and rollback do not apply before the first release. The check of the built package on Windows and Linux belongs to DT-01-05.
 - 2026-12-31: The feature stays in `review` until the CI has run on GitHub, because the commits have not been pushed.
+- 2026-12-31: The CI succeeded on Ubuntu for commit `a859261` in [run 53037156738](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53037156738). The feature is done.
