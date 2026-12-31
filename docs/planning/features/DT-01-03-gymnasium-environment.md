@@ -37,6 +37,7 @@ The limits of the epic apply.
 - [ ] The bootstrap target treats a time limit differently from a real end of the episode
 - [ ] Each episode reproduces its energy and cost balance
 - [ ] A missing measurement is visible in the mask and never replaced silently
+- [ ] An unsolvable step ends the episode, which counts as failed with its time and cause ([ADR-005](../../adr/ADR-005-infeasible-step-fails-the-episode.md))
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -48,6 +49,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `balance_reproduced`
 - `action_scaling`
 - `missing_measurement_mask`
+- `infeasible_step_fails_episode`
 
 ## Expected artifacts
 
@@ -66,3 +68,4 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
 - 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended, planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md) and dependency on DT-01-05 added.
+- 2026-12-31: The maintainer moved the criterion about the failed episode from [DT-01-02](DT-01-02-constraint-adapter.md) to this feature.

@@ -1,6 +1,6 @@
 # ADR-006 Meaning of ramp and outage limits
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -24,4 +24,4 @@ Plants with a strict ramp limit in both directions are not represented. Such a r
 
 ## Origin
 
-The decision is an assumption that was made for DT-01-02. The maintainer has not confirmed it yet.
+The decision is an assumption that was made for DT-01-02. The maintainer accepted it on 2026-12-31.

@@ -2,7 +2,7 @@
 id: DT-01-02
 title: "Grid, export, ramp and outage limits"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
@@ -34,7 +34,7 @@ Load shedding and curtailment of photovoltaics. The limits of the epic apply as 
 
 - [x] Prohibited export limits the discharge in the worked step to 3.2 kW
 - [x] An empty intersection raises a defined simulation error
-- [ ] An unsolvable step books no power balance, and the episode fails with its time and cause
+- [x] An unsolvable step books no power balance, and the error names its tick and cause
 - [x] Interventions and physical violations are recorded as different quantities
 
 The [definition of done](../definition-of-done.md) applies as well.
@@ -68,3 +68,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: The criterion about the failed episode is met in part. The error contains the tick and the cause, and a test shows that nothing is booked after the last solvable step. An episode that counts as failed exists only with the environment in [DT-01-03](DT-01-03-gymnasium-environment.md).
 - 2026-12-31: Known limits. The adapter uses the true state of the simulated system and no measurement. An outage lasts for whole steps. The values are not yet read from a scenario, which is the scope of [DT-01-04](DT-01-04-replay-and-scenarios.md). There is no effect on ResearchKit.
 - 2026-12-31: The points of the definition of done about baselines, results, model terms, model card and migration do not apply, because nothing is trained, measured or released. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-006](../../adr/ADR-006-ramp-and-outage-limits.md) and moved the part of the criterion about the failed episode to [DT-01-03](DT-01-03-gymnasium-environment.md), because an episode exists only there.
+- 2026-12-31: The CI succeeded on Ubuntu and Windows for commit `332fb20` in [run 53039705251](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53039705251). Both systems ran 81 tests with the built package, and 13 of them were skipped because ResearchKit is not installed. The feature is done.
