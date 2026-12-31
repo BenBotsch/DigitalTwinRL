@@ -24,7 +24,7 @@ Establish strong references before any learned policy.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [DT-02-01](features/DT-02-01-idle-and-rule.md) | D0 and D1: idle battery and price rule | review | p1 | DT-01-04 |
+| [DT-02-01](features/DT-02-01-idle-and-rule.md) | D0 and D1: idle battery and price rule | done | p1 | DT-01-04 |
 | [DT-02-02](features/DT-02-02-terminal-energy.md) | Equal terminal energy for all strategies | planned | p1 | DT-01-04 |
 | [DT-02-03](features/DT-02-03-mpc.md) | D2: rolling MPC | planned | p1 | DT-02-01, DT-02-02, DT-02-05 |
 | [DT-02-04](features/DT-02-04-oracle.md) | Oracle with full knowledge | planned | p1 | DT-02-03 |

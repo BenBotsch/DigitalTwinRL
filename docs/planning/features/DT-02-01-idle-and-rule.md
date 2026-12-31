@@ -2,7 +2,7 @@
 id: DT-02-01
 title: "D0 and D1: idle battery and price rule"
 epic: DT-02
-status: review
+status: done
 priority: p1
 owner: unassigned
 depends_on: [DT-01-04]
@@ -67,3 +67,5 @@ The [definition of done](../definition-of-done.md) applies as well.
 - 2026-12-31: `load_strategies` of the local ResearchKit accepted and loaded both entry points in a single trial. This check is not part of the tests. ResearchKit needs no change, but its `ComponentSpec` stores the version as a number and the price limits have to be passed as `params`.
 - 2026-12-31: Known limits. The shares for the price limits are not fixed. The gap between training and test is not checked. A constant tariff has no price limits. The contract test shows a dependence on later values only for its two scenarios.
 - 2026-12-31: The points of the definition of done about results, model terms and model card do not apply, because nothing is trained or measured. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-010](../../adr/ADR-010-controller-interface-and-price-rule.md). The two shares for the price limits stay open and have to be fixed before the first test run.
+- 2026-12-31: [CI run 53046153024](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53046153024) passed on Ubuntu 24.04 and Windows Server 2025. It ran 190 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.

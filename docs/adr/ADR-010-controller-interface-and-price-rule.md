@@ -1,6 +1,6 @@
 # ADR-010 Controller interface and price rule
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -35,4 +35,4 @@ A constant tariff has no price limits, so the fit reports an error and D1 does n
 
 ## Origin
 
-The decision is an assumption that was made for DT-02-01. The maintainer has not accepted it yet.
+The decision is an assumption that was made for DT-02-01. The maintainer accepted it on 2026-12-31.

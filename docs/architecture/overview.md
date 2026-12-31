@@ -122,7 +122,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 | `idle@1` | D0 | Always requests zero |
 | `rule@1` | D1 | Charges at a low price, stores a surplus and covers the net load at a high price |
 
-`fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are proposed in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
+`fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are defined in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
 
 ## Worked step
 
