@@ -34,6 +34,7 @@ A single process with a command line is sufficient for local experiments. The [d
 | `controller` | `Controller.act` | No access to later forecasts |
 | `constraints` | `ConstraintSet.project` | An unsolvable step is reported explicitly |
 | `episode` | `Episode.advance` | An unsolvable step ends the episode without a balance |
+| `summary` | `summarise` | The summary follows from the step records only |
 | `run_case` | `run_case` and `EpisodeLog` | A restart continues with the first tick without a record |
 
 Interfaces are Python protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from user text.
@@ -110,7 +111,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 `run_case` in `src/digitaltwinrl/application/` runs one scenario to its end. It asks the policy once per tick, executes the request and appends a `StepRecord` to the log. If the log already contains a part of the episode, `replay` first calculates the recorded requests again and compares every value. The run then continues with the first tick without a record. The policy is a function of the observation and a seed until [DT-02-01](../planning/features/DT-02-01-idle-and-rule.md) defines the `Controller` interface.
 
-[replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it and compares the file with the stored one byte by byte. The rules are defined in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
+[replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it, compares the file with the stored one byte by byte and prints the metrics of the episode. The rules are defined in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
 
 ## Worked step
 

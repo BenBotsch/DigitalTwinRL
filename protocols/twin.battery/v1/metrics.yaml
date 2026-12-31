@@ -1,0 +1,127 @@
+# Metrics of one episode for the protocol twin.battery. Every entry has the fields of a MetricSpec
+# of ResearchKit. `EpisodeSummary.metrics` calculates the values, and ADR-009 explains the choices.
+# A corrected definition gets a new version and never replaces an old one.
+#
+# The remaining energy is no metric, because all strategies have to end with the same energy.
+# A failed episode has no value except for `violations`.
+
+# Sum of energy, wear and intervention cost. The penalty of a failed episode is no cost. The
+# number that stands for a failed episode is fixed in the study before its first result.
+- name: total_cost_eur
+  version: 1
+  unit: "EUR"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: keep_in_denominator
+
+# Import times its price minus the payment for the feed-in. A negative value is an income.
+- name: energy_cost_eur
+  version: 1
+  unit: "EUR"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Energy from the grid. The feed-in is not subtracted.
+- name: import_kwh
+  version: 1
+  unit: "kWh"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Highest mean import of one step.
+- name: peak_import_kw
+  version: 1
+  unit: "kW"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Energy that the battery charged or discharged, measured at the AC connection.
+- name: throughput_kwh
+  version: 1
+  unit: "kWh"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Mean import divided by the highest one. It is undefined without import and never zero.
+- name: load_factor
+  version: 1
+  unit: "1"
+  direction: higher
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Mean absolute change of the import between two steps. Values with different step lengths
+# must not be compared.
+- name: import_ramp_kw
+  version: 1
+  unit: "kW"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Number of requests that the limits changed.
+- name: interventions
+  version: 1
+  unit: "1"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+
+# Number of steps in which a grid limit could not be met. Such a step fails the episode, so the
+# value also exists for a failed one.
+- name: violations
+  version: 1
+  unit: "1"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: keep_in_denominator
+
+# Highest sum within any seven days in a row. It is undefined for a shorter episode.
+- name: worst_week_total_cost_eur
+  version: 1
+  unit: "EUR"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+- name: worst_week_energy_cost_eur
+  version: 1
+  unit: "EUR"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+- name: worst_week_import_kwh
+  version: 1
+  unit: "kWh"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+- name: worst_week_throughput_kwh
+  version: 1
+  unit: "kWh"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined
+- name: worst_week_interventions
+  version: 1
+  unit: "1"
+  direction: lower
+  population: "All planned scenario blocks of the split, including failed ones."
+  aggregation: mean
+  missing_policy: undefined

@@ -1,4 +1,4 @@
-"""CPU demo that interrupts an episode, continues it and replays it from its record.
+"""CPU demo that interrupts, continues and replays an episode and prints its metrics.
 
 The requests are random. They only show the mechanics and say nothing about a strategy.
 """
@@ -11,7 +11,7 @@ from random import Random
 from digitaltwinrl.adapters.jsonl import JsonlEpisodeLog
 from digitaltwinrl.application import replay, run_case
 from digitaltwinrl.bootstrap import load_scenario
-from digitaltwinrl.domain.episode import Observation
+from digitaltwinrl.domain.episode import Observation, summarise
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/fixtures/doubled-hour"
 STRATEGY = "random@1"
@@ -44,6 +44,9 @@ def main(path: Path) -> None:
         )
     episode = replay(scenario, records)
     print(f"The replay ends at {episode.energy_kwh:.3f} kWh as recorded")
+    print("Metrics of the episode, which a random policy produced")
+    for name, value in summarise(records).metrics().items():
+        print(f"  {name:37}{'undefined' if value is None else f'{value:.4f}'}")
     stored = FIXTURE / "episodes.jsonl"
     if path.resolve() != stored and path.read_bytes() != stored.read_bytes():
         raise SystemExit("the episode differs from the stored one")
