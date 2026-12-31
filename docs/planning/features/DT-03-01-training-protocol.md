@@ -2,12 +2,12 @@
 id: DT-03-01
 title: "Training protocol with chronological blocks"
 epic: DT-03
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [DT-02-04]
 created_at: 2026-12-31
-updated_at: 2026-12-31
+updated_at: 2027-01-01
 ---
 
 # DT-03-01 Training protocol with chronological blocks
