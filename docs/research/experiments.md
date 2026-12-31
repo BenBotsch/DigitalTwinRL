@@ -51,7 +51,7 @@ LF=\frac{\sum_t u_t}{T\max_t u_t},\qquad
 R=\frac{1}{T-1}\sum_{t=2}^T|u_t-u_{t-1}|.
 $$
 
-$LF$ is undefined when there is no import. $R$ refers to a fixed interval, so series with different sampling rates are harmonised first. The report shows the worst week next to each total value. The metrics of an episode are defined in [metrics.yaml](../../protocols/twin.battery/v1/metrics.yaml), and [ADR-009](../adr/ADR-009-summary-of-an-episode.md) proposes the meaning of a week and of an undefined value.
+$LF$ is undefined when there is no import. $R$ refers to a fixed interval, so series with different sampling rates are harmonised first. The report shows the worst week next to each total value. The metrics of an episode are defined in [metrics.yaml](../../protocols/twin.battery/v1/metrics.yaml), and [ADR-009](../adr/ADR-009-summary-of-an-episode.md) defines the meaning of a week and of an undefined value.
 
 ## Training protocol
 

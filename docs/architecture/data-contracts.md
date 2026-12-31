@@ -28,7 +28,7 @@ Amounts of money are decimal strings, and all other values are JSON numbers. An 
 
 `summarise` in `src/digitaltwinrl/domain/episode/` calculates an `EpisodeSummary` from the records of one episode and from nothing else. `EpisodeSummary.metrics` returns the values under the names in [metrics.yaml](../../protocols/twin.battery/v1/metrics.yaml). Each entry of this file has the fields of the `MetricSpec` of ResearchKit.
 
-A value that does not exist is `None` and never zero. This applies to the load factor without import, to the worst week of a short episode and to the totals of a failed one. The rules are proposed in [ADR-009](../adr/ADR-009-summary-of-an-episode.md).
+A value that does not exist is `None` and never zero. This applies to the load factor without import, to the worst week of a short episode and to the totals of a failed one. The rules are defined in [ADR-009](../adr/ADR-009-summary-of-an-episode.md).
 
 ## Scenario
 

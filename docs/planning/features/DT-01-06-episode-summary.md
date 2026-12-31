@@ -2,7 +2,7 @@
 id: DT-01-06
 title: "Episode summary and grid metrics"
 epic: DT-01
-status: review
+status: done
 priority: p0
 owner: unassigned
 depends_on: [DT-01-04]
@@ -69,3 +69,5 @@ Section 2 of the [detailed guide](../../source/DigitalTwinRL.md).
 - 2026-12-31: The guide leaves the meaning of a week, the throughput and the values of a failed episode open. The assumptions are written down in [ADR-009](../../adr/ADR-009-summary-of-an-episode.md) with the status `proposed`.
 - 2026-12-31: Known limits. An interrupted episode is detected only if its horizon is finite. The summary trusts the records, and `replay` checks them against the scenario. The protocol is not complete before `protocol.yaml` of [DT-02-02](DT-02-02-terminal-energy.md) exists. ResearchKit needs no change.
 - 2026-12-31: The points of the definition of done about baselines, results, model terms and model card do not apply, because nothing is trained or measured. The CI has not run yet, so the status is `review`.
+- 2026-12-31: The maintainer accepted [ADR-009](../../adr/ADR-009-summary-of-an-episode.md). The number that stands for the total cost of a failed episode stays open for [DT-03-06](DT-03-06-pilot-study.md).
+- 2026-12-31: [CI run 53044925515](https://github.com/BenBotsch/DigitalTwinRL/actions/runs/53044925515) passed on Ubuntu 24.04 and Windows Server 2025. It ran 165 tests on each system, and 13 of them were skipped because ResearchKit is not installed. The status is `done`.
