@@ -2,7 +2,7 @@
 id: DT-01-04
 title: "Scenario format, deterministic reset and replay"
 epic: DT-01
-status: planned
+status: in_progress
 priority: p0
 owner: unassigned
 depends_on: [DT-01-03, RK-02-06]
