@@ -7,5 +7,5 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-001](ADR-001-same-information.md) | Same information and the same safety projection | proposed |
 | [ADR-002](ADR-002-equal-terminal-energy.md) | Equal terminal energy | proposed |
 | [ADR-003](ADR-003-simulation-only.md) | Simulation without actuators | proposed |
-| [ADR-004](ADR-004-layout-and-protocol-name.md) | Layout and protocol name of the detailed guide | proposed |
-| [ADR-005](ADR-005-infeasible-step-fails-the-episode.md) | An unsolvable step fails the episode | proposed |
+| [ADR-004](ADR-004-layout-and-protocol-name.md) | Layout and protocol name of the detailed guide | accepted |
+| [ADR-005](ADR-005-infeasible-step-fails-the-episode.md) | An unsolvable step fails the episode | accepted |

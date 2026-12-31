@@ -1,6 +1,6 @@
 # ADR-005 An unsolvable step fails the episode
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ A strategy cannot hide an unsolvable state behind a corrected balance. Load shed
 
 ## Origin
 
-The decision was derived from section 2 and section 5 of the guide. The maintainer has not confirmed it yet.
+The decision was derived from section 2 and section 5 of the guide. The maintainer accepted it on 2026-12-31.

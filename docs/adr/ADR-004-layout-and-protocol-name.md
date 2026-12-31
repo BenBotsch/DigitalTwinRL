@@ -1,6 +1,6 @@
 # ADR-004 Layout and protocol name of the detailed guide
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -20,4 +20,4 @@ The layout differs from the general lab layout in ResearchKit, which has a folde
 
 ## Origin
 
-The decision was derived from section 3 and section 4 of the guide. The maintainer has not confirmed it yet.
+The decision was derived from section 3 and section 4 of the guide. The maintainer accepted it on 2026-12-31.
