@@ -39,6 +39,8 @@ def run_case(
     if not CONTROLLER_ID.fullmatch(controller.id):
         raise ValueError(f"invalid ID of a strategy: {controller.id!r}")
     name = f"{scenario.id}/{controller.id}/s{scenario.scenario_seed}/p{scenario.policy_seed}"
+    if scenario.spec.forecast_model:
+        name += f"/f{scenario.spec.forecast_model[:12]}"
     records = list(log.read(name))
     episode = replay(scenario, records)
     while not episode.ended:

@@ -1,6 +1,6 @@
 # Data contracts
 
-The shared objects such as `RunSpec`, `Score` and `Artifact`, the entity diagram, the states of a run, the API and the SQL core are defined in the [data contracts of ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md). This file describes the records that belong to DigitalTwinRL. `ConstraintEvent`, `StepRecord` and `EpisodeSummary` are implemented so far.
+The shared objects such as `RunSpec`, `Score` and `Artifact`, the entity diagram, the states of a run, the API and the SQL core are defined in the [data contracts of ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/data-contracts.md). This file describes the records that belong to DigitalTwinRL. `ForecastVintage`, `ConstraintEvent`, `StepRecord` and `EpisodeSummary` are implemented so far.
 
 ## Records
 
@@ -18,9 +18,15 @@ Timestamps are in UTC and follow RFC 3339. Every physical value has a unit. Mone
 
 `TwinCalibration` is needed when the plant model is identified from data. That step is an [idea](../planning/ideas.md) and has no feature.
 
+## Forecast vintage
+
+`ForecastVintage` in `src/digitaltwinrl/domain/tariff/` is one release of a forecast. `targets` contains one series for each measured value with its name, its unit and its values. The horizon is the number of these values, and `step_hours` is their distance. The first value belongs to the step that starts at `issued_at`. `None` marks a value that does not exist.
+
+A price may be negative. A predicted power is a positive amount like the measured one. `model_hash` is a SHA-256 digest of the model with all of its settings.
+
 ## Step record
 
-`StepRecord` in `src/digitaltwinrl/domain/episode/` belongs to one decision. `JsonlEpisodeLog` in `src/digitaltwinrl/adapters/jsonl/` stores one record per line, and one file can contain several episodes. The log rejects a tick that is missing or repeated. It is made for one writer at a time.
+`StepRecord` in `src/digitaltwinrl/domain/episode/` belongs to one decision. `JsonlEpisodeLog` in `src/digitaltwinrl/adapters/jsonl/` stores one record per line, and one file can contain several episodes. The log rejects a tick that is missing or repeated. It is made for one writer at a time. The schema is `step-record@2`. It adds the forecast to the observation, which is `null` if there is none.
 
 Amounts of money are decimal strings, and all other values are JSON numbers. An unsolvable step has a record without executed power, grid power, energy after the step and cost. [episodes.jsonl](../../data/fixtures/doubled-hour/episodes.jsonl) is an example.
 

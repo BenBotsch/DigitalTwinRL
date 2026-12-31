@@ -10,9 +10,9 @@ from math import isfinite
 
 from ..constraints import Conditions, ConstraintEvent, ConstraintSet, InfeasibleStepError
 from ..plant import PlantStep
-from ..tariff import CostSpec, Price, StepCost, step_cost
+from ..tariff import UNITS, CostSpec, ForecastVintage, Price, StepCost, step_cost
 
-MEASUREMENTS = ("load_kw", "pv_kw", "buy_eur_kwh", "sell_eur_kwh")
+MEASUREMENTS = tuple(UNITS)
 """Names of the measured values in the order of every observation."""
 
 
@@ -60,6 +60,8 @@ class EpisodeSpec:
         ticks: One entry per executed step.
         following: Values after the last step, if the process continues there and only the
             episode is cut off. None means that the horizon is truly finite.
+        forecasts: Vintage that is available at each decision, or None if there is none at that
+            time. It is empty if the scenario has no forecast at all.
     """
 
     start_utc: datetime
@@ -67,6 +69,7 @@ class EpisodeSpec:
     initial_kwh: float
     ticks: tuple[TickData, ...]
     following: TickData | None = None
+    forecasts: tuple[ForecastVintage | None, ...] = ()
 
     def __post_init__(self) -> None:
         if self.start_utc.utcoffset() != timedelta(0):
@@ -75,11 +78,59 @@ class EpisodeSpec:
             raise ValueError("step length must be finite and positive")
         if not self.ticks:
             raise ValueError("an episode needs at least one step")
+        if self.forecasts:
+            self._check_forecasts()
+
+    @property
+    def decisions(self) -> int:
+        """Number of times at which a strategy can decide.
+
+        After a cut-off the process continues, so the state after the last step counts as well.
+        """
+        return len(self.ticks) + (self.following is not None)
+
+    @property
+    def horizon_steps(self) -> int:
+        """Number of predicted steps, or 0 without a forecast."""
+        return next((vintage.horizon_steps for vintage in self.forecasts if vintage), 0)
+
+    @property
+    def forecast_model(self) -> str | None:
+        """Digest of the forecast model, or None without a forecast."""
+        return next((vintage.model_hash for vintage in self.forecasts if vintage), None)
 
     @property
     def finite_horizon(self) -> bool:
         """Whether the last step is a real end and not an external time limit."""
         return self.following is None
+
+    def time_of(self, tick: int) -> datetime:
+        """Return the start of a step in UTC."""
+        return self.start_utc + timedelta(hours=tick * self.step_hours)
+
+    def _check_forecasts(self) -> None:
+        if len(self.forecasts) != self.decisions:
+            raise ValueError(f"{len(self.forecasts)} forecasts for {self.decisions} decisions")
+        if not self.horizon_steps:
+            raise ValueError("there is no forecast at any tick")
+        for tick, vintage in enumerate(self.forecasts):
+            if vintage is None:
+                continue
+            decision = self.time_of(tick)
+            if vintage.available_at > decision:
+                raise ValueError(
+                    f"tick {tick}: the forecast is available at "
+                    f"{vintage.available_at.isoformat()}, after the decision at "
+                    f"{decision.isoformat()}"
+                )
+            if vintage.step_hours != self.step_hours:
+                raise ValueError(f"tick {tick}: the forecast has another step length")
+            if (vintage.horizon_steps, vintage.model_hash) != (
+                self.horizon_steps,
+                self.forecast_model,
+            ):
+                raise ValueError(f"tick {tick}: the forecast has another horizon or model")
+            vintage.window(decision)  # Rejects a forecast whose steps start at other times.
 
 
 @dataclass(frozen=True, slots=True)
@@ -108,6 +159,7 @@ class Observation:
         battery_available: False during an outage of the battery.
         grid_available: False during an outage of the grid.
         remaining_hours: Time to the end of a finite horizon, otherwise None.
+        forecast: Newest forecast that is available now, or None if there is none.
     """
 
     tick: int
@@ -118,6 +170,7 @@ class Observation:
     battery_available: bool
     grid_available: bool
     remaining_hours: float | None
+    forecast: ForecastVintage | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -190,13 +243,14 @@ class Episode:
         remaining = (len(spec.ticks) - self._tick) * spec.step_hours
         return Observation(
             tick=self._tick,
-            time_utc=self._time(),
+            time_utc=spec.time_of(self._tick),
             energy_kwh=self._energy_kwh,
             measurements=dict(self._received),
             previous_kw=self._previous_kw,
             battery_available=self._battery_available,
             grid_available=self._grid_available,
             remaining_hours=remaining if spec.finite_horizon else None,
+            forecast=spec.forecasts[self._tick] if self._tick < len(spec.forecasts) else None,
         )
 
     def advance(self, requested_kw: float) -> Transition:
@@ -224,7 +278,7 @@ class Episode:
         try:
             projection = self._limits.project(requested_kw, conditions)
         except InfeasibleStepError as error:
-            self._failure = EpisodeFailure(self._time(), error.event)
+            self._failure = EpisodeFailure(self._spec.time_of(self._tick), error.event)
             raise
         event = projection.event
         step = self._limits.plant.step(
@@ -243,9 +297,6 @@ class Episode:
         self._previous_kw = step.executed_kw
         self._measure()
         return transition
-
-    def _time(self) -> datetime:
-        return self._spec.start_utc + timedelta(hours=self._tick * self._spec.step_hours)
 
     def _measure(self) -> None:
         """Receive the values of the current tick and mark those that did not arrive.

@@ -8,10 +8,11 @@ import numpy as np
 
 from digitaltwinrl.adapters.gymnasium import BatteryEnv
 from digitaltwinrl.adapters.jsonl import JsonlEpisodeLog
-from digitaltwinrl.application import run_case
+from digitaltwinrl.adapters.synthetic import SyntheticForecast
+from digitaltwinrl.application import run_case, with_forecasts
 from digitaltwinrl.bootstrap import load_scenario
 from digitaltwinrl.domain.controller import IdleController
-from digitaltwinrl.domain.episode import Observation
+from digitaltwinrl.domain.episode import MEASUREMENTS, Observation
 
 FIXTURE = Path(__file__).resolve().parents[2] / "data/fixtures/doubled-hour"
 # Exact in 32 bits, so that the scaled action equals the request of the strategy.
@@ -27,7 +28,9 @@ class FixedController(IdleController):
 
 class RecordedEnvironmentTest(unittest.TestCase):
     def test_environment_gives_the_recorded_steps(self) -> None:
-        scenario = load_scenario(FIXTURE / "scenario.json")
+        plain = load_scenario(FIXTURE / "scenario.json")
+        port = SyntheticForecast(plain, error=0.2, horizon_steps=4)
+        scenario = with_forecasts(plain, port)
         with tempfile.TemporaryDirectory() as folder:
             records = run_case(
                 scenario,
@@ -39,6 +42,12 @@ class RecordedEnvironmentTest(unittest.TestCase):
             seen, _info = env.reset(seed=scenario.scenario_seed)
             for record in records:
                 self.assertEqual(seen["energy_kwh"][0], record.observation.energy_kwh)
+                vintage = record.observation.forecast
+                assert vintage is not None
+                window = vintage.window(record.observation.time_utc)
+                for row, name in enumerate(MEASUREMENTS):
+                    given = np.where(seen["forecast_mask"][row], seen["forecast"][row], None)
+                    self.assertEqual(tuple(given), window[name])
                 action = np.array([ACTIONS[record.tick]], dtype=np.float32)
                 seen, reward, terminated, truncated, info = env.step(action)
                 self.assertEqual(reward, record.reward_eur)

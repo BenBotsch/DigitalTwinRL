@@ -41,7 +41,7 @@ Interfaces are Python protocols with typed inputs and results. A new strategy ge
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The folder `jsonl/` was added by DT-01-04. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
+Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The folder `jsonl/` was added by DT-01-04 and `synthetic/` by DT-02-05. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
@@ -50,7 +50,7 @@ DigitalTwinRL/
     domain/{plant/,tariff/,controller/,constraints/,episode/}
     application/{run_case.py,compare.py,export_report.py}
     ports/
-    adapters/{gymnasium/,jsonl/,highs/,stable_baselines3/,citylearn/,boptest/}
+    adapters/{gymnasium/,jsonl/,synthetic/,highs/,stable_baselines3/,citylearn/,boptest/}
     bootstrap/
   protocols/twin.battery/v1/{protocol.yaml,metrics.yaml,splits.json}
   data/{manifests/,fixtures/}
@@ -123,6 +123,12 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 | `rule@1` | D1 | Charges at a low price, stores a surplus and covers the net load at a high price |
 
 `fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are defined in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
+
+## Forecasts
+
+`ForecastPort.predict` returns the newest `ForecastVintage` that is available at the time of a decision, or `None`. `with_forecasts` in `src/digitaltwinrl/application/` asks the port for each decision of a scenario before the first run. A vintage that is available too late is rejected there. Every strategy then finds the same vintage in its `Observation`, and `BatteryEnv` returns it as the arrays `forecast` and `forecast_mask`.
+
+`SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight and belongs to the oracle. The rules are proposed in [ADR-012](../adr/ADR-012-forecast-vintages.md).
 
 ## Equal terminal energy
 

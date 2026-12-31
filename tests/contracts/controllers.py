@@ -6,7 +6,8 @@ from itertools import product
 from math import isfinite
 from pathlib import Path
 
-from digitaltwinrl.application import run_case
+from digitaltwinrl.adapters.synthetic import SyntheticForecast
+from digitaltwinrl.application import run_case, with_forecasts
 from digitaltwinrl.bootstrap import load_scenario
 from digitaltwinrl.domain.controller import Controller, Setting
 from digitaltwinrl.domain.episode import MEASUREMENTS, Observation, Scenario, StepRecord
@@ -32,9 +33,12 @@ def contract_problems(name: str, create: Callable[[Setting], Controller]) -> lis
     """Return every rule that the strategy breaks. `name` is its approved name and version."""
     problems: list[str] = []
     for case in CASES:
-        scenario = load_scenario(FIXTURES / case)
-        records = run_case(scenario, create, MemoryLog())
-        problems += [f"{case}: {text}" for text in _check(name, create, scenario, records)]
+        plain = load_scenario(FIXTURES / case)
+        port = SyntheticForecast(plain, error=0.2, horizon_steps=8)
+        for text, scenario in (("", plain), (" with forecast", with_forecasts(plain, port))):
+            records = run_case(scenario, create, MemoryLog())
+            found = _check(name, create, scenario, records)
+            problems += [f"{case}{text}: {problem}" for problem in found]
     return problems
 
 
@@ -62,7 +66,7 @@ def _check(
     if seen != copies:
         problems.append("the observation was changed")
 
-    # A different future must not change a decision before it.
+    # A different future must not change a decision before it. The forecast stays the same.
     ticks = scenario.spec.ticks
     middle = len(ticks) // 2
     later = [
@@ -79,7 +83,7 @@ def _check(
 
 
 def _unusual(observation: Observation) -> list[Observation]:
-    """Return states with missing values, outages and an empty or full battery."""
+    """Return states with missing values or forecast, outages and an empty or full battery."""
     result = []
     for missing in ((), *((name,) for name in MEASUREMENTS), MEASUREMENTS):
         measurements = {
@@ -87,10 +91,11 @@ def _unusual(observation: Observation) -> list[Observation]:
             for name, value in observation.measurements.items()
         }
         for energy, battery, grid in product((1.0, 9.0), (True, False), (True, False)):
-            result.append(
-                replace(
-                    observation, measurements=measurements, energy_kwh=energy,
-                    battery_available=battery, grid_available=grid,
-                )
-            )  # fmt: skip
+            for forecast in dict.fromkeys((observation.forecast, None)):
+                result.append(
+                    replace(
+                        observation, measurements=measurements, energy_kwh=energy,
+                        battery_available=battery, grid_available=grid, forecast=forecast,
+                    )
+                )  # fmt: skip
     return result

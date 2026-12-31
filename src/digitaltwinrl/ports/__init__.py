@@ -1,6 +1,7 @@
 """Interfaces that the package needs from outside, as typed protocols."""
 
 from .episode_log import EpisodeLog
+from .forecast import ForecastPort
 from .research import (
     Case,
     CaseScore,
@@ -17,6 +18,7 @@ __all__ = [
     "CaseScore",
     "Difference",
     "EpisodeLog",
+    "ForecastPort",
     "ManifestCheck",
     "Outcome",
     "PairedEvaluation",

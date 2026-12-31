@@ -39,6 +39,9 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
     - `available` is 1 for a battery and a grid without an outage, in this order.
     - `time` holds sine and cosine of the time of day in UTC.
     - `remaining_hours` exists only if the horizon is truly finite.
+    - `forecast` exists only if the episode has forecasts. It holds one row per entry of
+      `MEASUREMENT_ORDER` and one column per step from the current one. `forecast_mask` is 0 for
+      a step without a forecast, which is reported as 0.
 
     A finite horizon and a failed episode terminate. A cut-off episode is truncated.
     """
@@ -62,6 +65,10 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
         if spec.finite_horizon:
             hours = len(spec.ticks) * spec.step_hours
             spaces["remaining_hours"] = gym.spaces.Box(0.0, hours, (1,), np.float64)
+        if spec.forecasts:
+            shape = (len(MEASUREMENTS), spec.horizon_steps)
+            spaces["forecast"] = gym.spaces.Box(-np.inf, np.inf, shape, np.float64)
+            spaces["forecast_mask"] = gym.spaces.MultiBinary(shape)
         self.observation_space = gym.spaces.Dict(spaces)
         self.action_space = gym.spaces.Box(-1.0, 1.0, (1,), np.float32)
 
@@ -108,8 +115,7 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
             _step_info(transition),
         )
 
-    @staticmethod
-    def _arrays(seen: Observation) -> Arrays:
+    def _arrays(self, seen: Observation) -> Arrays:
         """Return new arrays for one observation."""
         received = [seen.measurements[name] for name in MEASUREMENTS]
         time = seen.time_utc
@@ -128,6 +134,17 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
         }
         if seen.remaining_hours is not None:
             arrays["remaining_hours"] = np.array([seen.remaining_hours], dtype=np.float64)
+        if self._spec.forecasts:
+            window = seen.forecast.window(seen.time_utc) if seen.forecast else {}
+            gap = (None,) * self._spec.horizon_steps
+            rows = [window.get(name, gap) for name in MEASUREMENTS]
+            arrays["forecast"] = np.array(
+                [[0.0 if value is None else value for value in row] for row in rows],
+                dtype=np.float64,
+            )
+            arrays["forecast_mask"] = np.array(
+                [[value is not None for value in row] for row in rows], dtype=np.int8
+            )
         return arrays
 
 

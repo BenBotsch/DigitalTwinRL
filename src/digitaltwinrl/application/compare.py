@@ -42,7 +42,7 @@ def compare_costs(
 
     Raises:
         InvalidComparisonError: If an episode misses the target, failed or has no real end, or
-            if the two sides do not belong together.
+            if the two sides do not belong together or got different forecasts.
         ValueError: If the records are not one complete episode.
     """
     if len(baseline) != len(candidate):
@@ -53,10 +53,17 @@ def compare_costs(
         raise InvalidComparisonError("there is no episode to compare")
     sides = [_side("baseline", rule, baseline), _side("candidate", rule, candidate)]
     pairs = []
-    for (first, first_eur), (second, second_eur) in zip(*sides, strict=True):
+    for (first, first_eur), (second, second_eur), *episodes in zip(
+        *sides, baseline, candidate, strict=True
+    ):
         if first.scenario_sha256 != second.scenario_sha256:
             raise InvalidComparisonError(
                 f"{first.episode} and {second.episode} have different scenarios"
+            )
+        given = [[row.observation.forecast for row in rows] for rows in episodes]
+        if given[0] != given[1]:
+            raise InvalidComparisonError(
+                f"{first.episode} and {second.episode} got different forecasts"
             )
         pairs.append(CostPair(first.scenario_sha256, first_eur, second_eur))
     return tuple(pairs)

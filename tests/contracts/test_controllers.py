@@ -30,6 +30,8 @@ class Fake:
             observation.measurements.pop("load_kw", None)  # type: ignore[attr-defined]
         if self.fault == "infinite" and observation.measurements["load_kw"].value is None:
             return float("inf")
+        if self.fault == "no forecast" and observation.forecast is None:
+            return float("inf")
         return 0.0
 
 
@@ -58,6 +60,19 @@ class ControllerContractTest(unittest.TestCase):
             with self.subTest(fault):
                 problems = contract_problems("fake@1", lambda setting, f=fault: Fake(f))
                 self.assertTrue(any(text in problem for problem in problems), problems)
+
+    def test_contract_runs_without_and_with_a_forecast(self) -> None:
+        with self.assertRaisesRegex(ValueError, "finite"):
+            contract_problems("fake@1", lambda setting: Fake("no forecast"))
+        seen = []
+
+        class Curious(Fake):
+            def act(self, observation: Observation, *, seed: int) -> float:
+                seen.append(observation.forecast is None)
+                return 0.0
+
+        self.assertEqual(contract_problems("fake@1", lambda setting: Curious("none")), [])
+        self.assertEqual(set(seen), {True, False})
 
     def test_contract_notices_a_look_into_the_future(self) -> None:
         # Only a strategy that gets the scenario from elsewhere can do this.

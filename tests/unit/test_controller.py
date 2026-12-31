@@ -57,6 +57,7 @@ def seen(load: float | None, pv: float | None, buy: float | None, **changes) -> 
         battery_available=True,
         grid_available=True,
         remaining_hours=None,
+        forecast=None,
     )
     return replace(start, **changes)
 

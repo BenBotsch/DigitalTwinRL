@@ -11,10 +11,10 @@ from typing import Any
 
 from ...domain.constraints import ConstraintEvent, Limit
 from ...domain.episode import Measurement, Observation, StepRecord
-from ...domain.tariff import StepCost
+from ...domain.tariff import ForecastSeries, ForecastVintage, StepCost
 from .strict import parse_object
 
-SCHEMA = "step-record@1"
+SCHEMA = "step-record@2"
 START = f'{{"schema_rev":"{SCHEMA}"'.encode()
 
 
@@ -87,8 +87,11 @@ def _check_next(record: StepRecord, ticks: dict[str, int]) -> None:
 def _encode(record: StepRecord) -> bytes:
     row = {"schema_rev": SCHEMA, **asdict(record)}
     del row["observation"]["tick"]  # The record contains it already.
-    time = record.observation.time_utc
-    row["observation"]["time_utc"] = time.isoformat().replace("+00:00", "Z")
+    row["observation"]["time_utc"] = _utc(record.observation.time_utc)
+    forecast = record.observation.forecast
+    if forecast:
+        row["observation"]["forecast"]["issued_at"] = _utc(forecast.issued_at)
+        row["observation"]["forecast"]["available_at"] = _utc(forecast.available_at)
     row["reward_eur"] = repr(record.reward_eur)
     if record.cost:
         row["cost"] = {name: repr(value) for name, value in asdict(record.cost).items()}
@@ -115,10 +118,34 @@ def _decode(line: bytes) -> StepRecord:
 
 def _observation(tick: int, seen: dict[str, Any]) -> Observation:
     measurements = {name: Measurement(**entry) for name, entry in seen["measurements"].items()}
-    time = datetime.fromisoformat(seen["time_utc"])
+    time, forecast = datetime.fromisoformat(seen["time_utc"]), seen["forecast"]
     return Observation(
-        **{**seen, "tick": tick, "time_utc": time, "measurements": measurements},
+        **{
+            **seen,
+            "tick": tick,
+            "time_utc": time,
+            "measurements": measurements,
+            "forecast": forecast and _forecast(forecast),
+        }
     )
+
+
+def _forecast(vintage: dict[str, Any]) -> ForecastVintage:
+    return ForecastVintage(
+        **{
+            **vintage,
+            "issued_at": datetime.fromisoformat(vintage["issued_at"]),
+            "available_at": datetime.fromisoformat(vintage["available_at"]),
+            "targets": tuple(
+                ForecastSeries(**{**series, "values": tuple(series["values"])})
+                for series in vintage["targets"]
+            ),
+        }
+    )
+
+
+def _utc(time: datetime) -> str:
+    return time.isoformat().replace("+00:00", "Z")
 
 
 def _event(event: dict[str, Any]) -> ConstraintEvent:

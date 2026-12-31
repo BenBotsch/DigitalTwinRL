@@ -5,7 +5,7 @@ import random
 import unittest
 import warnings
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 from gymnasium.utils.env_checker import check_env
@@ -15,7 +15,7 @@ from digitaltwinrl.adapters.gymnasium import MEASUREMENT_ORDER, BatteryEnv
 from digitaltwinrl.domain.constraints import ConstraintSet, ConstraintSpec
 from digitaltwinrl.domain.episode import EpisodeSpec, TickData
 from digitaltwinrl.domain.plant import BatterySpec, Plant
-from digitaltwinrl.domain.tariff import CostSpec
+from digitaltwinrl.domain.tariff import UNITS, CostSpec, ForecastSeries, ForecastVintage
 
 BATTERY = BatterySpec(1, 9, 4, 0.95, 0.9)
 COSTS = CostSpec(wear_eur_kwh=0.05, intervention_eur_kwh=0.2, failure_eur=10.0)
@@ -50,6 +50,58 @@ def action(value: float) -> np.ndarray:
 def bootstrap_target(reward: float, terminated: bool, next_value: float) -> float:
     """Target of the Gymnasium documentation. It ignores `truncated`."""
     return reward + 0.99 * (not terminated) * next_value
+
+
+def forecast_environment(following: TickData | None = None) -> BatteryEnv:
+    """Three steps. The second one has no forecast, and the third one has an older vintage."""
+    env = environment(TICK, TICK, TICK, following=following)
+    spec = env._spec
+
+    def vintage(tick: int, first: float) -> ForecastVintage:
+        return ForecastVintage(
+            issued_at=spec.time_of(tick),
+            available_at=spec.time_of(tick) + timedelta(minutes=1),
+            step_hours=HOURS,
+            targets=tuple(
+                ForecastSeries(name, unit, (first + row, None, first + row + 0.5))
+                for row, (name, unit) in enumerate(UNITS.items())
+            ),
+            model_hash="a" * 64,
+        )
+
+    current = replace(vintage(0, 10.0), available_at=spec.start_utc)
+    forecasts = (current, None, vintage(1, 20.0), *([None] if following else []))
+    return BatteryEnv(env._limits, COSTS, replace(spec, forecasts=forecasts))
+
+
+class ForecastTest(unittest.TestCase):
+    def test_interface_passes_the_check_of_gymnasium(self) -> None:
+        for following in (None, TICK):
+            with self.subTest(following=following), warnings.catch_warnings():
+                warnings.simplefilter("error")
+                warnings.filterwarnings("ignore", message=".*infinity.*")
+                check_env(forecast_environment(following), skip_render_check=True)
+
+    def test_missing_forecast_marked(self) -> None:
+        env = forecast_environment()
+        seen = [env.reset()[0], *(env.step(action(0.0))[0] for _ in range(3))]
+        rows = np.arange(4.0)[:, None]
+        # Column 0 is always the step of the decision, also for the older vintage at tick 2.
+        for tick, values, mask in (
+            (0, rows + np.array([10.0, 0.0, 10.5]), [1, 0, 1]),
+            (1, np.zeros((4, 3)), [0, 0, 0]),
+            (2, np.where([False, True, False], rows + 20.5, 0.0), [0, 1, 0]),
+            (3, np.zeros((4, 3)), [0, 0, 0]),
+        ):
+            with self.subTest(tick=tick):
+                expected = np.where(mask, values, 0.0)
+                np.testing.assert_array_equal(seen[tick]["forecast"], expected)
+                np.testing.assert_array_equal(seen[tick]["forecast_mask"], [mask] * 4)
+
+    def test_observation_without_forecasts_has_no_entry(self) -> None:
+        env = environment(TICK)
+        self.assertNotIn("forecast", env.reset()[0])
+        self.assertNotIn("forecast_mask", env.observation_space.spaces)
 
 
 class BatteryEnvTest(unittest.TestCase):

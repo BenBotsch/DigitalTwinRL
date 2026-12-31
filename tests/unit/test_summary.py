@@ -42,6 +42,7 @@ def steps(
                 battery_available=True,
                 grid_available=True,
                 remaining_hours=(len(grid_kw) - tick) * step_hours,
+                forecast=None,
             ),
             requested_kw=0.0,
             executed_kw=0.0,
