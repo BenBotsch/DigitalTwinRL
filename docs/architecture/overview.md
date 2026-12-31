@@ -93,6 +93,8 @@ g_t=L_t-PV_t+p_t,\quad
 C_t=\Delta t\left(c^{buy}_t\max(g_t,0)-c^{sell}_t\max(-g_t,0)+c^{wear}|p_t|\right).
 $$
 
+A tariff can also contain a peak charge. Each step then costs $c^{peak}\max(g_t-z_t,0)$ in addition, where $z_t$ is the highest import of the billing period before the step.
+
 $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a linear substitute model. The physical limits have to hold before the step. The permitted charging power is at most $(E_{max}-E_t)/(\eta_c\Delta t)$ and the permitted discharge at most $(E_t-E_{min})\eta_d/\Delta t$. Device and grid limits are intersected with these. If the intersection is empty, the step is reported as unsolvable and raises a defined simulation error. Energy is never corrected silently at the end.
 
 ## Episode and environment
@@ -121,8 +123,15 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 |---|---|---|
 | `idle@1` | D0 | Always requests zero |
 | `rule@1` | D1 | Charges at a low price, stores a surplus and covers the net load at a high price |
+| `mpc@1` | D2 | Plans all predicted steps again for each decision and requests the first one |
 
 `fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are defined in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
+
+## MPC
+
+`MpcController` in `src/digitaltwinrl/adapters/highs/` writes the [planning problem](../research/experiments.md) as a mixed-integer linear problem with Pyomo and solves it with HiGHS. It needs the optional dependency `digitaltwinrl[highs]`. `load_controllers` imports only the strategies that are named in its call, so the others work without these packages. `MpcController.plan` returns the whole plan for a figure or a test.
+
+The MPC sees the forecast in its observation and nothing else about the future. Without a forecast it requests zero. The rules, including those for the peak charge, are defined in [ADR-013](../adr/ADR-013-peak-charge-and-mpc.md).
 
 ## Forecasts
 

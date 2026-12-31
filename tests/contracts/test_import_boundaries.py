@@ -22,7 +22,7 @@ LAYERS = {
     "bootstrap": {"domain", "ports", "application", "adapters", "bootstrap"},
 }
 # Only adapters may use third-party packages. Such a package is added here and to pyproject.toml.
-THIRD_PARTY = {"gymnasium", "numpy"}
+THIRD_PARTY = {"gymnasium", "numpy", "pyomo"}
 
 
 def imported_modules(source: str, package: tuple[str, ...]) -> set[str]:

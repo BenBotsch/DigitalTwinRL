@@ -9,7 +9,7 @@ The shared objects such as `RunSpec`, `Score` and `Artifact`, the entity diagram
 | ForecastVintage | issued_at, available_at, targets, horizon, units, model_hash | The available time is not later than the decision time |
 | StepRecord | episode, tick, observation, request, executed, reward, energy_before, energy_after, scenario digest, step length, grid power, cost, event | Exactly one execution per tick |
 | ConstraintEvent | tick, bound, requested, projected, cause, conflict, violation, infeasible | An intervention and a physical violation are different quantities |
-| EpisodeSummary | terminal_kwh, cost_eur, energy_cost_eur, imports_kwh, max_kw, throughput_kwh, load_factor, ramp_kw, interventions, violations, failure, worst_week, steps, step length, episode, scenario digest | Can be rebuilt completely from the single rows |
+| EpisodeSummary | terminal_kwh, cost_eur, energy_cost_eur, peak_cost_eur, imports_kwh, max_kw, throughput_kwh, load_factor, ramp_kw, interventions, violations, failure, worst_week, steps, step length, episode, scenario digest | Can be rebuilt completely from the single rows |
 | TwinCalibration | plant_rev, identification_window, parameter_bounds, residuals | Identification uses the training period only |
 
 `ConstraintEvent` belongs to `src/digitaltwinrl/domain/constraints/`. An intervention is the difference between the projected and the requested power of a solvable step. A violation is the power that is missing to meet a grid limit, and it exists only for an unsolvable step. `conflict` names the limit of the battery that contradicts the cause.
@@ -26,13 +26,15 @@ A price may be negative. A predicted power is a positive amount like the measure
 
 ## Step record
 
-`StepRecord` in `src/digitaltwinrl/domain/episode/` belongs to one decision. `JsonlEpisodeLog` in `src/digitaltwinrl/adapters/jsonl/` stores one record per line, and one file can contain several episodes. The log rejects a tick that is missing or repeated. It is made for one writer at a time. The schema is `step-record@2`. It adds the forecast to the observation, which is `null` if there is none.
+`StepRecord` in `src/digitaltwinrl/domain/episode/` belongs to one decision. `JsonlEpisodeLog` in `src/digitaltwinrl/adapters/jsonl/` stores one record per line, and one file can contain several episodes. The log rejects a tick that is missing or repeated. It is made for one writer at a time. The schema is `step-record@3`. The observation contains the forecast and the peak of the billing period, which are `null` if there is none. The cost contains the peak charge of the step.
 
 Amounts of money are decimal strings, and all other values are JSON numbers. An unsolvable step has a record without executed power, grid power, energy after the step and cost. [episodes.jsonl](../../data/fixtures/doubled-hour/episodes.jsonl) is an example.
 
 ## Episode summary
 
 `summarise` in `src/digitaltwinrl/domain/episode/` calculates an `EpisodeSummary` from the records of one episode and from nothing else. `EpisodeSummary.metrics` returns the values under the names in [metrics.yaml](../../protocols/twin.battery/v1/metrics.yaml). Each entry of this file has the fields of the `MetricSpec` of ResearchKit.
+
+`EpisodeSummary.metrics` rejects an episode with a peak charge, because `twin.battery@1` has no metric that contains it ([ADR-013](../adr/ADR-013-peak-charge-and-mpc.md)).
 
 A value that does not exist is `None` and never zero. This applies to the load factor without import, to the worst week of a short episode and to the totals of a failed one. The rules are defined in [ADR-009](../adr/ADR-009-summary-of-an-episode.md).
 
@@ -42,13 +44,13 @@ A value that does not exist is `None` and never zero. This applies to the load f
 
 | Field | Content |
 |---|---|
-| `schema_rev` | Always `scenario@1` |
+| `schema_rev` | `scenario@1`, or `scenario@2` for a tariff with a peak charge |
 | `scenario_id` | Lower-case name |
 | `clock_utc` | Start of the first step in UTC |
 | `step_hours` | Length of every step, at most 24 hours |
 | `battery` | Limits and efficiencies of the battery and `initial_kwh` |
 | `limits` | `max_import_kw`, `max_export_kw` and `max_ramp_kw_per_h`, which is `null` without a ramp limit |
-| `costs` | `wear_eur_kwh`, `intervention_eur_kwh` and `failure_eur` |
+| `costs` | `wear_eur_kwh`, `intervention_eur_kwh` and `failure_eur`. In `scenario@2` also `peak_charge` with `eur_kw` and `previous_kw` |
 | `ticks` | One entry per step with `time`, `load_kw`, `pv_kw`, `buy_eur_kwh` and `sell_eur_kwh` |
 | `following` | Entry after the last step if the episode is only cut off, or `null` if the horizon is truly finite |
 | `scenario_seed`, `policy_seed` | Whole numbers that are not negative |

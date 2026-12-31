@@ -10,10 +10,11 @@ from typing import Any
 from ..adapters.jsonl import parse_object
 from ..domain.constraints import ConstraintSet, ConstraintSpec
 from ..domain.episode import MEASUREMENTS, EpisodeSpec, Scenario, TickData
-from ..domain.tariff import CostSpec
+from ..domain.tariff import CostSpec, PeakCharge
 from .plant import create_plant
 
-SCHEMA = "scenario@1"
+SCHEMAS = ("scenario@1", "scenario@2")
+"""Known formats. The second one adds a peak charge, and it is used for such tariffs only."""
 FIELDS = {
     "schema_rev", "scenario_id", "clock_utc", "step_hours", "battery", "limits", "costs",
     "ticks", "following", "scenario_seed", "policy_seed",
@@ -34,8 +35,8 @@ def load_scenario(path: Path) -> Scenario:
     data = path.read_bytes()
     content = parse_object(data)
     _check_names("scenario", content, FIELDS)
-    if content["schema_rev"] != SCHEMA:
-        raise ValueError(f"schema_rev is not {SCHEMA}")
+    if content["schema_rev"] not in SCHEMAS:
+        raise ValueError(f"schema_rev is none of {SCHEMAS}")
     name = content["scenario_id"]
     if not (isinstance(name, str) and IDENTIFIER.fullmatch(name)):
         raise ValueError("scenario_id must consist of lower-case letters, digits, '.', '_' and '-'")
@@ -48,7 +49,7 @@ def load_scenario(path: Path) -> Scenario:
         id=name,
         sha256=sha256(data).hexdigest(),
         limits=limits,
-        costs=_costs(content["costs"]),
+        costs=_costs(content["costs"], with_peak=content["schema_rev"] == SCHEMAS[1]),
         spec=_episode(content, initial_kwh),
         scenario_seed=_seed("scenario_seed", content),
         policy_seed=_seed("policy_seed", content),
@@ -121,10 +122,17 @@ def _limits(value: object) -> ConstraintSpec:
     )
 
 
-def _costs(value: object) -> CostSpec:
+def _costs(value: object, *, with_peak: bool) -> CostSpec:
     costs = _object("costs", value)
-    _check_names("costs", costs, {"wear_eur_kwh", "intervention_eur_kwh", "failure_eur"})
-    return CostSpec(**{name: _number(name, entry) for name, entry in costs.items()})
+    names = {"wear_eur_kwh", "intervention_eur_kwh", "failure_eur"}
+    _check_names("costs", costs, names | ({"peak_charge"} if with_peak else set()))
+    charge = None
+    if with_peak:
+        fields = _object("peak_charge", costs["peak_charge"])
+        _check_names("peak_charge", fields, {"eur_kw", "previous_kw"})
+        charge = PeakCharge(**{name: _number(name, entry) for name, entry in fields.items()})
+    numbers = {name: _number(name, costs[name]) for name in names}
+    return CostSpec(**numbers, peak_charge=charge)
 
 
 def _check_names(

@@ -42,6 +42,8 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
     - `forecast` exists only if the episode has forecasts. It holds one row per entry of
       `MEASUREMENT_ORDER` and one column per step from the current one. `forecast_mask` is 0 for
       a step without a forecast, which is reported as 0.
+    - `peak_kw` exists only if the tariff has a peak charge. It is the highest import of the
+      billing period so far.
 
     A finite horizon and a failed episode terminate. A cut-off episode is truncated.
     """
@@ -69,6 +71,8 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
             shape = (len(MEASUREMENTS), spec.horizon_steps)
             spaces["forecast"] = gym.spaces.Box(-np.inf, np.inf, shape, np.float64)
             spaces["forecast_mask"] = gym.spaces.MultiBinary(shape)
+        if costs.peak_charge is not None:
+            spaces["peak_kw"] = _unbounded(1)
         self.observation_space = gym.spaces.Dict(spaces)
         self.action_space = gym.spaces.Box(-1.0, 1.0, (1,), np.float32)
 
@@ -134,6 +138,8 @@ class BatteryEnv(gym.Env[Arrays, NDArray[np.float32]]):
         }
         if seen.remaining_hours is not None:
             arrays["remaining_hours"] = np.array([seen.remaining_hours], dtype=np.float64)
+        if seen.peak_kw is not None:
+            arrays["peak_kw"] = np.array([seen.peak_kw], dtype=np.float64)
         if self._spec.forecasts:
             window = seen.forecast.window(seen.time_utc) if seen.forecast else {}
             gap = (None,) * self._spec.horizon_steps
@@ -166,6 +172,7 @@ def _step_info(transition: Transition) -> dict[str, Any]:
         "energy_eur": cost.energy_eur,
         "wear_eur": cost.wear_eur,
         "intervention_eur": cost.intervention_eur,
+        "peak_eur": cost.peak_eur,
         "intervention_kw": event.intervention_kw if event else 0.0,
     }
     if event:

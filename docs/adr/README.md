@@ -16,3 +16,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-010](ADR-010-controller-interface-and-price-rule.md) | Controller interface and price rule | accepted |
 | [ADR-011](ADR-011-terminal-energy-and-return.md) | Terminal energy and return to the target | accepted |
 | [ADR-012](ADR-012-forecast-vintages.md) | Forecast vintages and the simulated error | accepted |
+| [ADR-013](ADR-013-peak-charge-and-mpc.md) | Peak charge and planning problem of the MPC | proposed |

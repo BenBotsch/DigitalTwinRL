@@ -14,7 +14,7 @@ from ...domain.episode import Measurement, Observation, StepRecord
 from ...domain.tariff import ForecastSeries, ForecastVintage, StepCost
 from .strict import parse_object
 
-SCHEMA = "step-record@2"
+SCHEMA = "step-record@3"
 START = f'{{"schema_rev":"{SCHEMA}"'.encode()
 
 

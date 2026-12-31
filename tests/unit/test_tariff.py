@@ -15,7 +15,14 @@ def plant_step(executed_kw: float, grid_kw: float) -> PlantStep:
 
 class StepCostTest(unittest.TestCase):
     def cost(self, step: PlantStep, price: Price, intervention_kw: float = 0.0):
-        return step_cost(step, price, COSTS, step_hours=0.25, intervention_kw=intervention_kw)
+        return step_cost(
+            step,
+            price,
+            COSTS,
+            step_hours=0.25,
+            intervention_kw=intervention_kw,
+            peak_kw=None,
+        )
 
     def test_worked_step(self) -> None:
         # 0.2 kWh of feed-in at 0.08 EUR and 1 kWh of throughput at 0.05 EUR.

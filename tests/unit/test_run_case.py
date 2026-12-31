@@ -267,7 +267,7 @@ class JsonlEpisodeLogTest(unittest.TestCase):
         without_grid = {name: value for name, value in row.items() if name != "grid_kw"}
         for wrong in (
             {**row, "colour": "red"},
-            {**row, "schema_rev": "step-record@1"},
+            {**row, "schema_rev": "step-record@2"},
             {**row, "reward_eur": "much"},
             {**row, "event": {"cause": "unknown"}},
             {**row, "observation": None},

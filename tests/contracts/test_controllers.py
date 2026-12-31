@@ -1,5 +1,6 @@
 """Contract test of the strategies and check of their registration."""
 
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -37,7 +38,8 @@ class Fake:
 
 class ControllerContractTest(unittest.TestCase):
     def test_controller_contract(self) -> None:
-        classes = load_controllers()
+        # The test of `mpc@1` needs its solver and is part of the integration tests.
+        classes = load_controllers("idle@1", "rule@1")
         self.assertEqual(classes, {"idle@1": IdleController, "rule@1": PriceRule})
         training = [load_scenario(FIXTURES / "reference-days/train.json")]
         thresholds = fit_thresholds(training, low_share=0.25, high_share=0.75)
@@ -112,6 +114,24 @@ class RegistrationTest(unittest.TestCase):
         self.install("foreign", "rule.v1 = digitaltwinrl.domain.controller:PriceRule")
         with self.assertRaisesRegex(ValueError, "foreign.*not approved"):
             load_controllers()
+
+    def test_only_the_named_strategies_are_imported(self) -> None:
+        # Another strategy may need a package that is not installed.
+        code = (
+            "import sys; from digitaltwinrl.bootstrap import load_controllers; "
+            "load_controllers('idle@1'); print('pyomo' in sys.modules)"
+        )
+        output = subprocess.run(
+            [sys.executable, "-c", code], capture_output=True, text=True, check=False
+        )
+        self.assertEqual(output.stdout.strip(), "False", output.stderr)
+        with self.assertRaisesRegex(ValueError, "unknown@1"):
+            load_controllers("unknown@1")
+
+    def test_unknown_strategy_stops_even_if_it_is_not_requested(self) -> None:
+        self.install("foreign", "extra.v1 = unapproved:Strategy")
+        with self.assertRaisesRegex(ValueError, "not approved"):
+            load_controllers("idle@1")
 
     def test_second_copy_is_rejected(self) -> None:
         self.install("DigitalTwinRL", "rule.v1 = digitaltwinrl.domain.controller:PriceRule")

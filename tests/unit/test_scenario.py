@@ -106,7 +106,7 @@ class ScenarioTest(unittest.TestCase):
         cases: dict[str, Any] = {
             "following": without_following,
             "colour": content(colour="red"),
-            "schema_rev": content(schema_rev="scenario@2"),
+            "schema_rev": content(schema_rev="scenario@3"),
             "scenario_id": content(scenario_id="Building A/1"),
             "scenario_seed": content(scenario_seed=True),
             "policy_seed": content(policy_seed=-1),

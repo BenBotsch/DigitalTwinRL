@@ -11,6 +11,7 @@ from digitaltwinrl.application import run_case, with_forecasts
 from digitaltwinrl.bootstrap import load_scenario
 from digitaltwinrl.domain.controller import Controller, Setting
 from digitaltwinrl.domain.episode import MEASUREMENTS, Observation, Scenario, StepRecord
+from digitaltwinrl.domain.tariff import PeakCharge
 
 FIXTURES = Path(__file__).resolve().parents[2] / "data/fixtures"
 CASES = ("reference-days/test.json", "doubled-hour/scenario.json")
@@ -35,7 +36,13 @@ def contract_problems(name: str, create: Callable[[Setting], Controller]) -> lis
     for case in CASES:
         plain = load_scenario(FIXTURES / case)
         port = SyntheticForecast(plain, error=0.2, horizon_steps=8)
-        for text, scenario in (("", plain), (" with forecast", with_forecasts(plain, port))):
+        known = with_forecasts(plain, port)
+        charge = replace(known.costs, peak_charge=PeakCharge(eur_kw=2.0, previous_kw=1.0))
+        for text, scenario in (
+            ("", plain),
+            (" with forecast", known),
+            (" with forecast and peak charge", replace(known, costs=charge)),
+        ):
             records = run_case(scenario, create, MemoryLog())
             found = _check(name, create, scenario, records)
             problems += [f"{case}{text}: {problem}" for problem in found]

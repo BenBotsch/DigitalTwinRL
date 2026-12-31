@@ -15,7 +15,13 @@ from digitaltwinrl.adapters.gymnasium import MEASUREMENT_ORDER, BatteryEnv
 from digitaltwinrl.domain.constraints import ConstraintSet, ConstraintSpec
 from digitaltwinrl.domain.episode import EpisodeSpec, TickData
 from digitaltwinrl.domain.plant import BatterySpec, Plant
-from digitaltwinrl.domain.tariff import UNITS, CostSpec, ForecastSeries, ForecastVintage
+from digitaltwinrl.domain.tariff import (
+    UNITS,
+    CostSpec,
+    ForecastSeries,
+    ForecastVintage,
+    PeakCharge,
+)
 
 BATTERY = BatterySpec(1, 9, 4, 0.95, 0.9)
 COSTS = CostSpec(wear_eur_kwh=0.05, intervention_eur_kwh=0.2, failure_eur=10.0)
@@ -29,10 +35,11 @@ def environment(
     following: TickData | None = None,
     initial_kwh: float = 5.0,
     limits: ConstraintSpec | None = None,
+    costs: CostSpec = COSTS,
 ) -> BatteryEnv:
     return BatteryEnv(
         ConstraintSet(Plant(BATTERY), limits or ConstraintSpec(20, 20)),
-        COSTS,
+        costs,
         EpisodeSpec(
             start_utc=datetime(2026, 1, 5, 6, tzinfo=UTC),
             step_hours=HOURS,
@@ -102,6 +109,26 @@ class ForecastTest(unittest.TestCase):
         env = environment(TICK)
         self.assertNotIn("forecast", env.reset()[0])
         self.assertNotIn("forecast_mask", env.observation_space.spaces)
+
+
+class PeakChargeTest(unittest.TestCase):
+    def test_peak_of_the_billing_period_is_visible(self) -> None:
+        env = environment(TICK, TICK, costs=replace(COSTS, peak_charge=PeakCharge(2.0, 1.0)))
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            warnings.filterwarnings("ignore", message=".*infinity.*")
+            check_env(env, skip_render_check=True)
+        observation, _ = env.reset()
+        self.assertEqual(observation["peak_kw"].tolist(), [1.0])
+        observation, reward, _, _, info = env.step(action(0.0))
+        self.assertEqual(observation["peak_kw"].tolist(), [3.2])
+        self.assertAlmostEqual(info["peak_eur"], 2.0 * 2.2)
+        self.assertAlmostEqual(reward, -(info["energy_eur"] + info["peak_eur"]))
+
+    def test_tariff_without_a_charge_has_no_entry(self) -> None:
+        env = environment(TICK)
+        self.assertNotIn("peak_kw", env.observation_space.spaces)
+        self.assertNotIn("peak_kw", env.reset()[0])
 
 
 class BatteryEnvTest(unittest.TestCase):

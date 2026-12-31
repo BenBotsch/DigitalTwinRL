@@ -1,11 +1,11 @@
 {
   "id": "doubled-hour-episodes",
-  "revision": "2",
-  "sha256": "a37c72e4972d44ce9f3b1f771454f6ef25f2e6bc7b6c192a4a6234d6f0fbc38f",
+  "revision": "3",
+  "sha256": "24fb128fd04cf008eb5c680dbf5297f4094b6bc5df9c5839ca6f199963aa2f83",
   "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/data/fixtures/doubled-hour/episodes.jsonl",
   "license_ref": "MIT",
   "allowed_uses": ["demo", "testing"],
   "sensitivity": "public",
   "group_key": "episode",
-  "schema_rev": "step-record@2"
+  "schema_rev": "step-record@3"
 }

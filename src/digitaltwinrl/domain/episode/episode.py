@@ -160,6 +160,7 @@ class Observation:
         grid_available: False during an outage of the grid.
         remaining_hours: Time to the end of a finite horizon, otherwise None.
         forecast: Newest forecast that is available now, or None if there is none.
+        peak_kw: Highest import of the billing period so far, or None without a peak charge.
     """
 
     tick: int
@@ -171,6 +172,7 @@ class Observation:
     grid_available: bool
     remaining_hours: float | None
     forecast: ForecastVintage | None
+    peak_kw: float | None
 
 
 @dataclass(frozen=True, slots=True)
@@ -212,6 +214,8 @@ class Episode:
         self._tick = 0
         self._energy_kwh = spec.initial_kwh
         self._previous_kw: float | None = None
+        charge = costs.peak_charge
+        self._peak_kw = None if charge is None else charge.previous_kw
         self._failure: EpisodeFailure | None = None
         self._battery_available = self._grid_available = True
         self._received = dict.fromkeys(MEASUREMENTS, Measurement(None, False))
@@ -251,6 +255,7 @@ class Episode:
             grid_available=self._grid_available,
             remaining_hours=remaining if spec.finite_horizon else None,
             forecast=spec.forecasts[self._tick] if self._tick < len(spec.forecasts) else None,
+            peak_kw=self._peak_kw,
         )
 
     def advance(self, requested_kw: float) -> Transition:
@@ -290,11 +295,14 @@ class Episode:
             self._costs,
             step_hours=step_hours,
             intervention_kw=event.intervention_kw if event else 0.0,
+            peak_kw=self._peak_kw,
         )
         transition = Transition(self._tick, requested_kw, step, cost, event)
         self._tick += 1
         self._energy_kwh = step.energy_after_kwh
         self._previous_kw = step.executed_kw
+        if self._peak_kw is not None:
+            self._peak_kw = max(self._peak_kw, step.grid_kw)
         self._measure()
         return transition
 

@@ -43,8 +43,11 @@ class EpisodeSummary:
         step_hours: Length of every step, to which `ramp_kw` refers.
         steps: Number of executed steps.
         terminal_kwh: Stored energy after the last step.
-        cost_eur: Energy, wear and interventions. The penalty of a failure is no cost.
+        cost_eur: Energy, wear, interventions and peak charge. The penalty of a failure is no
+            cost.
         energy_cost_eur: Import minus the payment for the feed-in.
+        peak_cost_eur: Charge for the increase of the peak, or None if the tariff has no such
+            charge.
         imports_kwh: Energy from the grid. The feed-in is not subtracted.
         max_kw: Highest import from the grid.
         throughput_kwh: Energy that the battery charged or discharged at the AC connection.
@@ -64,6 +67,7 @@ class EpisodeSummary:
     terminal_kwh: float | None
     cost_eur: float | None
     energy_cost_eur: float | None
+    peak_cost_eur: float | None
     imports_kwh: float | None
     max_kw: float | None
     throughput_kwh: float | None
@@ -79,7 +83,13 @@ class EpisodeSummary:
 
         None means that the episode has no value. The interventions of a failed episode are
         None as well, because their number covers only the time until the failure.
+
+        Raises:
+            ValueError: If the episode has a peak charge. The metric `total_cost_eur@1` is
+                fixed without it, so such a tariff needs a new version of the metrics.
         """
+        if self.peak_cost_eur is not None:
+            raise ValueError("the metrics of twin.battery@1 do not cover a peak charge")
         values: dict[str, float | None] = {
             "total_cost_eur": self.cost_eur,
             "energy_cost_eur": self.energy_cost_eur,
@@ -103,6 +113,7 @@ class _Executed:
 
     total_eur: float
     energy_eur: float
+    peak_eur: float
     import_kw: float
     battery_kw: float
     intervention: bool
@@ -140,8 +151,11 @@ def summarise(records: Sequence[StepRecord]) -> EpisodeSummary:
     imports = [step.import_kw for step in done]
     totals: dict[str, float | None] = dict.fromkeys(TOTALS)
     weeks: dict[str, WorstWeek | None] = dict.fromkeys(TOTALS)
+    peak_cost: float | None = None
     if failure is None:
         totals = {name: fsum(series[name]) for name in TOTALS}
+        if first.observation.peak_kw is not None:
+            peak_cost = fsum(step.peak_eur for step in done)
         weeks = {name: _worst_week(series[name], hours) for name in TOTALS}
     return EpisodeSummary(
         episode=first.episode,
@@ -151,6 +165,7 @@ def summarise(records: Sequence[StepRecord]) -> EpisodeSummary:
         terminal_kwh=last.energy_after_kwh,
         cost_eur=totals["total_cost_eur"],
         energy_cost_eur=totals["energy_cost_eur"],
+        peak_cost_eur=peak_cost,
         imports_kwh=totals["import_kwh"],
         max_kw=max(imports) if failure is None else None,
         throughput_kwh=totals["throughput_kwh"],
@@ -200,6 +215,7 @@ def _executed(record: StepRecord) -> _Executed:
     return _Executed(
         total_eur=record.cost.total_eur,
         energy_eur=record.cost.energy_eur,
+        peak_eur=record.cost.peak_eur,
         import_kw=max(0.0, record.grid_kw),
         battery_kw=record.executed_kw,
         intervention=event is not None,

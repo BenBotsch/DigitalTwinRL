@@ -28,7 +28,7 @@ def main(folder: Path) -> None:
         f"Limits from training until {thresholds.trained_until_utc:%Y-%m-%d %H:%M} UTC  "
         f"low {thresholds.low_eur_kwh:.4f}, high {thresholds.high_eur_kwh:.4f} EUR/kWh"
     )
-    classes = load_controllers()
+    classes = load_controllers("idle@1", "rule@1")
 
     def rule(setting: Setting) -> Controller:
         return classes["rule@1"](setting, thresholds)
