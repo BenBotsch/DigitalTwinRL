@@ -3,7 +3,9 @@
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from ..domain.controller import is_oracle
 from ..domain.episode import EpisodeSummary, StepRecord, TerminalRule, summarise
+from ..domain.tariff import POWERS
 
 
 class InvalidComparisonError(ValueError):
@@ -42,7 +44,8 @@ def compare_costs(
 
     Raises:
         InvalidComparisonError: If an episode misses the target, failed or has no real end, or
-            if the two sides do not belong together or got different forecasts.
+            if the two sides do not belong together, got different forecasts or know the
+            future. The oracle belongs to `calculate_regrets`.
         ValueError: If the records are not one complete episode.
     """
     if len(baseline) != len(candidate):
@@ -73,11 +76,13 @@ def _side(
     name: str, rule: TerminalRule, episodes: Sequence[Sequence[StepRecord]]
 ) -> list[tuple[EpisodeSummary, float]]:
     """Return summary and total cost of each episode after all checks of one side."""
-    checked = [_check(name, rule, records) for records in episodes]
+    checked = [check_episode(name, rule, records) for records in episodes]
     names = [summary.episode for summary, _ in checked]
     if len(set(names)) != len(names):
         raise InvalidComparisonError(f"the {name} contains an episode twice")
-    strategies = {episode.split("/")[1] for episode in names}
+    strategies = set(map(strategy_of, names))
+    if any(map(is_oracle, strategies)):
+        raise InvalidComparisonError(f"the {name} is an oracle, which is no competitor")
     if len(strategies) != 1:
         raise InvalidComparisonError(
             f"the {name} contains several strategies: {sorted(strategies)}"
@@ -85,9 +90,21 @@ def _side(
     return checked
 
 
-def _check(
+def strategy_of(episode: str) -> str:
+    """Return the ID of the strategy, which `run_case` writes into the name of the episode."""
+    return episode.split("/")[1]
+
+
+def check_episode(
     name: str, rule: TerminalRule, records: Sequence[StepRecord]
 ) -> tuple[EpisodeSummary, float]:
+    """Return summary and total cost of an episode whose cost can be compared.
+
+    Raises:
+        InvalidComparisonError: If the episode misses the target, failed, has no real end or
+            got a perfect forecast.
+        ValueError: If the records are not one complete episode.
+    """
     summary = summarise(records)
     prefix = f"{name} {summary.episode}"
     if summary.failure is not None:
@@ -104,4 +121,29 @@ def _check(
         raise InvalidComparisonError(
             f"{prefix} ends with {end_kwh} kWh instead of {rule.target_kwh} kWh"
         )
+    if _knows_the_future(records):
+        raise InvalidComparisonError(f"{prefix} knows the future, because its forecast is perfect")
     return summary, summary.cost_eur
+
+
+def _knows_the_future(records: Sequence[StepRecord]) -> bool:
+    """Return whether the forecast predicted every later load and generation exactly.
+
+    A price is not checked, because it can be published in advance. A power of zero is no
+    evidence, because there is no generation at night.
+    """
+    evidence = False
+    for tick, record in enumerate(records):
+        observation = record.observation
+        if observation.forecast is None:
+            continue
+        window = observation.forecast.window(observation.time_utc)
+        for name in POWERS:
+            for predicted, later in zip(window[name][1:], records[tick + 1 :], strict=False):
+                seen = later.observation.measurements[name]
+                if predicted is None or not seen.current:
+                    continue
+                if predicted != seen.value:
+                    return False
+                evidence = evidence or predicted != 0
+    return evidence

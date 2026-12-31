@@ -6,6 +6,7 @@
 | [Data contracts](architecture/data-contracts.md) | Records of an episode and the study plan |
 | [Experiments](research/experiments.md) | Hypotheses, variants, data and metrics |
 | [Research register](research/register.md) | Papers and sources with their review state |
+| [Reference report](../reports/reference-controllers.md) | Reference strategies and oracle on a constructed day |
 | [Report template](research/report-template.md) | Form of a release report |
 | [Backlog](planning/backlog.md) | Epics and features with status |
 | [Ideas](planning/ideas.md) | Later extensions without a plan |

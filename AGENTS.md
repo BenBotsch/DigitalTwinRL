@@ -33,6 +33,7 @@ A folder is created by the feature that fills it.
 | Data manifests and constructed cases | `data/` |
 | Research notes and findings | `research/` |
 | Small examples | `examples/` |
+| Generated reports with their values | `reports/`, written by a script in `scripts/` |
 | Planning | `docs/planning/` |
 | Decisions | `docs/adr/` |
 | Original German guide, unchanged | `docs/source/` |

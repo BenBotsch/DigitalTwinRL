@@ -11,7 +11,7 @@ from contracts.controllers import MemoryLog, contract_problems
 
 from digitaltwinrl.adapters.highs import MpcController
 from digitaltwinrl.adapters.synthetic import SyntheticForecast
-from digitaltwinrl.application import compare_costs, run_case, with_forecasts
+from digitaltwinrl.application import run_case, with_forecasts
 from digitaltwinrl.bootstrap import load_controllers
 from digitaltwinrl.domain.constraints import (
     Conditions,
@@ -26,8 +26,8 @@ from digitaltwinrl.domain.episode import (
     Measurement,
     Observation,
     Scenario,
-    TerminalRule,
     TickData,
+    summarise,
 )
 from digitaltwinrl.domain.plant import BatterySpec, Plant
 from digitaltwinrl.domain.tariff import (
@@ -423,16 +423,17 @@ class DecisionTest(unittest.TestCase):
             now = seen(rows, energy=energy, battery_available=False)
             self.assertIsNotNone(mpc(given).plan(now))
 
-    def test_comparison_with_equal_terminal_energy(self) -> None:
+    def test_perfect_forecast_cannot_lose(self) -> None:
         base = scenario(random_rows(Random(2), 16), setting())
         known = with_forecasts(base, SyntheticForecast(base, error=0.0, horizon_steps=16))
-        runs = [
-            run_case(known, lambda s, c=create: ReturnController(c(s), s, 5.0), MemoryLog())
-            for create in (IdleController, mpc)
-        ]
-        (pair,) = compare_costs(TerminalRule(5.0, 1e-6), [runs[0]], [runs[1]])
-        # With a perfect forecast over the whole episode the planner cannot lose.
-        self.assertLess(pair.difference_eur, 0.0)
+        costs = []
+        for create in (IdleController, mpc):
+            records = run_case(
+                known, lambda s, c=create: ReturnController(c(s), s, 5.0), MemoryLog()
+            )
+            self.assertAlmostEqual(records[-1].energy_after_kwh, 5.0)
+            costs.append(summarise(records).cost_eur)
+        self.assertLess(costs[1], costs[0])
 
 
 class RegistrationTest(unittest.TestCase):

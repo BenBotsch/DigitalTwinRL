@@ -5,6 +5,14 @@ from ..constraints import ConstraintSet
 from ..episode import Observation, Scenario
 from ..tariff import CostSpec
 
+ORACLE = "oracle@"
+"""Start of the ID of every oracle. It separates the optimistic bound from the strategies."""
+
+
+def is_oracle(controller_id: str) -> bool:
+    """Return whether an ID belongs to an oracle, also inside a shell such as the return."""
+    return controller_id.startswith(ORACLE)
+
 
 @dataclass(frozen=True, slots=True)
 class Setting:

@@ -1,0 +1,69 @@
+{
+  "command": "uv run python scripts/reference_report.py",
+  "data": "constructed",
+  "episodes": 1,
+  "scenario": {
+    "id": "building-b-test",
+    "sha256": "963236ef48532eafe8c0f13422f91d1bfaab52d352ec1ca50ec1f7162ebd3b43",
+    "steps": 24
+  },
+  "training_sha256": "6521b1ed7a3a1f837e17594e7cc49b1d8c3a8fe56f9401542e4b87afb449d2d4",
+  "forecast": {
+    "error": 0.2,
+    "horizon_steps": 24
+  },
+  "packages": {
+    "highspy": "1.16.1",
+    "pyomo": "6.11.0"
+  },
+  "strategies": {
+    "D0": {
+      "id": "idle@1_return@1_5.0",
+      "total_cost_eur@1": 5.0064,
+      "energy_cost_eur@1": 5.0064,
+      "peak_import_kw@1": 2.83,
+      "throughput_kwh@1": 0.0,
+      "interventions@1": 0,
+      "violations@1": 0,
+      "terminal_kwh": 5.0,
+      "difference_to_d0_eur": null
+    },
+    "D1": {
+      "id": "rule@1_low_0.24_high_0.34_return@1_5.0",
+      "total_cost_eur@1": 3.972571191135734,
+      "energy_cost_eur@1": 3.5796337950138506,
+      "peak_import_kw@1": 4.7,
+      "throughput_kwh@1": 19.64686980609418,
+      "interventions@1": 0,
+      "violations@1": 0,
+      "terminal_kwh": 5.0,
+      "difference_to_d0_eur": -1.033828808864266
+    },
+    "D2": {
+      "id": "mpc@1_target_5.0_weight_0.29_return@1_5.0",
+      "total_cost_eur@1": 2.746766318360284,
+      "energy_cost_eur@1": 2.266134739412916,
+      "peak_import_kw@1": 4.7,
+      "throughput_kwh@1": 24.03157894736842,
+      "interventions@1": 0,
+      "violations@1": 0,
+      "terminal_kwh": 5.0,
+      "difference_to_d0_eur": -2.2596336816397162
+    }
+  },
+  "oracle": {
+    "id": "oracle@1_target_5.0",
+    "total_cost_eur@1": 2.727768421052632,
+    "energy_cost_eur@1": 2.2471368421052635,
+    "peak_import_kw@1": 4.7,
+    "throughput_kwh@1": 24.03157894736842,
+    "interventions@1": 0,
+    "violations@1": 0,
+    "terminal_kwh": 5.0
+  },
+  "regret_eur": {
+    "D0": 2.278631578947368,
+    "D1": 1.2448027700831021,
+    "D2": 0.01899789730765189
+  }
+}

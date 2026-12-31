@@ -48,7 +48,7 @@ DigitalTwinRL/
   apps/{cli/,api/,web/}
   src/digitaltwinrl/
     domain/{plant/,tariff/,controller/,constraints/,episode/}
-    application/{run_case.py,compare.py,export_report.py}
+    application/{run_case.py,compare.py,regret.py,export_report.py}
     ports/
     adapters/{gymnasium/,jsonl/,synthetic/,highs/,stable_baselines3/,citylearn/,boptest/}
     bootstrap/
@@ -133,17 +133,23 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 The MPC sees the forecast in its observation and nothing else about the future. Without a forecast it requests zero. The rules, including those for the peak charge, are defined in [ADR-013](../adr/ADR-013-peak-charge-and-mpc.md).
 
+## Oracle and regret
+
+`Oracle` in `src/digitaltwinrl/adapters/highs/` solves the same planning problem once for the whole episode with all true values. It is an optimistic bound under the limits of the strategies and is missing in the catalogue of `load_controllers`. `calculate_regrets` in `src/digitaltwinrl/application/` replays the records of all strategies under the limits of the scenario and returns the additional cost of each one. The rules are defined in [ADR-014](../adr/ADR-014-oracle-and-regret.md).
+
+[reference_report.py](../../scripts/reference_report.py) runs D0, D1, D2 and the oracle on a constructed day and writes the [report](../../reports/reference-controllers.md). The report shows the regret apart from the comparison.
+
 ## Forecasts
 
 `ForecastPort.predict` returns the newest `ForecastVintage` that is available at the time of a decision, or `None`. `with_forecasts` in `src/digitaltwinrl/application/` asks the port for each decision of a scenario before the first run. A vintage that is available too late is rejected there. Every strategy then finds the same vintage in its `Observation`, and `BatteryEnv` returns it as the arrays `forecast` and `forecast_mask`.
 
-`SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight and belongs to the oracle. The rules are defined in [ADR-012](../adr/ADR-012-forecast-vintages.md).
+`SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight, and `compare_costs` rejects a strategy with such a forecast. The rules are defined in [ADR-012](../adr/ADR-012-forecast-vintages.md).
 
 ## Equal terminal energy
 
 `ReturnController` in `src/digitaltwinrl/domain/controller/` is a shell around any strategy. It changes a request only if the battery could otherwise not return to the target before the end of the episode. It needs a finite horizon.
 
-`compare_costs` in `src/digitaltwinrl/application/` returns the total costs of two strategies in the same scenarios. It first checks the stored energy at the start and at the end of each episode against the rule in [protocol.yaml](../../protocols/twin.battery/v1/protocol.yaml). One episode that misses the target, failed or has no real end blocks the whole comparison. The rules are defined in [ADR-011](../adr/ADR-011-terminal-energy-and-return.md).
+`compare_costs` in `src/digitaltwinrl/application/` returns the total costs of two strategies in the same scenarios. It first checks the stored energy at the start and at the end of each episode against the rule in [protocol.yaml](../../protocols/twin.battery/v1/protocol.yaml). One episode that misses the target, failed, has no real end or belongs to an oracle blocks the whole comparison. The rules are defined in [ADR-011](../adr/ADR-011-terminal-energy-and-return.md).
 
 ## Worked step
 

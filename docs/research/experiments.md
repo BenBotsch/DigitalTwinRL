@@ -85,7 +85,7 @@ Each disturbance is first applied on its own.
 | Capacity | The usable capacity is reduced |
 | Efficiency | The efficiency differs from the model |
 
-A combined stress week follows. The controller state is reset for each variant, and the training seed and scenario seed are logged. Regret is measured against an oracle solution with identical limits and is reported separately.
+A combined stress week follows. The controller state is reset for each variant, and the training seed and scenario seed are logged. Regret is measured against an oracle solution with identical limits and is reported separately ([ADR-014](../adr/ADR-014-oracle-and-regret.md)). A forecast error of zero makes a strategy an oracle, so this variant cannot take part in the comparison.
 
 ## External data and simulators
 
