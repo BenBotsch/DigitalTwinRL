@@ -2,7 +2,7 @@
 id: DT-02-01
 title: "D0 and D1: idle battery and price rule"
 epic: DT-02
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [DT-01-04]
