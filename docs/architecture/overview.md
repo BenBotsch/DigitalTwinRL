@@ -2,6 +2,78 @@
 
 DigitalTwinRL is a modular monolith. The domain contains the battery, the limits and the cost balance. Solvers, learning libraries and external simulators are adapters. Contracts, runner and statistics come from ResearchKit.
 
+## Boundaries
+
+```mermaid
+flowchart TD
+    UI["React or CLI"] --> UC["Use cases"]
+    UC --> DOM["DigitalTwinRL domain"]
+    UC --> PORT["Domain ports"]
+    IMP["Adapters and strategies"] --> PORT
+    BOOT["Composition root"] --> IMP
+    BOOT --> UC
+    UC --> RK["ResearchKit contracts"]
+    RUN["Benchmark runner"] --> UC
+    RUN --> SC["Separate scorer with references"]
+```
+
+The arrows show dependencies. The domain does not depend on the interface, databases, model vendors or the network. Only `bootstrap/` creates concrete clients. The runner hands immutable predictions to the scorer after a run has finished, and the model process has no access to the hidden references.
+
+Physics and reward logic stay in this repository and never move to ResearchKit. PredictiveMaintenanceMLOps is the model for the tracking structure, and FigureKit draws cost and state curves. ResearchKit is installed as published wheels with a lockfile of its own in this repository. The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for artifacts, uncertainty and integrations are optional.
+
+A single process with a command line is sufficient for local experiments. The [design patterns](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md) with their acceptance tests apply to all labs.
+
+## Modules
+
+| Module | Interface | First contract test |
+|---|---|---|
+| `plant` | `Plant.step` | Energy is constant without an action |
+| `tariff` | `ForecastPort.predict` | Negative prices are not clipped |
+| `controller` | `Controller.act` | No access to later forecasts |
+| `constraints` | `ConstraintSet.project` | An unsolvable step is reported explicitly |
+
+Interfaces are Python protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from user text.
+
+## Target layout
+
+Directories are created by the feature that fills them. The names are proposed in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md).
+
+```text
+DigitalTwinRL/
+  apps/{cli/,api/,web/}
+  src/digitaltwinrl/
+    domain/{plant/,tariff/,controller/,constraints/}
+    application/{run_case.py,compare.py,export_report.py}
+    ports/
+    adapters/{gymnasium/,highs/,stable_baselines3/,citylearn/,boptest/}
+    bootstrap/
+  protocols/twin.battery/v1/{protocol.yaml,metrics.yaml,splits.json}
+  data/{manifests/,fixtures/}
+  research/{papers/,hypotheses/,ablations/,findings/}
+  tests/{unit/,contracts/,integration/,regression/,e2e/}
+  reports/{figures/,tables/,limitations.md}
+```
+
+## Control loop
+
+```mermaid
+sequenceDiagram
+    participant E as Environment
+    participant F as Forecast
+    participant P as Policy
+    participant S as Limits
+    participant R as Recorder
+    E->>F: Time and state of the data
+    F->>P: Only the forecast available at that time
+    E->>P: Observation
+    P->>S: Requested power
+    S->>E: Permitted action
+    E->>R: Next state and cost
+    S->>R: Deviation and reason
+```
+
+The records of this loop are described in the [data contracts](data-contracts.md).
+
 ## Model and units
 
 Positive battery power $p$ means charging at the AC connection. With time step $\Delta t$ in hours, energy $E$ in kWh and power in kW,
@@ -23,6 +95,34 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 [battery_step.py](../../examples/battery_step.py) is the reference function. It checks the battery only. Grid limit, export rules, ramps and outages belong in a further constraint adapter. The account balance always uses the executed action, and the intervention rate needs both the requested and the executed value.
 
+## Grid coupling
+
+[coupled_step.py](../../examples/coupled_step.py) adds the grid limits to the battery function. Both limits are in kW and are positive amounts for their direction. With $n_t=L_t-PV_t$, the permitted battery power satisfies
+
+$$
+-g^{export}_{max}-n_t\leq p_t\leq g^{import}_{max}-n_t
+$$
+
+in addition to the battery limits. In the worked step without export, the discharge is limited to 3.2 kW and the grid power is zero. An empty battery with 10 kW net load and an import limit of 5 kW has no solution.
+
+The function repeats the device limit of 4 kW. The package reads it once from a validated `BatterySpec`. An unsolvable step books no invented power balance, and the episode counts as failed with its time and cause ([ADR-005](../adr/ADR-005-infeasible-step-fails-the-episode.md)). Load shedding and curtailment of photovoltaics would be additional explicit actuators with a cost model of their own.
+
+## User interface
+
+One shared cursor connects stored energy, grid power, forecast and actual prices. The requested and the executed action are separate lines.
+
+## Operation
+
+The demo, the reference controllers and all contract tests use the local CPU profile with Python 3.12, uv, JSONL or SQLite and small fixtures. Training may use a single GPU. The two available cards, a Quadro RTX 4000 and an RTX 3050, are profiled separately, and their memory is never planned as one. An out-of-memory error stays in the result as a resource failure.
+
+The [operating rules of ResearchKit](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/operations-and-security.md) contain the other profiles, the threat model, CI stages, observability and recovery. These points matter most here.
+
+- Test weeks stay in an isolated volume that only the scorer reads. A deliberately overlapping ID blocks the run.
+- Trained policies are loaded from permitted sources after a hash check, with Safetensors preferred.
+- An unavailable strategy is never replaced silently. A fallback strategy is a variant of its own.
+- CPU contract tests run on Windows and Ubuntu. Runtime is compared within one machine class only.
+- GitHub Actions are pinned to full commit SHAs with `contents: read` as the default permission.
+
 ## Later components
 
-Kalman filter, EKF, UKF or particle filter can estimate noisy states. ARX, NARX, SINDy and neural ODE serve identification. PID, LQR and MPC suit thermal extensions. TD3, offline reinforcement learning with IQL or CQL, multi-agent learning with MAPPO and multi-objective optimisation with NSGA-II are later candidates. SimPy covers discrete events, and OpenModelica with FMI covers coupled physical models.
+State estimation, identification, thermal extensions and further learning methods are listed as [ideas](../planning/ideas.md).

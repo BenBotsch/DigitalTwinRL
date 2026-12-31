@@ -22,6 +22,8 @@ Measure the cost without control and with a simple rule.
 
 - Price limits determined on training data
 - Rule for photovoltaic surplus
+- `Controller.act` as the common interface of all strategies
+- Registration as an approved entry point with an immutable ID and a version
 
 ## Not in scope
 
@@ -30,16 +32,18 @@ The limits of the epic apply.
 ## Acceptance
 
 - [ ] The rule uses no test prices
+- [ ] Both strategies pass the same contract test
 
 The [definition of done](../definition-of-done.md) applies as well.
 
 ## Tests
 
 - `thresholds_from_train_only`
+- `controller_contract`
 
 ## Expected artifacts
 
-- `plugins/baseline/`
+- `src/digitaltwinrl/domain/controller/`
 
 ## Depends on
 
@@ -47,8 +51,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Section 3 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).

@@ -23,6 +23,8 @@ Replay any episode from its record.
 - Scenario format from `examples/scenario.json`
 - Separate scenario seed and policy seed
 - Import tests for UTC, daylight saving time and doubled hours
+- `StepRecord` with observation, requested and executed action, reward and energy before and after the step
+- Use case that runs one scenario
 
 ## Not in scope
 
@@ -32,6 +34,7 @@ The limits of the epic apply.
 
 - [ ] The same seeds yield the same trajectory
 - [ ] A restart in the middle of an episode continues correctly
+- [ ] Each tick has exactly one execution
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -40,11 +43,13 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `deterministic_reset`
 - `restart`
 - `dst_import`
+- `one_execution_per_tick`
 
 ## Expected artifacts
 
-- `data/synthetic_examples/`
+- `data/fixtures/`
 - `episodes.jsonl`
+- `src/digitaltwinrl/application/run_case.py`
 
 ## Depends on
 
@@ -53,8 +58,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Sections 2 and 3 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).

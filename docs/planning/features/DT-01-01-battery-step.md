@@ -23,6 +23,8 @@ Move the reference function into a tested domain module.
 - Function from `examples/battery_step.py`
 - Positive power means charging at the AC connection
 - Limits applied before the step
+- Validated `BatterySpec` as the only source of the battery limits
+- `Plant.step` as the interface of the module
 
 ## Not in scope
 
@@ -33,6 +35,7 @@ The limits of the epic apply.
 - [ ] The worked step ends at about 3.94737 kWh and feeds 0.8 kW into the grid
 - [ ] NaN and an invalid efficiency are rejected
 - [ ] Energy is never corrected silently at the end
+- [ ] The energy stays constant without an action
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -43,10 +46,12 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `nan_rejected`
 - `invalid_efficiency`
 - `worked_step`
+- `idle_keeps_energy`
 
 ## Expected artifacts
 
-- `src/digitaltwinrl/domain/battery.py`
+- `src/digitaltwinrl/domain/plant/`
+- Test report, fixture manifest and known limits
 
 ## Depends on
 
@@ -54,8 +59,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Sections 3 and 7 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).

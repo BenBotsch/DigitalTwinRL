@@ -37,4 +37,4 @@ A wholesale price is not a household tariff.
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. The deliverable and the acceptance are repeated in section 7 of the [detailed guide](../../source/DigitalTwinRL.md).

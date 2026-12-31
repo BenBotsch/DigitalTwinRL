@@ -22,6 +22,7 @@ Enforce hard limits independently of the reward.
 
 - Same projection for all strategies
 - Requested action, executed action and reason per step
+- `ConstraintEvent` from [DT-01-02](DT-01-02-constraint-adapter.md) for each deviation
 
 ## Not in scope
 
@@ -31,6 +32,7 @@ The limits of the epic apply.
 
 - [ ] No strategy can disable the projection
 - [ ] The intervention rate is part of each report
+- [ ] The report marks a policy that constantly presses against the limits
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -38,6 +40,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `projection_always_active`
 - `both_actions_logged`
+- `constant_intervention_flagged`
 
 ## Expected artifacts
 
@@ -49,8 +52,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Sections 1 and 2 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended.

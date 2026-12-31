@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "study_id": "dt-pilot-001",
+  "protocol": "twin.battery@1",
+  "dataset": "digitaltwinrl-fixtures@1",
+  "split": "scenario_block@1",
+  "variants": [
+    {"id": "mpc", "controller": "mpc@1"},
+    {"id": "sac", "controller": "sac@1"}
+  ],
+  "fixed": {"step_minutes": 15, "horizon_steps": 96, "initial_kwh": 5, "terminal_kwh": 5},
+  "seeds": [17, 29, 43],
+  "primary": "total_cost_eur@1",
+  "resampling_unit": "scenario_block",
+  "failure_policy": "keep_in_denominator",
+  "network": "disabled"
+}

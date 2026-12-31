@@ -23,6 +23,8 @@ Let visitors change the forecast error and compare the strategies.
 - Synchronised time series of stored energy, grid power, price, interventions and total cost
 - Slider for the forecast error
 - Selection of one time step in all strategies
+- Shared cursor for stored energy, grid power, forecast and actual prices
+- Requested and executed action as separate lines
 
 ## Not in scope
 
@@ -32,6 +34,7 @@ The limits of the epic apply.
 
 - [ ] The demo replays stored episodes on a CPU
 - [ ] Energy cost and total cost are shown separately
+- [ ] The demo calls itself a simulation model
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -39,6 +42,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `demo_smoke`
 - `synchronised_selection`
+- `requested_and_executed_visible`
 
 ## Expected artifacts
 
@@ -51,8 +55,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md), [chapter 11](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/11-operations.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md), [chapter 11](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/11-operations.md) of the guide. Sections 1 and 3 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended.

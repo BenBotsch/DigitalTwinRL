@@ -21,6 +21,7 @@ Compare results on established simulators.
 ## Scope
 
 - Adapter for initialisation, forecast, step and KPI query
+- KPIs for cost, grid load and self-consumption kept apart
 
 ## Not in scope
 
@@ -30,6 +31,7 @@ The limits of the epic apply.
 
 - [ ] The domain layer imports neither simulator
 - [ ] Differences in units and sign are tested
+- [ ] Simulator formats are translated in the adapter only
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -37,10 +39,12 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `adapter_contract`
 - `unit_conversion`
+- `kpi_mapping`
 
 ## Expected artifacts
 
-- `src/digitaltwinrl/adapters/`
+- `src/digitaltwinrl/adapters/citylearn/`
+- `src/digitaltwinrl/adapters/boptest/`
 
 ## Depends on
 
@@ -48,8 +52,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Sections 2 and 3 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended and planned paths changed as proposed in [ADR-004](../../adr/ADR-004-layout-and-protocol-name.md).

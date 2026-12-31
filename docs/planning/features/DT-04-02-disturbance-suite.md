@@ -22,6 +22,9 @@ Measure how the strategies behave under disturbances.
 
 - Sensor outage, price change and wrong battery parameters
 - Hierarchical evaluation over scenarios and training seeds
+- Single disturbances with a change of the price sign, four missing measurements, a forecast that arrives one step late, reduced capacity and a changed efficiency
+- Combined stress week after the single disturbances
+- Regret against an oracle with identical limits
 
 ## Not in scope
 
@@ -31,6 +34,8 @@ The limits of the epic apply.
 
 - [ ] All strategies face the same disturbances
 - [ ] Violations and interventions are reported next to the cost
+- [ ] The controller state is reset for each variant
+- [ ] Training seed and scenario seed are logged for each variant
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -39,6 +44,10 @@ The [definition of done](../definition-of-done.md) applies as well.
 - `sensor_outage`
 - `price_shift`
 - `model_mismatch`
+- `late_forecast`
+- `reduced_capacity`
+- `combined_stress_week`
+- `controller_reset`
 
 ## Expected artifacts
 
@@ -50,8 +59,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 4](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/04-benchmarks.md), [chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 4](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/04-benchmarks.md), [chapter 7](../../source/07-digitaltwinrl.md) of the guide. Section 2 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended.

@@ -22,6 +22,7 @@ Show the optimistic bound under the same physical limits.
 
 - Same model and limits as D2
 - Separate label in each report
+- Regret of each strategy against the oracle
 
 ## Not in scope
 
@@ -31,6 +32,7 @@ The limits of the epic apply.
 
 - [ ] No other strategy can request future data
 - [ ] The oracle never appears in the ranking
+- [ ] Regret is calculated under identical limits and reported separately
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -38,6 +40,7 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 - `future_access_denied`
 - `oracle_not_ranked`
+- `oracle_uses_identical_limits`
 
 ## Expected artifacts
 
@@ -49,8 +52,9 @@ The [definition of done](../definition-of-done.md) applies as well.
 
 ## Source
 
-[Chapter 7](../../source/07-digitaltwinrl.md) of the guide.
+[Chapter 7](../../source/07-digitaltwinrl.md) of the guide. Section 2 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 ## History
 
 - 2026-12-31: Created from the guide. No implementation and no measurement yet.
+- 2026-12-31: Compared with the detailed guide. Scope, acceptance and tests extended.

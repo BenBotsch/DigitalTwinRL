@@ -4,16 +4,17 @@
 
 DigitalTwinRL examines when a learned strategy saves cost compared with model predictive control. All strategies get the same information, obey the same physical limits and finish with the same stored energy.
 
-> **Status.** This repository contains the plan, a tested reference function for the battery and an example scenario. There is no environment and no trained policy yet, and nothing has been measured.
+> **Status.** This repository contains the plan, tested reference functions for the battery and the grid limits and an example scenario. There is no environment and no trained policy yet, and nothing has been measured.
 
 ## Try the battery step
 
 ```sh
 python examples/battery_step.py
+python examples/coupled_step.py
 python -m unittest discover -s tests
 ```
 
-The first command runs the assertions of the reference function and prints nothing when they hold.
+The first two commands run the assertions of the reference functions and print nothing when they hold.
 
 ## First demo
 
@@ -40,7 +41,7 @@ The first version is a simulation model. A digital twin of a real plant also nee
 - [Architecture](docs/architecture/overview.md)
 - [Experiments](docs/research/experiments.md) and [research register](docs/research/register.md)
 - [Data card](DATA_CARD.md)
-- [Backlog](docs/planning/backlog.md) with 4 epics and 17 features
+- [Backlog](docs/planning/backlog.md) with 4 epics and 21 features
 - [Decisions](docs/adr/README.md)
 - [All documents](docs/README.md)
 

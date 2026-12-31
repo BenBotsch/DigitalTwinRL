@@ -32,9 +32,11 @@ No connection to real actuators. The first version is a simulation model and not
 |---|---|---|
 | [DT-01-01](../features/DT-01-01-battery-step.md) | Battery step with physical limits | [RK-01-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-01-06-schema-export-and-compatibility.md) |
 | [DT-01-02](../features/DT-01-02-constraint-adapter.md) | Grid, export, ramp and outage limits | [DT-01-01](../features/DT-01-01-battery-step.md) |
-| [DT-01-03](../features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | [DT-01-02](../features/DT-01-02-constraint-adapter.md) |
+| [DT-01-03](../features/DT-01-03-gymnasium-environment.md) | Gymnasium environment with cost balance | [DT-01-02](../features/DT-01-02-constraint-adapter.md), [DT-01-05](../features/DT-01-05-package-scaffold.md) |
 | [DT-01-04](../features/DT-01-04-replay-and-scenarios.md) | Scenario format, deterministic reset and replay | [DT-01-03](../features/DT-01-03-gymnasium-environment.md), [RK-02-06](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/planning/features/RK-02-06-cli.md) |
+| [DT-01-05](../features/DT-01-05-package-scaffold.md) | Package with import boundaries and CI | [DT-01-01](../features/DT-01-01-battery-step.md) |
+| [DT-01-06](../features/DT-01-06-episode-summary.md) | Episode summary and grid metrics | [DT-01-04](../features/DT-01-04-replay-and-scenarios.md) |
 
 ## Source
 
-The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide.
+The epic comes from [chapter 12](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/source/12-backlog.md) of the guide. The deliverable and the acceptance are repeated in section 7 of the [detailed guide](../../source/DigitalTwinRL.md).
