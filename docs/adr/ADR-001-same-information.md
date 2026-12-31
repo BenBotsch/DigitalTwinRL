@@ -1,6 +1,6 @@
 # ADR-001 Same information and the same safety projection
 
-Status: proposed
+Status: accepted
 
 Date: 2026-12-31
 
@@ -18,4 +18,4 @@ The oracle is reported separately, because it knows the future. Interventions ar
 
 ## Origin
 
-The decision was derived from the guide. The maintainer has not confirmed it yet.
+The decision was derived from the guide. The maintainer accepted it on 2026-12-31.
