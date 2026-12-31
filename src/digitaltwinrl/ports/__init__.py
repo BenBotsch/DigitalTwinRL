@@ -12,6 +12,7 @@ from .research import (
     Runner,
     Strategy,
 )
+from .trainer import TrainedPolicy, Trainer
 
 __all__ = [
     "Case",
@@ -24,4 +25,6 @@ __all__ = [
     "PairedEvaluation",
     "Runner",
     "Strategy",
+    "TrainedPolicy",
+    "Trainer",
 ]

@@ -27,6 +27,7 @@ _MANIFEST = {
     "group_key": _NAME,
     "schema_rev": _NAME + r"@[1-9][0-9]*",
 }
+_SPLIT = {"id", "dataset_digest", "method", "seed", "partitions", "exclusions", "digest"}
 _network = {"blocked": False, "installed": False}
 
 
@@ -138,3 +139,33 @@ class FakeManifestCheck:
             raise ValueError("malformed allowed_uses")
         if not all(isinstance(use, str) and re.fullmatch(_NAME, use) for use in uses):
             raise ValueError("malformed allowed_uses")
+
+    def check_split(self, manifest: object) -> None:
+        if not isinstance(manifest, dict) or manifest.keys() != _SPLIT:
+            raise ValueError("missing or unknown field")
+        partitions, exclusions = manifest["partitions"], manifest["exclusions"]
+        if not isinstance(partitions, dict) or not partitions or not isinstance(exclusions, list):
+            raise ValueError("malformed partitions or exclusions")
+        if any(not isinstance(e, dict) or e.keys() != {"group", "reason"} for e in exclusions):
+            raise ValueError("malformed exclusion")
+        groups = [group for names in partitions.values() for group in names]
+        groups += [entry["group"] for entry in exclusions]
+        if len(set(groups)) != len(groups):
+            raise ValueError("a group is assigned twice")
+        for name in (manifest["id"], *partitions, *groups):
+            if not isinstance(name, str) or not re.fullmatch(_NAME, name):
+                raise ValueError(f"malformed name {name!r}")
+        method, seed = manifest["method"], manifest["seed"]
+        if not isinstance(method, str) or not re.fullmatch(_MANIFEST["schema_rev"], method):
+            raise ValueError("malformed method")
+        if type(seed) is not int or seed < 0:
+            raise ValueError("malformed seed")
+        if manifest["digest"] != split_digest(manifest):
+            raise ValueError("the digest does not match the content")
+
+
+def split_digest(manifest: dict[str, object]) -> str:
+    """Return the digest of every field except `id` and `digest`."""
+    content = {key: value for key, value in manifest.items() if key not in {"id", "digest"}}
+    text = json.dumps(content, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return sha256(text.encode()).hexdigest()

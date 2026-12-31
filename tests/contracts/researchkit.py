@@ -101,3 +101,6 @@ class ResearchKitPairs:
 class ResearchKitManifestCheck:
     def check(self, manifest: object) -> None:
         contracts.DatasetManifest.from_json(manifest)
+
+    def check_split(self, manifest: object) -> None:
+        contracts.SplitManifest.from_json(manifest)

@@ -35,20 +35,21 @@ A single process with a command line is sufficient for local experiments. The [d
 | `constraints` | `ConstraintSet.project` | An unsolvable step is reported explicitly |
 | `episode` | `Episode.advance` | An unsolvable step ends the episode without a balance |
 | `summary` | `summarise` | The summary follows from the step records only |
+| `training` | `TrainingPlan.select` | No group appears in two partitions |
 | `run_case` | `run_case` and `EpisodeLog` | A restart continues with the first tick without a record |
 
 Interfaces are Python protocols with typed inputs and results. A new strategy gets an approved [entry point](https://packaging.python.org/en/latest/specifications/entry-points/), an immutable ID, a version and a contract test. Nothing is imported from user text.
 
 ## Target layout
 
-Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The folder `jsonl/` was added by DT-01-04 and `synthetic/` by DT-02-05. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
+Directories are created by the feature that fills them. The names are set in [ADR-004](../adr/ADR-004-layout-and-protocol-name.md), and [ADR-007](../adr/ADR-007-observation-reward-and-end-of-an-episode.md) adds the folder `episode/`. The folder `jsonl/` was added by DT-01-04 and `synthetic/` by DT-02-05. DT-03-01 added `training/` to the domain. The guide calls the first workflow `ci.yml`, which already exists here as `checks.yml`. The folders `apps/api/` and `apps/cli/` have no feature yet and are listed as [ideas](../planning/ideas.md).
 
 ```text
 DigitalTwinRL/
   apps/{cli/,api/,web/}
   src/digitaltwinrl/
-    domain/{plant/,tariff/,controller/,constraints/,episode/}
-    application/{run_case.py,compare.py,regret.py,export_report.py}
+    domain/{plant/,tariff/,controller/,constraints/,episode/,training/}
+    application/{run_case.py,compare.py,regret.py,training.py,export_report.py}
     ports/
     adapters/{gymnasium/,jsonl/,synthetic/,highs/,stable_baselines3/,citylearn/,boptest/}
     bootstrap/
@@ -144,6 +145,12 @@ The MPC sees the forecast in its observation and nothing else about the future. 
 `ForecastPort.predict` returns the newest `ForecastVintage` that is available at the time of a decision, or `None`. `with_forecasts` in `src/digitaltwinrl/application/` asks the port for each decision of a scenario before the first run. A vintage that is available too late is rejected there. Every strategy then finds the same vintage in its `Observation`, and `BatteryEnv` returns it as the arrays `forecast` and `forecast_mask`.
 
 `SyntheticForecast` in `src/digitaltwinrl/adapters/synthetic/` is the first implementation. It adds an adjustable error to the true values of the scenario. An error of zero is perfect foresight, and `compare_costs` rejects a strategy with such a forecast. The rules are defined in [ADR-012](../adr/ADR-012-forecast-vintages.md).
+
+## Training and test periods
+
+`TrainingPlan` in `src/digitaltwinrl/domain/training/` contains the origin of each scenario and the split into training, validation and test. It cannot be created if a block, a building, a weather or a scenario belongs to two partitions or if a gap is shorter than the largest window. `load_training_plan` in `src/digitaltwinrl/bootstrap/` reads it from [splits.json](../../protocols/twin.battery/v1/splits.json).
+
+`train` in `src/digitaltwinrl/application/` gives a `Trainer` nothing but training scenarios and a `Scaling` that was determined from them. `evaluate` runs the trained policy and stops if its state changes. `cost_scores` returns one score per episode for the paired evaluation. No learning method is connected yet. The rules are defined in [ADR-015](../adr/ADR-015-training-protocol.md).
 
 ## Equal terminal energy
 

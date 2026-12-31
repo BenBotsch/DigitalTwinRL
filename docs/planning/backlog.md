@@ -36,7 +36,7 @@ Find out when a learned strategy saves cost compared with MPC.
 
 | Feature | Title | Status | Priority | Depends on |
 |---|---|---|---|---|
-| [DT-03-01](features/DT-03-01-training-protocol.md) | Training protocol with chronological blocks | in_progress | p1 | DT-02-04 |
+| [DT-03-01](features/DT-03-01-training-protocol.md) | Training protocol with chronological blocks | review | p1 | DT-02-04 |
 | [DT-03-02](features/DT-03-02-sac-and-ppo.md) | D3: SAC and PPO | planned | p1 | DT-03-01 |
 | [DT-03-03](features/DT-03-03-safety-projection.md) | Projection and intervention log | planned | p1 | DT-03-02 |
 | [DT-03-04](features/DT-03-04-hierarchical-control.md) | D4: MPC set point with learned corrections | planned | p1 | DT-03-03 |

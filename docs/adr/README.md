@@ -18,3 +18,4 @@ A decision is `proposed` until the maintainer accepts it. An accepted decision i
 | [ADR-012](ADR-012-forecast-vintages.md) | Forecast vintages and the simulated error | accepted |
 | [ADR-013](ADR-013-peak-charge-and-mpc.md) | Peak charge and planning problem of the MPC | accepted |
 | [ADR-014](ADR-014-oracle-and-regret.md) | Oracle, regret and perfect forecasts | accepted |
+| [ADR-015](ADR-015-training-protocol.md) | Training protocol and constructed weeks | proposed |

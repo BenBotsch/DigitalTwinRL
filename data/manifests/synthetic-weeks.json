@@ -1,0 +1,15 @@
+{
+  "id": "synthetic-weeks",
+  "revision": "1",
+  "sha256": "ef8db6bbad14815d9f4740bb7284c371c67d4be2a5bb030df9b2849b6c9e2758",
+  "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/data/fixtures/synthetic-weeks/cases.json",
+  "license_ref": "MIT",
+  "allowed_uses": [
+    "demo",
+    "testing",
+    "training"
+  ],
+  "sensitivity": "public",
+  "group_key": "scenario_block",
+  "schema_rev": "scenario-index@1"
+}

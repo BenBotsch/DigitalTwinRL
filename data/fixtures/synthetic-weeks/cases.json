@@ -1,0 +1,293 @@
+{
+  "schema_rev": "scenario-index@1",
+  "cases": [
+    {
+      "id": "week-2025-03-03.building-a",
+      "block": "week-2025-03-03",
+      "building": "building-a",
+      "weather": "weather-01",
+      "start_utc": "2025-03-03T00:00:00Z",
+      "end_utc": "2025-03-10T00:00:00Z",
+      "sha256": "d9a3e96f3474ad805de53f14eeab1f6aa36bcc684cba7f714a767ec8ed133ad6"
+    },
+    {
+      "id": "week-2025-03-03.building-b",
+      "block": "week-2025-03-03",
+      "building": "building-b",
+      "weather": "weather-01",
+      "start_utc": "2025-03-03T00:00:00Z",
+      "end_utc": "2025-03-10T00:00:00Z",
+      "sha256": "436ad6040a62f4e0b3974fd93781d968471ebda4f0bab8ba17b46e54f6989aa2"
+    },
+    {
+      "id": "week-2025-03-10.building-c",
+      "block": "week-2025-03-10",
+      "building": "building-c",
+      "weather": "weather-02",
+      "start_utc": "2025-03-10T00:00:00Z",
+      "end_utc": "2025-03-17T00:00:00Z",
+      "sha256": "af8902bea4f1e7557f3dc4ad421bd8ce84b9d37558c9564293d822c3794e700c"
+    },
+    {
+      "id": "week-2025-03-10.building-d",
+      "block": "week-2025-03-10",
+      "building": "building-d",
+      "weather": "weather-02",
+      "start_utc": "2025-03-10T00:00:00Z",
+      "end_utc": "2025-03-17T00:00:00Z",
+      "sha256": "075e06abd4a61fa4b508366fdf8fa8b3ad7c3cecff7d17dda4dd44f84b492374"
+    },
+    {
+      "id": "week-2025-03-17.building-a",
+      "block": "week-2025-03-17",
+      "building": "building-a",
+      "weather": "weather-03",
+      "start_utc": "2025-03-17T00:00:00Z",
+      "end_utc": "2025-03-24T00:00:00Z",
+      "sha256": "3c3ba8c00751dec1cfbadc603d9200fdf69990609c17d0fbf1d657b854eb6dea"
+    },
+    {
+      "id": "week-2025-03-17.building-b",
+      "block": "week-2025-03-17",
+      "building": "building-b",
+      "weather": "weather-03",
+      "start_utc": "2025-03-17T00:00:00Z",
+      "end_utc": "2025-03-24T00:00:00Z",
+      "sha256": "32449123f07fac609ffe4189d3aa1bb5d736ff4d7273666f62a91476a62d8242"
+    },
+    {
+      "id": "week-2025-03-24.building-c",
+      "block": "week-2025-03-24",
+      "building": "building-c",
+      "weather": "weather-04",
+      "start_utc": "2025-03-24T00:00:00Z",
+      "end_utc": "2025-03-31T00:00:00Z",
+      "sha256": "5a998815d8128eb72ccab93560e8818af59b594d5c5da50feb2b32878f6b7d9e"
+    },
+    {
+      "id": "week-2025-03-24.building-d",
+      "block": "week-2025-03-24",
+      "building": "building-d",
+      "weather": "weather-04",
+      "start_utc": "2025-03-24T00:00:00Z",
+      "end_utc": "2025-03-31T00:00:00Z",
+      "sha256": "720c93554abdad992ca0b8f1f9e0f0f5542c36de8df9f9bd682baa4025b86e0f"
+    },
+    {
+      "id": "week-2025-03-31.building-a",
+      "block": "week-2025-03-31",
+      "building": "building-a",
+      "weather": "weather-05",
+      "start_utc": "2025-03-31T00:00:00Z",
+      "end_utc": "2025-04-07T00:00:00Z",
+      "sha256": "9ebffb62d987bd028344981d8e2f9b5d5a3181ee28446986df1af2fd16753ba8"
+    },
+    {
+      "id": "week-2025-03-31.building-b",
+      "block": "week-2025-03-31",
+      "building": "building-b",
+      "weather": "weather-05",
+      "start_utc": "2025-03-31T00:00:00Z",
+      "end_utc": "2025-04-07T00:00:00Z",
+      "sha256": "6e3a200577bdc3cd3e13c92b4de66a99cc4cee88694bb7c7fc576015a81aef0c"
+    },
+    {
+      "id": "week-2025-04-07.building-c",
+      "block": "week-2025-04-07",
+      "building": "building-c",
+      "weather": "weather-06",
+      "start_utc": "2025-04-07T00:00:00Z",
+      "end_utc": "2025-04-14T00:00:00Z",
+      "sha256": "746de08da080d10e1cd7e47c4defd8aeea8c4aa760b3dafaea7b5ffee35ad84b"
+    },
+    {
+      "id": "week-2025-04-07.building-d",
+      "block": "week-2025-04-07",
+      "building": "building-d",
+      "weather": "weather-06",
+      "start_utc": "2025-04-07T00:00:00Z",
+      "end_utc": "2025-04-14T00:00:00Z",
+      "sha256": "c5148507c70fecd7d23c9ccf9dd1705b895613d8b04a5cc88833546d6cbc76aa"
+    },
+    {
+      "id": "week-2025-04-14.building-a",
+      "block": "week-2025-04-14",
+      "building": "building-a",
+      "weather": "weather-07",
+      "start_utc": "2025-04-14T00:00:00Z",
+      "end_utc": "2025-04-21T00:00:00Z",
+      "sha256": "e8046a8d7620190217e7c3c89da67d8288891b6e5c054e49e132763e14b062d8"
+    },
+    {
+      "id": "week-2025-04-14.building-b",
+      "block": "week-2025-04-14",
+      "building": "building-b",
+      "weather": "weather-07",
+      "start_utc": "2025-04-14T00:00:00Z",
+      "end_utc": "2025-04-21T00:00:00Z",
+      "sha256": "33dafa5da4687ec44b680c6f3e2ab04dc8020533d817c6667e871b8aa11d9079"
+    },
+    {
+      "id": "week-2025-04-21.building-c",
+      "block": "week-2025-04-21",
+      "building": "building-c",
+      "weather": "weather-08",
+      "start_utc": "2025-04-21T00:00:00Z",
+      "end_utc": "2025-04-28T00:00:00Z",
+      "sha256": "efa7d52967ec1409cb7cbcdc2c064a6a76c1460d67ae03aa0ef56475f39cfb1c"
+    },
+    {
+      "id": "week-2025-04-21.building-d",
+      "block": "week-2025-04-21",
+      "building": "building-d",
+      "weather": "weather-08",
+      "start_utc": "2025-04-21T00:00:00Z",
+      "end_utc": "2025-04-28T00:00:00Z",
+      "sha256": "b78052c09cad54011d6856ee481dc7c0f35263aed11a1e43a91c8783d7729291"
+    },
+    {
+      "id": "week-2025-04-28.building-a",
+      "block": "week-2025-04-28",
+      "building": "building-a",
+      "weather": "weather-09",
+      "start_utc": "2025-04-28T00:00:00Z",
+      "end_utc": "2025-05-05T00:00:00Z",
+      "sha256": "d689e0c692157968f052ccf34e2d2f466291edd190eacd0c4efa2ce7129396c2"
+    },
+    {
+      "id": "week-2025-04-28.building-b",
+      "block": "week-2025-04-28",
+      "building": "building-b",
+      "weather": "weather-09",
+      "start_utc": "2025-04-28T00:00:00Z",
+      "end_utc": "2025-05-05T00:00:00Z",
+      "sha256": "a26834cd0053c6361c22d92a66e6783972824ef00eb520ad707dbec4e2e55e93"
+    },
+    {
+      "id": "week-2025-05-05.building-e",
+      "block": "week-2025-05-05",
+      "building": "building-e",
+      "weather": "weather-10",
+      "start_utc": "2025-05-05T00:00:00Z",
+      "end_utc": "2025-05-12T00:00:00Z",
+      "sha256": "425f873810d67ef6875e8fdec22995c35645665f83c8a19ddb3b42773195a9ff"
+    },
+    {
+      "id": "week-2025-05-05.building-f",
+      "block": "week-2025-05-05",
+      "building": "building-f",
+      "weather": "weather-10",
+      "start_utc": "2025-05-05T00:00:00Z",
+      "end_utc": "2025-05-12T00:00:00Z",
+      "sha256": "394a72753927a203c6784522898dc3a356c7ffcc70ccbdd607f093ab1a260634"
+    },
+    {
+      "id": "week-2025-05-12.building-e",
+      "block": "week-2025-05-12",
+      "building": "building-e",
+      "weather": "weather-11",
+      "start_utc": "2025-05-12T00:00:00Z",
+      "end_utc": "2025-05-19T00:00:00Z",
+      "sha256": "efa8599be150e94d9d961b0131ff90f31ae2e0120257d70897dc3deaf6f20633"
+    },
+    {
+      "id": "week-2025-05-12.building-f",
+      "block": "week-2025-05-12",
+      "building": "building-f",
+      "weather": "weather-11",
+      "start_utc": "2025-05-12T00:00:00Z",
+      "end_utc": "2025-05-19T00:00:00Z",
+      "sha256": "2f7c34fbc4b4422f13d6a2235782701d7d48def815959e3b8fb0440f18f1e5e9"
+    },
+    {
+      "id": "week-2025-05-19.building-e",
+      "block": "week-2025-05-19",
+      "building": "building-e",
+      "weather": "weather-12",
+      "start_utc": "2025-05-19T00:00:00Z",
+      "end_utc": "2025-05-26T00:00:00Z",
+      "sha256": "650081170d61656b967da12b904e6eaecd126928a0377c08b8fd2771f275c492"
+    },
+    {
+      "id": "week-2025-05-19.building-f",
+      "block": "week-2025-05-19",
+      "building": "building-f",
+      "weather": "weather-12",
+      "start_utc": "2025-05-19T00:00:00Z",
+      "end_utc": "2025-05-26T00:00:00Z",
+      "sha256": "0475089845bdc078be0cf0575bc5cf5414f095c723ccf7b2e09de227e3199c69"
+    },
+    {
+      "id": "week-2025-05-26.building-g",
+      "block": "week-2025-05-26",
+      "building": "building-g",
+      "weather": "weather-13",
+      "start_utc": "2025-05-26T00:00:00Z",
+      "end_utc": "2025-06-02T00:00:00Z",
+      "sha256": "e51b853ee915f648e4f0e664ca885b599989a5478956bdc159d9ed70635689a6"
+    },
+    {
+      "id": "week-2025-05-26.building-h",
+      "block": "week-2025-05-26",
+      "building": "building-h",
+      "weather": "weather-13",
+      "start_utc": "2025-05-26T00:00:00Z",
+      "end_utc": "2025-06-02T00:00:00Z",
+      "sha256": "24aaa36f961c447f16c3d66e1a3940fb13b2e4b2968845b217d29580d26d6e9a"
+    },
+    {
+      "id": "week-2025-06-02.building-g",
+      "block": "week-2025-06-02",
+      "building": "building-g",
+      "weather": "weather-14",
+      "start_utc": "2025-06-02T00:00:00Z",
+      "end_utc": "2025-06-09T00:00:00Z",
+      "sha256": "05a109deb8cb67eec220388977c5c7fb528a6fb49a786ec7c2292540d0e0c420"
+    },
+    {
+      "id": "week-2025-06-02.building-h",
+      "block": "week-2025-06-02",
+      "building": "building-h",
+      "weather": "weather-14",
+      "start_utc": "2025-06-02T00:00:00Z",
+      "end_utc": "2025-06-09T00:00:00Z",
+      "sha256": "e0b87ee1dd324a341ac651ca7e2fee8976162db4bd0e56ea457c70f2c5def831"
+    },
+    {
+      "id": "week-2025-06-09.building-g",
+      "block": "week-2025-06-09",
+      "building": "building-g",
+      "weather": "weather-15",
+      "start_utc": "2025-06-09T00:00:00Z",
+      "end_utc": "2025-06-16T00:00:00Z",
+      "sha256": "413bdf5db72bf98dfdd0df400ad4c6b47c77dc85ca283bf0eb16b579d104ee40"
+    },
+    {
+      "id": "week-2025-06-09.building-h",
+      "block": "week-2025-06-09",
+      "building": "building-h",
+      "weather": "weather-15",
+      "start_utc": "2025-06-09T00:00:00Z",
+      "end_utc": "2025-06-16T00:00:00Z",
+      "sha256": "773dbf8002fb00563c98f83a3c13eb46890eb378c21e7644c899ecfecbf9cdfd"
+    },
+    {
+      "id": "week-2025-06-16.building-g",
+      "block": "week-2025-06-16",
+      "building": "building-g",
+      "weather": "weather-16",
+      "start_utc": "2025-06-16T00:00:00Z",
+      "end_utc": "2025-06-23T00:00:00Z",
+      "sha256": "b412564c56447a2f010ba919418fa3e0c6236d7eeeed37ec01bcca820581f947"
+    },
+    {
+      "id": "week-2025-06-16.building-h",
+      "block": "week-2025-06-16",
+      "building": "building-h",
+      "weather": "weather-16",
+      "start_utc": "2025-06-16T00:00:00Z",
+      "end_utc": "2025-06-23T00:00:00Z",
+      "sha256": "e9aa89bea89780eaf755140bd3ae1a90c73ff6a8b1553973af08c40c8a2bc09e"
+    }
+  ]
+}

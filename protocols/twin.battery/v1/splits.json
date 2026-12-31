@@ -1,0 +1,47 @@
+{
+  "split": {
+    "id": "synthetic-weeks-blocks",
+    "dataset_digest": "ef8db6bbad14815d9f4740bb7284c371c67d4be2a5bb030df9b2849b6c9e2758",
+    "method": "scenario_block@1",
+    "seed": 0,
+    "partitions": {
+      "test": [
+        "week-2025-05-26",
+        "week-2025-06-02",
+        "week-2025-06-09",
+        "week-2025-06-16"
+      ],
+      "train": [
+        "week-2025-03-03",
+        "week-2025-03-10",
+        "week-2025-03-17",
+        "week-2025-03-24",
+        "week-2025-03-31",
+        "week-2025-04-07",
+        "week-2025-04-14",
+        "week-2025-04-21"
+      ],
+      "validation": [
+        "week-2025-05-05",
+        "week-2025-05-12"
+      ]
+    },
+    "exclusions": [
+      {
+        "group": "week-2025-04-28",
+        "reason": "gap"
+      },
+      {
+        "group": "week-2025-05-19",
+        "reason": "gap"
+      }
+    ],
+    "digest": "446125805e5f4955a90df8f7a6523dd5ecd80805921a3d75d31a3f399f9f7f44"
+  },
+  "largest_window_hours": 24.0,
+  "pilot_seeds": [
+    17,
+    29,
+    43
+  ]
+}

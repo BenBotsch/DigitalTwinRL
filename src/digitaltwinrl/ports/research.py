@@ -103,12 +103,21 @@ class PairedEvaluation(Protocol):
 
 
 class ManifestCheck(Protocol):
-    """Check of a dataset manifest against the published contract."""
+    """Check of manifests against the published contracts."""
 
     def check(self, manifest: object) -> None:
-        """Accept a valid manifest.
+        """Accept a valid manifest of a dataset.
 
         Raises:
             ValueError: If a field is missing, unknown or malformed.
+        """
+        ...
+
+    def check_split(self, manifest: object) -> None:
+        """Accept a valid manifest of a split.
+
+        Raises:
+            ValueError: If a field is missing, unknown or malformed, if a group is assigned
+                twice or if the digest does not match the content.
         """
         ...

@@ -26,13 +26,17 @@ RFC_3339 = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d{1,6})?(Z|[+-]\d\d:\d
 
 
 def load_scenario(path: Path) -> Scenario:
-    """Read a scenario and check every field.
+    """Read a scenario from its file and check it like `parse_scenario`."""
+    return parse_scenario(path.read_bytes())
+
+
+def parse_scenario(data: bytes) -> Scenario:
+    """Create a scenario from the content of its file and check every field.
 
     Raises:
         ValueError: If a field is missing, unknown or invalid, or if the time stamps of the
             ticks do not follow each other without a gap.
     """
-    data = path.read_bytes()
     content = parse_object(data)
     _check_names("scenario", content, FIELDS)
     if content["schema_rev"] not in SCHEMAS:

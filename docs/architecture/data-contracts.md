@@ -57,6 +57,12 @@ A value that does not exist is `None` and never zero. This applies to the load f
 
 `time` is a time stamp with an offset from UTC as in RFC 3339. A step can also contain `battery_available`, `grid_available` and `missing`, a list of the values that the strategy does not receive.
 
+## Scenario index and split
+
+[cases.json](../../data/fixtures/synthetic-weeks/cases.json) has the schema `scenario-index@1`. Each case has the fields `id`, `block`, `building`, `weather`, `start_utc`, `end_utc` and `sha256`. The digest belongs to the scenario file that `synthetic_weeks` in `src/digitaltwinrl/adapters/synthetic/` returns.
+
+[splits.json](../../protocols/twin.battery/v1/splits.json) contains a `SplitManifest` of ResearchKit under `split`. Its groups are the blocks, and its `dataset_digest` is the digest of the index. `largest_window_hours` and `pilot_seeds` are values of this repository. `uv run python scripts/training_protocol.py` writes both files again. The rules are defined in [ADR-015](../adr/ADR-015-training-protocol.md).
+
 ## Study plan
 
 [study-plan.json](../../examples/study-plan.json) follows the `StudyPlan` of ResearchKit. The template in the detailed guide does not fit this contract, so four points were changed.

@@ -20,7 +20,7 @@ from digitaltwinrl.ports import (
     Runner,
 )
 
-from .doubles import FakeManifestCheck, FakePairedEvaluation, FakeRunner
+from .doubles import FakeManifestCheck, FakePairedEvaluation, FakeRunner, split_digest
 
 ROOT = Path(__file__).resolve().parents[2]
 CASES = tuple(Case(f"case-{name}", f"block-{name[0]}", {"load_kw": load})
@@ -189,6 +189,42 @@ class Contract:
             rest = {key: value for key, value in valid.items() if key != name}
             with self.subTest(missing=name), self.assertRaises(ValueError):
                 self.manifests.check(rest)
+
+    # Split manifest
+
+    def test_own_split_is_valid(self) -> None:
+        self.manifests.check_split(self.split())
+
+    def test_invalid_split_is_rejected(self) -> None:
+        valid = self.split()
+        partitions = valid["partitions"]
+        twice = {**partitions, "test": [*partitions["test"], partitions["train"][0]]}
+        for change in (
+            {"extra": 1},
+            {"digest": "0" * 64},
+            {"dataset_digest": "0" * 64},
+            {"partitions": twice},
+            {"partitions": {}},
+            {"exclusions": [{"group": partitions["train"][0], "reason": "gap"}]},
+            {"exclusions": [{"group": "other"}]},
+            {"method": "scenario_block"},
+            {"seed": -1},
+        ):
+            changed = {**valid, **change}
+            if "digest" not in change:
+                changed["digest"] = split_digest(changed)
+            if "dataset_digest" in change:
+                changed["digest"] = valid["digest"]
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.manifests.check_split(changed)
+        for name in valid:
+            rest = {key: value for key, value in valid.items() if key != name}
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                self.manifests.check_split(rest)
+
+    def split(self) -> dict:
+        path = ROOT / "protocols/twin.battery/v1/splits.json"
+        return json.loads(path.read_text(encoding="utf-8"))["split"]
 
 
 class DoubleTest(Contract, unittest.TestCase):

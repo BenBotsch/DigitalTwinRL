@@ -59,11 +59,13 @@ $LF$ is undefined when there is no import. $R$ refers to a fixed interval, so se
 
 Chronological blocks are separated by a gap as long as the largest window in use. Scaling uses training data only. Tariff and weather are versioned in time. Scenario seeds and policy seeds vary separately. The pilot has three seeds and several weeks without overlap. Single quarter hours are not independent cases, so they get no confidence interval of their own. [Gymnasium](https://gymnasium.farama.org/v0.28.0/tutorials/gymnasium_basics/handling_time_limits/) distinguishes the real end of an episode from an external time limit, and the bootstrap target follows this distinction.
 
+[splits.json](../../protocols/twin.battery/v1/splits.json) fixes eight training weeks, two validation weeks and four test weeks of constructed data. One week lies between two partitions. Each partition has its own buildings, and the week is the group of the evaluation. The training steps, the simulation steps and the offline time are separate values of each training. [ADR-015](../adr/ADR-015-training-protocol.md) defines the details.
+
 ## Pilot study
 
 [study-plan.json](../../examples/study-plan.json) is the template of the study `dt-pilot-001`. It compares MPC with SAC under `twin.battery@1` in steps of 15 minutes, a horizon of 96 steps and 5 kWh at the start and at the end. The seeds are 17, 29 and 43. The primary metric is `total_cost_eur@1`, and lower is better. The reported effect is the paired difference to D2.
 
-The plan is a configuration template. All symbolic IDs have to be resolved to real versions, rights and digests before a run. Fixtures only check the mechanics, and a meaningful measurement needs frozen manifests for development and test. A deterministic controller gives the same result for each policy seed, so repeating it adds no evidence.
+The plan is a configuration template. All symbolic IDs have to be resolved to real versions, rights and digests before a run. This includes the dataset, whose constructed weeks have the name `synthetic-weeks`. Fixtures only check the mechanics, and a meaningful measurement needs frozen manifests for development and test. A deterministic controller gives the same result for each policy seed, so repeating it adds no evidence.
 
 ## Evaluation
 

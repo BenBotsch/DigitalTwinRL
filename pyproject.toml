@@ -59,7 +59,7 @@ convention = "google"
 
 [tool.mypy]
 strict = true
-files = ["src", "examples/plant_demo.py", "examples/reference_demo.py", "examples/replay_demo.py", "scripts/reference_report.py", "tests/contracts/doubles.py"]
+files = ["src", "examples/plant_demo.py", "examples/reference_demo.py", "examples/replay_demo.py", "scripts/reference_report.py", "scripts/training_protocol.py", "tests/contracts/doubles.py"]
 
 [[tool.mypy.overrides]]
 # Pyomo has no type information.
