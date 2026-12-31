@@ -5,8 +5,9 @@ from copy import deepcopy
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 from random import Random
-from typing import Any
+from typing import Any, Self
 
+from digitaltwinrl.domain.controller import Setting
 from digitaltwinrl.domain.episode import Observation
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,14 +48,20 @@ def series(times: list[datetime]) -> dict[str, Any]:
     )
 
 
-class RandomPolicy:
-    """Policy without skill that notes every tick at which it decides."""
+class RandomController:
+    """Strategy without skill that notes every tick at which it decides."""
+
+    id = "random@1"
 
     def __init__(self, stop_at: int | None = None) -> None:
         self.ticks: list[int] = []
         self.stop_at = stop_at
 
-    def __call__(self, observation: Observation, seed: int) -> float:
+    def __call__(self, setting: Setting) -> Self:
+        """Take the place of the class, so that a test keeps the object."""
+        return self
+
+    def act(self, observation: Observation, *, seed: int) -> float:
         if observation.tick == self.stop_at:
             raise KeyboardInterrupt
         self.ticks.append(observation.tick)

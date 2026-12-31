@@ -1,0 +1,11 @@
+{
+  "id": "reference-days-train",
+  "revision": "1",
+  "sha256": "6521b1ed7a3a1f837e17594e7cc49b1d8c3a8fe56f9401542e4b87afb449d2d4",
+  "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/data/fixtures/reference-days/train.json",
+  "license_ref": "MIT",
+  "allowed_uses": ["demo", "testing"],
+  "sensitivity": "public",
+  "group_key": "scenario_id",
+  "schema_rev": "scenario@1"
+}

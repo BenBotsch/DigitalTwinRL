@@ -4,7 +4,7 @@
 
 DigitalTwinRL examines when a learned strategy saves cost compared with model predictive control. All strategies get the same information, obey the same physical limits and finish with the same stored energy.
 
-> **Status.** This repository contains the plan, an installable package with a tested battery model, constraint adapter, Gymnasium environment, replay of recorded episodes and episode metrics, reference functions for the battery and the grid limits and constructed example scenarios. There is no trained policy yet, and nothing has been measured.
+> **Status.** This repository contains the plan, an installable package with a tested battery model, constraint adapter, Gymnasium environment, replay of recorded episodes, episode metrics and two simple strategies, reference functions for the battery and the grid limits and constructed example scenarios. There is no trained policy yet, and nothing has been measured.
 
 ## Try the battery step and the replay
 
@@ -13,10 +13,11 @@ The demos need [uv](https://docs.astral.sh/uv/) and neither a GPU nor a key.
 ```sh
 uv run python examples/plant_demo.py
 uv run python examples/replay_demo.py
+uv run python examples/reference_demo.py
 uv run python -m unittest discover -s tests
 ```
 
-The first demo executes the worked step of the example scenario and prints the requested power, the executed power and the stored energy. The second demo interrupts an episode with random requests, continues it, replays it from its record and prints its metrics. The reference functions `examples/battery_step.py` and `examples/coupled_step.py` run their assertions and print nothing when they hold.
+The first demo executes the worked step of the example scenario and prints the requested power, the executed power and the stored energy. The second demo interrupts an episode with random requests, continues it, replays it from its record and prints its metrics. The third demo runs an idle battery and a price rule on a constructed day. Its costs are no result, because the strategies end with different stored energy. The reference functions `examples/battery_step.py` and `examples/coupled_step.py` run their assertions and print nothing when they hold.
 
 ## First demo
 

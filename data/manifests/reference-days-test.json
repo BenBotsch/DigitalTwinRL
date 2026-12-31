@@ -1,0 +1,11 @@
+{
+  "id": "reference-days-test",
+  "revision": "1",
+  "sha256": "963236ef48532eafe8c0f13422f91d1bfaab52d352ec1ca50ec1f7162ebd3b43",
+  "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/data/fixtures/reference-days/test.json",
+  "license_ref": "MIT",
+  "allowed_uses": ["demo", "testing"],
+  "sensitivity": "public",
+  "group_key": "scenario_id",
+  "schema_rev": "scenario@1"
+}

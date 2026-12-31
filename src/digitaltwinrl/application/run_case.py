@@ -5,17 +5,11 @@ from collections.abc import Callable, Sequence
 from hashlib import sha256
 
 from ..domain.constraints import InfeasibleStepError
-from ..domain.episode import Episode, Observation, Scenario, StepRecord
+from ..domain.controller import Controller, Setting
+from ..domain.episode import Episode, Scenario, StepRecord
 from ..ports import EpisodeLog
 
-type Policy = Callable[[Observation, int], float]
-"""Returns the requested battery power in kW from an observation and a seed.
-
-The seed belongs to the policy seed and the tick. The answer must depend on nothing else,
-because a restart does not ask again for the recorded ticks.
-"""
-
-STRATEGY = re.compile(r"[a-z0-9][a-z0-9._@-]*")
+CONTROLLER_ID = re.compile(r"[a-z0-9][a-z0-9._@-]*")
 
 
 class ReplayError(RuntimeError):
@@ -23,31 +17,33 @@ class ReplayError(RuntimeError):
 
 
 def run_case(
-    scenario: Scenario, policy: Policy, log: EpisodeLog, *, strategy: str
+    scenario: Scenario, create: Callable[[Setting], Controller], log: EpisodeLog
 ) -> tuple[StepRecord, ...]:
     """Run an episode to its end and return all of its records.
 
     An episode that the log already contains is replayed and continues with the first tick
-    without a record. The policy decides once for each new tick.
+    without a record. The strategy decides once for each new tick.
 
     Args:
         scenario: Case that is simulated.
-        policy: Decision of the strategy.
+        create: Returns the strategy. It is called once per run, so that no state of
+            another episode remains.
         log: Place of the records.
-        strategy: Name and version of the strategy, such as `rule@1`.
 
     Raises:
-        ValueError: If the name is invalid, the policy returns no finite number or the log
+        ValueError: If the ID is invalid, the strategy returns no finite number or the log
             is damaged.
         ReplayError: If the stored records do not fit the scenario.
     """
-    if not STRATEGY.fullmatch(strategy):
-        raise ValueError(f"invalid name of a strategy: {strategy!r}")
-    name = f"{scenario.id}/{strategy}/s{scenario.scenario_seed}/p{scenario.policy_seed}"
+    controller = create(Setting.of(scenario))
+    if not CONTROLLER_ID.fullmatch(controller.id):
+        raise ValueError(f"invalid ID of a strategy: {controller.id!r}")
+    name = f"{scenario.id}/{controller.id}/s{scenario.scenario_seed}/p{scenario.policy_seed}"
     records = list(log.read(name))
     episode = replay(scenario, records)
     while not episode.ended:
-        requested_kw = policy(episode.observe(), _tick_seed(scenario.policy_seed, episode.tick))
+        seed = _tick_seed(scenario.policy_seed, episode.tick)
+        requested_kw = controller.act(episode.observe(), seed=seed)
         record = _execute(scenario, episode, name, float(requested_kw))
         log.append(record)
         records.append(record)

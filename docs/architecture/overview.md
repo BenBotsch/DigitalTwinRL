@@ -109,9 +109,20 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 ## Run and replay
 
-`run_case` in `src/digitaltwinrl/application/` runs one scenario to its end. It asks the policy once per tick, executes the request and appends a `StepRecord` to the log. If the log already contains a part of the episode, `replay` first calculates the recorded requests again and compares every value. The run then continues with the first tick without a record. The policy is a function of the observation and a seed until [DT-02-01](../planning/features/DT-02-01-idle-and-rule.md) defines the `Controller` interface.
+`run_case` in `src/digitaltwinrl/application/` runs one scenario to its end. It creates the strategy, asks it once per tick, executes the request and appends a `StepRecord` to the log. If the log already contains a part of the episode, `replay` first calculates the recorded requests again and compares every value. The run then continues with the first tick without a record.
 
 [replay_demo.py](../../examples/replay_demo.py) interrupts an episode, continues it, compares the file with the stored one byte by byte and prints the metrics of the episode. The rules are defined in [ADR-008](../adr/ADR-008-scenario-format-and-replay.md).
+
+## Strategies
+
+`Controller` in `src/digitaltwinrl/domain/controller/` is the interface of all strategies. `act` returns the requested battery power for an observation and a seed. Before the episode a strategy only knows a `Setting` with the limits, the cost parameters and the step length.
+
+| ID | Strategy | Decision |
+|---|---|---|
+| `idle@1` | D0 | Always requests zero |
+| `rule@1` | D1 | Charges at a low price, stores a surplus and covers the net load at a high price |
+
+`fit_thresholds` determines the price limits of D1 from training scenarios. `load_controllers` in `src/digitaltwinrl/bootstrap/` checks the installed entry points against the approved catalogue before it imports a strategy. Every strategy has to pass `contract_problems` in `tests/contracts/controllers.py`. [reference_demo.py](../../examples/reference_demo.py) runs both strategies on a constructed day. The rules are proposed in [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md).
 
 ## Worked step
 

@@ -11,9 +11,15 @@ from typing import Any
 from digitaltwinrl.adapters.jsonl import JsonlEpisodeLog
 from digitaltwinrl.application import ReplayError, replay, run_case
 from digitaltwinrl.bootstrap import load_scenario
-from digitaltwinrl.domain.episode import Scenario, StepRecord
+from digitaltwinrl.domain.controller import IdleController
+from digitaltwinrl.domain.episode import Observation, Scenario, StepRecord
 
-from .scenarios import CONTENT, FIXTURE, RandomPolicy, content
+from .scenarios import CONTENT, FIXTURE, RandomController, content
+
+
+class NanController(IdleController):
+    def act(self, observation: Observation, *, seed: int) -> float:
+        return float("nan")
 
 
 class RunCaseTest(unittest.TestCase):
@@ -31,7 +37,7 @@ class RunCaseTest(unittest.TestCase):
 
     def run_new(self, scenario: Scenario, name: str) -> tuple[StepRecord, ...]:
         log = JsonlEpisodeLog(self.folder / f"{name}.jsonl")
-        return run_case(scenario, RandomPolicy(), log, strategy="random@1")
+        return run_case(scenario, RandomController(), log)
 
     def test_deterministic_reset(self) -> None:
         first = self.run_new(self.scenario, "first")
@@ -59,24 +65,21 @@ class RunCaseTest(unittest.TestCase):
             with self.subTest(stop_at=stop_at):
                 path = self.folder / f"stop-{stop_at}.jsonl"
                 with self.assertRaises(KeyboardInterrupt):
-                    run_case(
-                        self.scenario, RandomPolicy(stop_at), JsonlEpisodeLog(path),
-                        strategy="random@1",
-                    )  # fmt: skip
+                    run_case(self.scenario, RandomController(stop_at), JsonlEpisodeLog(path))
                 self.assertEqual(path.read_bytes().count(b"\n") if stop_at else 0, stop_at)
-                policy = RandomPolicy()
-                result = run_case(self.scenario, policy, JsonlEpisodeLog(path), strategy="random@1")
+                policy = RandomController()
+                result = run_case(self.scenario, policy, JsonlEpisodeLog(path))
                 self.assertEqual(result, complete)
                 self.assertEqual(policy.ticks, list(range(stop_at, 8)))
                 self.assertEqual(path.read_bytes(), (self.folder / "complete.jsonl").read_bytes())
 
     def test_one_execution_per_tick(self) -> None:
-        policy, log = RandomPolicy(), JsonlEpisodeLog(self.path)
-        records = run_case(self.scenario, policy, log, strategy="random@1")
+        policy, log = RandomController(), JsonlEpisodeLog(self.path)
+        records = run_case(self.scenario, policy, log)
         self.assertEqual([record.tick for record in records], list(range(8)))
         self.assertEqual(policy.ticks, list(range(8)))
         content_before = self.path.read_bytes()
-        again = run_case(self.scenario, policy, JsonlEpisodeLog(self.path), strategy="random@1")
+        again = run_case(self.scenario, policy, JsonlEpisodeLog(self.path))
         self.assertEqual(again, records)
         self.assertEqual(policy.ticks, list(range(8)))
         self.assertEqual(self.path.read_bytes(), content_before)
@@ -162,29 +165,26 @@ class RunCaseTest(unittest.TestCase):
 
     def test_changed_scenario_does_not_continue_an_old_episode(self) -> None:
         with self.assertRaises(KeyboardInterrupt):
-            run_case(
-                self.scenario, RandomPolicy(3), JsonlEpisodeLog(self.path), strategy="random@1"
-            )
+            run_case(self.scenario, RandomController(3), JsonlEpisodeLog(self.path))
         ticks = [dict(tick) for tick in CONTENT["ticks"]]
         ticks[7]["load_kw"] = 2  # The recorded ticks do not contain this difference.
-        policy = RandomPolicy()
+        policy = RandomController()
         with self.assertRaisesRegex(ReplayError, "tick 0"):
-            run_case(
-                self.load(content(ticks=ticks)), policy, JsonlEpisodeLog(self.path),
-                strategy="random@1",
-            )  # fmt: skip
+            run_case(self.load(content(ticks=ticks)), policy, JsonlEpisodeLog(self.path))
         self.assertEqual(policy.ticks, [])
 
     def test_invalid_request_is_not_recorded(self) -> None:
         log = JsonlEpisodeLog(self.path)
         with self.assertRaises(ValueError):
-            run_case(self.scenario, lambda seen, seed: float("nan"), log, strategy="nan@1")
+            run_case(self.scenario, NanController, log)
         self.assertFalse(self.path.exists())
 
-    def test_invalid_strategy_name_is_rejected(self) -> None:
+    def test_invalid_strategy_id_is_rejected(self) -> None:
         for name in ("", "a/b", "A", "a b"):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "strategy"):
-                run_case(self.scenario, RandomPolicy(), JsonlEpisodeLog(self.path), strategy=name)
+                controller = RandomController()
+                controller.id = name
+                run_case(self.scenario, controller, JsonlEpisodeLog(self.path))
 
 
 class JsonlEpisodeLogTest(unittest.TestCase):
@@ -193,9 +193,7 @@ class JsonlEpisodeLogTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.path = Path(folder.name) / "episodes.jsonl"
         scenario = load_scenario(FIXTURE / "scenario.json")
-        self.records = run_case(
-            scenario, RandomPolicy(), JsonlEpisodeLog(self.path), strategy="random@1"
-        )
+        self.records = run_case(scenario, RandomController(), JsonlEpisodeLog(self.path))
         self.name = self.records[0].episode
         self.lines = self.path.read_bytes().splitlines(keepends=True)
 

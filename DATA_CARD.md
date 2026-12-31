@@ -7,6 +7,8 @@ The repository contains constructed data only. Its values are invented and descr
 | `examples/scenario.json` | One step of the guide | `data/manifests/worked-step.json` |
 | `data/fixtures/doubled-hour/scenario.json` | Eight steps in the doubled hour of 25 October 2026, with negative prices, a missing measurement and an outage of the battery | `data/manifests/doubled-hour-scenario.json` |
 | `data/fixtures/doubled-hour/episodes.jsonl` | The recorded episode of this scenario with random requests | `data/manifests/doubled-hour-episodes.json` |
+| `data/fixtures/reference-days/train.json` | 24 hourly steps of 1 June 2026 with load, photovoltaics and prices, from which the demo determines the price limits | `data/manifests/reference-days-train.json` |
+| `data/fixtures/reference-days/test.json` | 24 hourly steps of 3 June 2026 for the same building, with one negative price | `data/manifests/reference-days-test.json` |
 
 The recorded episode checks the mechanics and is no result of a strategy. The command `uv run python examples/replay_demo.py` creates it again and compares it with the stored file.
 

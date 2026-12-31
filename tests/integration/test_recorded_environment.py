@@ -10,10 +10,19 @@ from digitaltwinrl.adapters.gymnasium import BatteryEnv
 from digitaltwinrl.adapters.jsonl import JsonlEpisodeLog
 from digitaltwinrl.application import run_case
 from digitaltwinrl.bootstrap import load_scenario
+from digitaltwinrl.domain.controller import IdleController
+from digitaltwinrl.domain.episode import Observation
 
 FIXTURE = Path(__file__).resolve().parents[2] / "data/fixtures/doubled-hour"
-# Exact in 32 bits, so that the scaled action equals the request of the policy.
+# Exact in 32 bits, so that the scaled action equals the request of the strategy.
 ACTIONS = (-1.0, 0.5, 1.0, -0.25, 0.0, 0.75, 1.0, -1.0)
+
+
+class FixedController(IdleController):
+    id = "fixed@1"
+
+    def act(self, observation: Observation, *, seed: int) -> float:
+        return ACTIONS[observation.tick] * 4
 
 
 class RecordedEnvironmentTest(unittest.TestCase):
@@ -22,9 +31,8 @@ class RecordedEnvironmentTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             records = run_case(
                 scenario,
-                lambda seen, seed: ACTIONS[seen.tick] * 4,
+                FixedController,
                 JsonlEpisodeLog(Path(folder) / "episodes.jsonl"),
-                strategy="fixed@1",
             )
         env = BatteryEnv(scenario.limits, scenario.costs, scenario.spec)
         for _ in range(2):

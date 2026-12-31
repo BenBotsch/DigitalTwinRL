@@ -15,6 +15,8 @@ The study asks under which forecast errors a learned strategy has lower cost tha
 | D4 | MPC set point, reinforcement learning for fast deviations | Additional value of the hierarchy |
 | Oracle | Fully known future, identical physical limits | Optimistic bound, reported separately |
 
+The price limits of D1 are quantiles of the training prices. [ADR-010](../adr/ADR-010-controller-interface-and-price-rule.md) proposes the details, and the two shares are still open.
+
 MPC and reinforcement learning get the same forecast that is available at the time of the decision. Training steps, simulation steps and offline compute time are reported separately. The LP must explicitly prevent simultaneous charging and discharging under negative prices or unusual tariffs, for example with a binary mode. The terminal energy is equal for all strategies, or a residual value is defined in advance. Otherwise a strategy could win by using up the initial charge.
 
 ## MPC problem

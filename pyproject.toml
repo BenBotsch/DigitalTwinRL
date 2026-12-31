@@ -16,6 +16,11 @@ classifiers = ["Private :: Do Not Upload"]
 # The simulator itself needs no library. Only the adapter for learned strategies does.
 gymnasium = ["gymnasium>=1.4,<2", "numpy>=2"]
 
+# ResearchKit defines the group. The catalogue in `bootstrap/controllers.py` approves each entry.
+[project.entry-points."bb_research.strategies.v1"]
+"idle.v1" = "digitaltwinrl.domain.controller:IdleController"
+"rule.v1" = "digitaltwinrl.domain.controller:PriceRule"
+
 [project.urls]
 Repository = "https://github.com/BenBotsch/DigitalTwinRL"
 
@@ -51,7 +56,7 @@ convention = "google"
 
 [tool.mypy]
 strict = true
-files = ["src", "examples/plant_demo.py", "examples/replay_demo.py", "tests/contracts/doubles.py"]
+files = ["src", "examples/plant_demo.py", "examples/reference_demo.py", "examples/replay_demo.py", "tests/contracts/doubles.py"]
 
 [[tool.mypy.overrides]]
 # mypy 2.5.0 does not finish the analysis of these modules in Gymnasium 1.4.0. The package

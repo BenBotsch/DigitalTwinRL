@@ -16,7 +16,7 @@ from digitaltwinrl.domain.constraints import ConstraintEvent, Limit
 from digitaltwinrl.domain.episode import Observation, StepRecord, WorstWeek, summarise
 from digitaltwinrl.domain.tariff import StepCost
 
-from .scenarios import FIXTURE, ROOT, RandomPolicy
+from .scenarios import FIXTURE, ROOT, RandomController
 
 START = datetime(2026, 3, 2, tzinfo=UTC)
 METRICS = ROOT / "protocols/twin.battery/v1/metrics.yaml"
@@ -83,7 +83,7 @@ class SummaryTest(unittest.TestCase):
         scenario = load_scenario(FIXTURE / "scenario.json")
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "episodes.jsonl"
-            records = run_case(scenario, RandomPolicy(), JsonlEpisodeLog(path), strategy="random@1")
+            records = run_case(scenario, RandomController(), JsonlEpisodeLog(path))
             stored = JsonlEpisodeLog(path).read(records[0].episode)
         summary = summarise(stored)
         self.assertEqual(summary, summarise(records))
