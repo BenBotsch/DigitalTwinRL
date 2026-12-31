@@ -1,6 +1,6 @@
 # Data card
 
-The repository contains one constructed scenario, `examples/scenario.json`. Its values are invented and describe no real building.
+The repository contains one constructed scenario, `examples/scenario.json`. Its values are invented and describe no real building. The manifest `data/manifests/worked-step.json` records its digest and permitted use.
 
 | Source | Planned use | Open before use |
 |---|---|---|

@@ -94,7 +94,7 @@ $g_t$ is the grid power, and a negative sign means feed-in. The wear term is a l
 
 [scenario.json](../../examples/scenario.json) contains a step without further grid limits. The battery delivers 1 kWh AC, loses about 1.05263 kWh internally and ends at 3.94737 kWh. The feed-in is 0.8 kW. If the experiment prohibits export, the discharge has to be limited to 3.2 kW beforehand.
 
-[battery_step.py](../../examples/battery_step.py) is the reference function. It checks the battery only. Grid limit, export rules, ramps and outages belong in a further constraint adapter. The account balance always uses the executed action, and the intervention rate needs both the requested and the executed value.
+[battery_step.py](../../examples/battery_step.py) is the reference function, and `Plant.step` in `src/digitaltwinrl/domain/plant/` is the tested module. Both check the battery only. Grid limit, export rules, ramps and outages belong in a further constraint adapter. The account balance always uses the executed action, and the intervention rate needs both the requested and the executed value.
 
 ## Grid coupling
 

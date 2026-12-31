@@ -1,0 +1,11 @@
+{
+  "id": "worked-step",
+  "revision": "1",
+  "sha256": "9b7e6974f887e262a71b7ccec461bf0ecd4d3148236bf854e8384792c866b24b",
+  "source_uri": "https://github.com/BenBotsch/DigitalTwinRL/blob/develop/examples/scenario.json",
+  "license_ref": "MIT",
+  "allowed_uses": ["demo", "testing"],
+  "sensitivity": "public",
+  "group_key": "scenario_id",
+  "schema_rev": "scenario-example@1"
+}
