@@ -2,7 +2,7 @@
 id: DT-02-03
 title: "D2: rolling MPC"
 epic: DT-02
-status: planned
+status: in_progress
 priority: p1
 owner: unassigned
 depends_on: [DT-02-01, DT-02-02, DT-02-05]
