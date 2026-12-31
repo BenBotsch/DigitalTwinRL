@@ -17,9 +17,14 @@ class BatteryStepTest(unittest.TestCase):
         scenario = json.loads((ROOT / "examples/scenario.json").read_text(encoding="utf-8"))
         battery, seen, action = scenario["battery"], scenario["observation"], scenario["action"]
         energy, power = battery_step(
-            battery["initial_kwh"], action["requested_kw"], scenario["step_hours"],
-            battery["min_kwh"], battery["max_kwh"], battery["max_kw"],
-            battery["eta_charge"], battery["eta_discharge"],
+            battery["initial_kwh"],
+            action["requested_kw"],
+            scenario["step_hours"],
+            battery["min_kwh"],
+            battery["max_kwh"],
+            battery["max_kw"],
+            battery["eta_charge"],
+            battery["eta_discharge"],
         )
         self.assertEqual(power, action["executed_kw"])
         self.assertAlmostEqual(energy, 3.94737, places=5)

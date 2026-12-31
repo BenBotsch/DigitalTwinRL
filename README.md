@@ -4,17 +4,18 @@
 
 DigitalTwinRL examines when a learned strategy saves cost compared with model predictive control. All strategies get the same information, obey the same physical limits and finish with the same stored energy.
 
-> **Status.** This repository contains the plan, a tested battery model in `src/`, reference functions for the battery and the grid limits and an example scenario. There is no environment and no trained policy yet, and nothing has been measured.
+> **Status.** This repository contains the plan, an installable package with a tested battery model, reference functions for the battery and the grid limits and an example scenario. There is no environment and no trained policy yet, and nothing has been measured.
 
 ## Try the battery step
 
+The demo needs [uv](https://docs.astral.sh/uv/) and neither a GPU nor a key.
+
 ```sh
-python examples/battery_step.py
-python examples/coupled_step.py
-python -m unittest discover -s tests
+uv run python examples/plant_demo.py
+uv run python -m unittest discover -s tests
 ```
 
-The first two commands run the assertions of the reference functions and print nothing when they hold.
+The demo executes the worked step of the example scenario and prints the requested power, the executed power and the stored energy. The reference functions `examples/battery_step.py` and `examples/coupled_step.py` run their assertions and print nothing when they hold.
 
 ## First demo
 

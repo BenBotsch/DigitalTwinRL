@@ -44,9 +44,12 @@ Code, documentation and commit messages are in English. Prose uses complete sent
 ## Checks before each commit
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
-python examples/battery_step.py
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run python -m unittest discover -s tests
+uv run python scripts/validate_planning.py
+uv run python examples/battery_step.py
 ```
 
 Also run `git status` and `git diff --check` and read the complete diff.

@@ -8,9 +8,12 @@
 4. Run the checks.
 
 ```sh
-python scripts/validate_planning.py
-python -m unittest discover -s tests
-python examples/battery_step.py
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv run python -m unittest discover -s tests
+uv run python scripts/validate_planning.py
+uv run python examples/battery_step.py
 ```
 
-The checks need Python 3.12 and no further packages. CI runs them on Ubuntu. Windows joins with the first package.
+The checks need [uv](https://docs.astral.sh/uv/), which installs Python 3.12 and the locked tools. CI runs them on Ubuntu and Windows with the built package. The contract tests against ResearchKit are skipped until its packages are published, and the local test doubles have to pass them in any case.

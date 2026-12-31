@@ -1,0 +1,50 @@
+[project]
+name = "digitaltwinrl"
+version = "0.1.0.dev0"
+description = "Comparison of control strategies in simulated energy systems"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+# ResearchKit becomes a dependency as soon as its packages are published. A path or a Git
+# reference would bind every clone to a neighbouring folder or to an unreleased state.
+dependencies = []
+# The index rejects this classifier, so nobody publishes a development version by accident.
+classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Repository = "https://github.com/BenBotsch/DigitalTwinRL"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["mypy", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/digitaltwinrl"]
+
+[tool.uv]
+# Without the sources in the key, an installation that is not editable would stay outdated.
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.py" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# The two reference functions are unchanged excerpts of the guide.
+extend-exclude = ["docs", "examples/battery_step.py", "examples/coupled_step.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "RUF", "D"]
+ignore = ["D100", "D104", "D105", "D107", "PLR2004"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+strict = true
+files = ["src", "examples/plant_demo.py", "tests/contracts/doubles.py"]

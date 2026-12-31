@@ -2,7 +2,7 @@
 id: DT-01-05
 title: "Package with import boundaries and CI"
 epic: DT-01
-status: in_progress
+status: review
 priority: p0
 owner: unassigned
 depends_on: [DT-01-01]
@@ -33,11 +33,11 @@ Container image and GPU jobs. The release and benchmark workflows belong to [DT-
 
 ## Acceptance
 
-- [ ] The domain imports no vendor SDK, no user interface and no network library
-- [ ] The tests run against the installed wheel and not against the source folder
-- [ ] A fresh clone starts the CPU demo without a private key
+- [x] The domain imports no vendor SDK, no user interface and no network library
+- [x] The tests run against the installed wheel and not against the source folder
+- [x] A fresh clone starts the CPU demo without a private key
 - [ ] The same contract tests run against the local test doubles and, after their release, against the ResearchKit packages
-- [ ] A test double is never part of the built wheel
+- [x] A test double is never part of the built wheel
 
 The [definition of done](../definition-of-done.md) applies as well.
 
@@ -67,3 +67,11 @@ Sections 3, 6 and 7 of the [detailed guide](../../source/DigitalTwinRL.md).
 
 - 2026-12-31: Created from the detailed guide. No implementation and no measurement yet.
 - 2026-12-31: Scope extended by the local test doubles for ResearchKit, which section 7 of the guide asks for.
+- 2026-12-31: Package, ports, composition root, test doubles, demo and CI matrix were added. The tests were written first and failed because the ports, the composition root and `pyproject.toml` were missing. `uv run --frozen python -m unittest discover -s tests` with `UV_NO_EDITABLE=1` then passed on Windows 11 with Python 3.12.7. It ran 63 tests, and 13 of them were skipped because ResearchKit is not installed. ruff and `mypy --strict` reported no findings.
+- 2026-12-31: `wheel_install_smoke` builds the wheel, installs it without an index into a fresh environment and runs the demo, the unit tests and the contract tests with it. The content of the wheel equals the package folder, so that a test double cannot get into it.
+- 2026-12-31: `domain_import_boundaries` permits a short list of standard modules in the domain. An `import socket` that was added to the battery module for a trial was reported, and the trial was undone. The test reads import statements and does not see a dynamic import with `importlib`.
+- 2026-12-31: `researchkit_contract_parity` passed for the test doubles. The same 13 tests also passed for wheels of `bb-research-contracts` and `bb-research-bench` 0.2.0.dev0, which were built locally from ResearchKit commit `03fd9ef3f23b1a433a46b0edb95c9024e8cbba84`. This was a single local run and is not part of the CI.
+- 2026-12-31: Negative finding. The ResearchKit packages are not published on PyPI, so they are not a dependency and `uv.lock` does not contain them. The criterion about the contract tests stays open until their release. The binding in `tests/contracts/researchkit.py` then moves to `adapters/`, and the skipped tests become mandatory.
+- 2026-12-31: Known limits. The doubles cover only the behaviour that the contract tests describe. They have no abstention, no time limit, no training and no run record, and they must not produce results of a study. The build backend is pinned to `hatchling` 1.27.0, but its own dependencies are not locked.
+- 2026-12-31: Effect on ResearchKit. Nothing changes there. This repository needs a release of `bb-research-contracts` and `bb-research-bench`. The points of the definition of done about baselines, results, model terms, model card and migration do not apply, because nothing is trained, measured or released.
+- 2026-12-31: The run of the CI on Ubuntu and Windows is still missing, so the status is `review`.

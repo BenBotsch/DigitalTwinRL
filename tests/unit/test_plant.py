@@ -9,8 +9,8 @@ from pathlib import Path
 from typing import ClassVar
 
 ROOT = Path(__file__).resolve().parents[2]
-# The package is not installable before DT-01-05, so the tests read the source folder.
-sys.path[:0] = [str(ROOT / "src"), str(ROOT / "examples")]
+# The reference function of the guide is not part of the package.
+sys.path.insert(0, str(ROOT / "examples"))
 
 from battery_step import battery_step  # noqa: E402
 

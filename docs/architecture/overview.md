@@ -21,6 +21,8 @@ The arrows show dependencies. The domain does not depend on the interface, datab
 
 Physics and reward logic stay in this repository and never move to ResearchKit. PredictiveMaintenanceMLOps is the model for the tracking structure, and FigureKit draws cost and state curves. ResearchKit is installed as published wheels with a lockfile of its own in this repository. The first packages are `bb-research-contracts`, `bb-research-bench` and `bb-research-testkit`. The packages for artifacts, uncertainty and integrations are optional.
 
+Until these packages are published, `ports/research.py` describes the runner, the paired evaluation and the manifest check that this repository uses. Local test doubles in `tests/contracts/` implement the ports, and the same contract tests run against ResearchKit as soon as it is installed. The doubles are never part of the wheel, and no result of a study comes from them. A test also checks the imports of every layer. The domain may use only a short list of modules of the standard library.
+
 A single process with a command line is sufficient for local experiments. The [design patterns](https://github.com/BenBotsch/ResearchKit/blob/develop/docs/architecture/overview.md) with their acceptance tests apply to all labs.
 
 ## Modules
